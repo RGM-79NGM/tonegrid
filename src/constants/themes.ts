@@ -31,8 +31,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(239 84% 67%)', // Base color (Tailwind indigo-500 equivalent)
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(239 84% 47%)', // darker step
-		block2: 'hsl(239 84% 57%)', // mid step
+		block1: 'hsl(239 84% 47% / 0.4)', // darker step
+		block2: 'hsl(239 84% 57% / 0.7)', // mid step
 		block3: 'hsl(239 84% 67%)', // Base color
 		block4: 'hsl(239 84% 72%)', // + 5%
 	},
@@ -49,8 +49,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(350 91.4% 50%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(350 91.4% 30%)', // - 5%
-		block2: 'hsl(350 91.4% 40%)', // - 5%
+		block1: 'hsl(350 91.4% 30% / 0.4)', // - 5%
+		block2: 'hsl(350 91.4% 40% / 0.7)', // - 5%
 		block3: 'hsl(350 91.4% 50%)', // Base color
 		block4: 'hsl(350 91.4% 55%)', // + 5%
 	},
@@ -67,8 +67,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(79 75.7% 37.1%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(79 75.7% 23.74%)', // - 5%
-		block2: 'hsl(79 75.7% 29.68%)', // - 5%
+		block1: 'hsl(79 75.7% 23.74% / 0.4)', // - 5%
+		block2: 'hsl(79 75.7% 29.68% / 0.7)', // - 5%
 		block3: 'hsl(79 75.7% 37.1%)', // Base color
 		block4: 'hsl(79 75.7% 44.52%)', // + 5%
 	},
@@ -85,8 +85,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(25 95% 53%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(25 95% 33%)',
-		block2: 'hsl(25 95% 43%)',
+		block1: 'hsl(25 95% 33% / 0.4)',
+		block2: 'hsl(25 95% 43% / 0.7)',
 		block3: 'hsl(25 95% 53%)', // Base color
 		block4: 'hsl(25 95% 58%)', // + 5%
 	},
@@ -103,8 +103,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(262 83% 65%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(262 83% 45%)',
-		block2: 'hsl(262 83% 55%)',
+		block1: 'hsl(262 83% 45% / 0.4)',
+		block2: 'hsl(262 83% 55% / 0.7)',
 		block3: 'hsl(262 83% 65%)', // Base color
 		block4: 'hsl(262 83% 70%)', // + 5%
 	},
@@ -121,8 +121,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(330 85% 58%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(330 85% 38%)',
-		block2: 'hsl(330 85% 48%)',
+		block1: 'hsl(330 85% 38% / 0.4)',
+		block2: 'hsl(330 85% 48% / 0.7)',
 		block3: 'hsl(330 85% 58%)', // Base color
 		block4: 'hsl(330 85% 63%)', // + 5%
 	},
@@ -139,8 +139,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(189 94% 45%)', // Base color
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(189 94% 25%)',
-		block2: 'hsl(189 94% 35%)',
+		block1: 'hsl(189 94% 25% / 0.4)',
+		block2: 'hsl(189 94% 35% / 0.7)',
 		block3: 'hsl(189 94% 45%)', // Base color
 		block4: 'hsl(189 94% 50%)', // + 5%
 	},
@@ -157,8 +157,8 @@ export const themes: Record<string, Theme> = {
 		colorfulErrorDarker: 'hsl(0 75.6% 25.7%)',
 		highlight: 'hsl(217 91% 58%)', // Base color (deep electric cobalt/dragon blue)
 		block0: 'hsl(210 3.8% 10.2%)', // neutral - same as bg
-		block1: 'hsl(217 91% 38%)',
-		block2: 'hsl(217 91% 48%)',
+		block1: 'hsl(217 91% 38% / 0.4)',
+		block2: 'hsl(217 91% 48% / 0.7)',
 		block3: 'hsl(217 91% 58%)', // Base color
 		block4: 'hsl(217 91% 63%)', // + 5%
 	},

@@ -7,6 +7,7 @@ import {
 import { AddEntryModal } from '../modals/AddEntryModal.tsx';
 import { Select } from './Select.tsx';
 import { Square } from './Square.tsx';
+const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 
 export const HeatMap = ({
 	tracker,
@@ -50,30 +51,24 @@ export const HeatMap = ({
 							<div className='flex items-center gap-2 text-[13px] text-base2 sm:text-[13px] xl:text-[16px]'>
 								less
 								<div className='grid grid-flow-col grid-cols-[repeat(5,var(--cell-size))] grid-rows-[repeat(1,var(--cell-size))] justify-center gap-px p-1 [--cell-size:12px] max-[600px]:gap-px sm:gap-px md:gap-0.5 lg:gap-0.75 min-[450px]:gap-0.5 sm:[--cell-size:9px] md:[--cell-size:11px] lg:[--cell-size:15px] xl:[--cell-size:16px] min-[450px]:[--cell-size:6px]'>
-									{Array.from({ length: 5 }, (_, i) => ({ id: i })).map(
-										(item, i) => (
-											<div
-												key={item.id}
-												style={{
-													backgroundColor: returnColorIntensity(theme, i),
-												}}
-												className='flex cursor-pointer items-center justify-center rounded-sm text-white text-xs xl:rounded-[3.2px] min-[450px]:rounded-[1.7px]'
-											/>
-										),
-									)}
+									{COLOR_INTENSITY_LEVELS.map((item) => (
+										<div
+											key={item}
+											style={{
+												backgroundColor: returnColorIntensity(theme, item),
+											}}
+											className='flex cursor-pointer items-center justify-center rounded-sm text-white text-xs xl:rounded-[3.2px] min-[450px]:rounded-[1.7px]'
+										/>
+									))}
 								</div>
 								more
 							</div>
 							<div className='cursor-pointer rounded-full p-px hover:bg-white/10'>
 								<Icon
 									onClick={() =>
-										setExpandedTracker(() => {
-											if (expandedTracker === tracker.id) {
-												setExpandedTracker(null);
-											} else {
-												setExpandedTracker(tracker.id);
-											}
-										})
+										setExpandedTracker((prev) =>
+											prev === tracker.id ? null : tracker.id,
+										)
 									}
 									icon='mdi:keyboard-arrow-down'
 									className='size-lg text-base1 max-[550px]:size-3 max-[580px]:size-4'

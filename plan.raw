@@ -37,14 +37,3 @@
 # Entry registration modal
 [x] show the metric field if it's an amount type tracker 
 [x] check if the metric is of type 1, so it displays the amount field
-
-
-
-
-
-
-
-
-
-
-
