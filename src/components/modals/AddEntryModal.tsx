@@ -338,7 +338,7 @@ export const AddEntryModal = ({
 							{selectedTracker?.type === 1 && (
 								<div className='flex items-center gap-5'>
 									<div className='mr-0 font-normal'>
-										{selectedTracker?.metric}s:
+										{selectedTracker?.metric}:
 									</div>
 
 									<div className='rounded-md p-3'>

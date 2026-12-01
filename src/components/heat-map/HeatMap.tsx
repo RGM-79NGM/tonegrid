@@ -1,5 +1,8 @@
 import { Icon } from '@iconify/react';
+import dayjs from 'dayjs';
 import { Fragment, useState } from 'react';
+import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
+import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
 import {
 	returnColorIntensity,
 	returnColorTheme,
@@ -19,13 +22,13 @@ export const HeatMap = ({
 	const [selectedTracker, setSelectedTracker] = useState(null);
 	const [selectedDay, setSelectedDay] = useState(null);
 	const [showModal, setShowModal] = useState(false);
-	const [changed, setChanged] = useState(false);
+	// const [changed, setChanged] = useState(false);
 	const [showDropdown, setShowDropdown] = useState(false);
 	const theme = returnColorTheme(tracker.colorTheme);
-	// useEffect(() => {}, [selectedTracker]);
-	// console.log('tracker: ', tracker);
 
-	// console.log('theme ', theme);
+	const totalAmount = calculateTotalAmount(tracker);
+	const totalDays = calculateTotalDays(tracker);
+	console.log('total days: ', totalDays);
 
 	return (
 		<>
@@ -44,7 +47,11 @@ export const HeatMap = ({
 								<span className='text-base1 text-sm lg:text-base xl:text-md'>
 									{tracker?.name || '-'}
 								</span>
-								<span className='text-base2 text-xs lg:text-sm'>{`${tracker?.entries?.length || '0'} days`}</span>
+								<span className='text-base2 text-xs lg:text-sm'>
+									{tracker?.type === 1
+										? `${totalAmount} ${tracker.metric}`
+										: `${totalDays === 1 ? `${String(totalDays || 0).padStart(2, '0')} day` : `${String(totalDays).padStart(2, '0')} days`} `}
+								</span>
 							</div>
 						</div>
 						<div className='flex h-full items-center gap-2 p-0.5'>
@@ -156,11 +163,26 @@ export const HeatMap = ({
 								</button>
 
 								<button
+									onClick={() => {
+										setSelectedDay(() => {
+											setSelectedTracker(tracker);
+											const today = dayjs().format('YYYY-MM-DD');
+											const trackerDate = tracker.days.find(
+												(d) => d.dayLabel === today,
+											);
+
+											console.log('Tracker date: ', trackerDate);
+
+											setSelectedDay(trackerDate);
+											return trackerDate;
+										});
+										setShowModal(true);
+									}}
 									type='button'
-									className='flex cursor-pointer gap-2 whitespace-nowrap rounded-md bg-white/20 px-4 py-2 text-xs transition duration-300 *:items-center hover:bg-white/30 min-[750px]:text-base'
+									className='flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-white/20 px-4 py-2 text-xs transition duration-300 *:items-center hover:bg-white/30 min-[750px]:text-base'
 								>
 									Log today
-									<Icon icon='streamline-ultimate:pen-write' className='' />
+									<Icon icon='heroicons:pencil-solid' className='' />
 								</button>
 							</div>
 						</div>
@@ -169,7 +191,6 @@ export const HeatMap = ({
 			</div>
 
 			{/* Day Details Modal */}
-			{/* {showModal && ( */}
 			<AddEntryModal
 				showModal={showModal}
 				hideModal={() => {
@@ -184,7 +205,6 @@ export const HeatMap = ({
 				trackers={trackers}
 				setTrackers={setTrackers}
 			/>
-			{/* )} */}
 		</>
 	);
 };

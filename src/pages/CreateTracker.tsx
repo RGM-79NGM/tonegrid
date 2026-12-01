@@ -179,7 +179,7 @@ export const CreateTracker = () => {
 
 					{newTracker.type === 1 && (
 						<div className='relative flex flex-col gap-1'>
-							Enter a metric for your tracker (e.g. hour, mile, $)
+							Enter a metric for your tracker (e.g. hours, miles, $)
 							<input
 								value={newTracker?.metric}
 								onChange={(e) =>
