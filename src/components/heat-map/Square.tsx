@@ -10,22 +10,6 @@ export const Square = ({
 }) => {
 	// console.log('the day color theme:', day.blockColor);
 	if (tracker.type === 1) {
-		// let squareColor: any;
-		// console.log('day: ', day);
-		//
-		// if (day.amount === 0) {
-		// 	squareColor = theme.block4;
-		// } else if (day.amount <= tracker.level4 && day.amount > tracker.level3) {
-		// 	squareColor = theme.block4;
-		// } else if (day.amount <= tracker.level3 && day.amount > tracker.level2) {
-		// 	squareColor = theme.block3;
-		// } else if (day.amount <= tracker.level2 && day.amount > tracker.level1) {
-		// 	squareColor = theme.block2;
-		// } else if (day.amount <= tracker.level1 && day.amount > 0) {
-		// 	squareColor = theme.block1;
-		// }
-		// console.log('squareColor: ', squareColor);
-
 		return (
 			<button
 				type='button'
@@ -42,7 +26,7 @@ export const Square = ({
 			>
 				{/* {day?.dayNumber === null ? '' : day?.dayNumber + 1} */}
 
-				<div className='-bottom-20 -translate-y-1.5 pointer-events-none invisible absolute z-20 h-20 min-w-40 p-3 opacity-0 transition delay-300 duration-400 ease-in-out group-hover:visible group-hover:translate-y-1.5 group-hover:opacity-100'>
+				<div className='-top-15 group-hover:-translate-y-1.5 pointer-events-none invisible absolute z-20 h-20 translate-y-1.5 p-3 opacity-0 transition delay-300 duration-400 ease-in-out group-hover:visible group-hover:opacity-100'>
 					<ToolTip tracker={tracker} day={day} />
 				</div>
 			</button>
@@ -71,7 +55,7 @@ export const Square = ({
 			>
 				{/* {day?.dayNumber === null ? '' : day?.dayNumber + 1} */}
 
-				<div className='group-hover: -bottom-20 -translate-y-1.5 invisible absolute z-20 h-20 min-w-40 p-3 opacity-0 transition duration-400 ease-in-out group-hover:visible group-hover:translate-y-1.5 group-hover:opacity-100'>
+				<div className='group-hover: -top-20 -translate-y-1.5 invisible absolute z-20 h-20 whitespace-nowrap p-3 opacity-0 transition duration-400 ease-in-out group-hover:visible group-hover:translate-y-1.5 group-hover:opacity-100'>
 					<ToolTip tracker={tracker} day={day} />
 				</div>
 			</button>

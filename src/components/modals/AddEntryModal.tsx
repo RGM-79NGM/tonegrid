@@ -7,29 +7,24 @@ export const AddEntryModal = ({
 	showModal,
 	hideModal,
 	selectedTracker,
-	// setSelectedTracker,
 	trackers,
 	setTrackers,
 	selectedDay,
 	setSelectedDay,
 }: any) => {
-	console.log('tracker: ', selectedTracker);
+	// console.log('tracker: ', selectedTracker);
 
 	const [trueOriginalDay, setTrueOriginalDay] = useState(selectedDay);
 	const colorTheme = selectedTracker
 		? themes[selectedTracker.colorTheme]
 		: themes.terminal;
 
-	// console.log('selectedTracker: ', selectedTracker);
-	// console.log('originalDay:', trueOriginalDay);
-	// console.log('selectedDay:', selectedDay);
-
 	function calculateBlockColor(someDay: any, completeTracker: any) {
-		console.log('CompleteTracker: ', completeTracker);
+		// console.log('CompleteTracker: ', completeTracker);
 
 		if (completeTracker.type === 1) {
 			let squareColor: any;
-			console.log('someDay: ', someDay);
+			// console.log('someDay: ', someDay);
 
 			if (someDay.dayNumber === null) {
 				squareColor = 'transparent';
@@ -64,7 +59,35 @@ export const AddEntryModal = ({
 		}
 	}
 
-	function handleSave() {
+	function handleSaveBinaryDay() {
+		const updatedTracker = {
+			...selectedTracker,
+			days: selectedTracker.days.map((d: any) =>
+				d.dayLabel !== selectedDay.dayLabel
+					? d
+					: { ...selectedDay, checked: true },
+			),
+		};
+
+		const updatedTrackers = trackers.map((trk: any) => {
+			let trackerToReturn: any;
+
+			if (trk.id === selectedTracker.id) {
+				trackerToReturn = updatedTracker;
+			} else {
+				trackerToReturn = trk;
+			}
+
+			return trackerToReturn;
+		});
+
+		setTrackers(updatedTrackers);
+		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
+		// console.log('this is the updated value: ', updatedTracker.days);
+		hideModal(false);
+	}
+
+	function handleSaveAmountDay() {
 		let updatedTracker = {
 			...selectedTracker,
 			days: selectedTracker.days.map((d: any) =>
@@ -72,10 +95,7 @@ export const AddEntryModal = ({
 			),
 		};
 
-		if (
-			selectedTracker.type === 1 &&
-			selectedDay.amount !== trueOriginalDay.amount
-		) {
+		if (selectedDay.amount !== trueOriginalDay.amount) {
 			// Re-calculate the average amount
 			let daysWithAmount = selectedTracker.days
 				.filter((d) => d.amount > 0)
@@ -124,9 +144,9 @@ export const AddEntryModal = ({
 				level2,
 				level1,
 			};
-			console.log('The total length: ', daysWithAmount);
-			console.log('The sum: ', sum);
-			console.log('The average: ', average);
+			// console.log('The total length: ', daysWithAmount);
+			// console.log('The sum: ', sum);
+			// console.log('The average: ', average);
 		}
 
 		updatedTracker = {
@@ -151,7 +171,114 @@ export const AddEntryModal = ({
 
 		setTrackers(updatedTrackers);
 		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		// console.log('this is the updated value: ', updatedTracker.days);
+		hideModal(false);
+	}
+
+	function handleRemoveBinaryDay() {
+		const updatedTracker = {
+			...selectedTracker,
+			days: selectedTracker.days.map((d: any) =>
+				d.dayLabel !== selectedDay.dayLabel
+					? d
+					: { ...selectedDay, checked: false, notes: '' },
+			),
+		};
+
+		const updatedTrackers = trackers.map((trk: any) => {
+			let trackerToReturn: any;
+
+			if (trk.id === selectedTracker.id) {
+				trackerToReturn = updatedTracker;
+			} else {
+				trackerToReturn = trk;
+			}
+
+			return trackerToReturn;
+		});
+
+		setTrackers(updatedTrackers);
+		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
+		hideModal(false);
+	}
+
+	function handleRemoveAmountDay() {
+		let updatedTracker = {
+			...selectedTracker,
+			days: selectedTracker.days.map((d: any) =>
+				d.dayLabel !== selectedDay.dayLabel
+					? d
+					: { ...selectedDay, amount: 0, notes: '' },
+			),
+		};
+
+		// Re-calculate the average amount, excluding the selectedDay amount
+		let daysWithAmount = selectedTracker.days
+			.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
+			.map((dwa) => dwa.amount);
+		console.log('♦  daysWithAmount: ', daysWithAmount);
+
+		// Calculate the amount levels
+		let maximum = 0;
+
+		// 1. Find the maximum
+		daysWithAmount.map((d) => {
+			if (maximum === 0) {
+				maximum = Number(d);
+			} else if (maximum < d) {
+				maximum = Number(d);
+			}
+		});
+
+		// 2. Define 4 levels 25% over the maxium, in decreasing order
+		const level4 = maximum; // 100%
+		const level3 = maximum * (75 / 100); // 75%
+		const level2 = maximum * (50 / 100); // 50%
+		const level1 = maximum * (25 / 100); // 25%
+
+		// Include the amount added/changed of the selected day
+		daysWithAmount = [...daysWithAmount, selectedDay.amount];
+
+		const sum = daysWithAmount.reduce((acc, amount) => {
+			return acc + Number(amount);
+		}, 0);
+
+		const average = sum / daysWithAmount.length;
+
+		// 3. Pass it to the tracker
+		updatedTracker = {
+			...updatedTracker,
+			average,
+			level4,
+			level3,
+			level2,
+			level1,
+		};
+		// console.log('The total length: ', daysWithAmount);
+		// console.log('The sum: ', sum);
+		// console.log('The average: ', average);
+
+		updatedTracker = {
+			...updatedTracker,
+			days: updatedTracker.days.map((d) => ({
+				...d,
+				blockColor: calculateBlockColor(d, updatedTracker),
+			})),
+		};
+
+		const updatedTrackers = trackers.map((trk: any) => {
+			let trackerToReturn: any;
+
+			if (trk.id === selectedTracker.id) {
+				trackerToReturn = updatedTracker;
+			} else {
+				trackerToReturn = trk;
+			}
+
+			return trackerToReturn;
+		});
+
+		setTrackers(updatedTrackers);
+		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 		hideModal(false);
 	}
 
@@ -251,18 +378,29 @@ export const AddEntryModal = ({
 							{/* Buttons */}
 							<div className='flex w-full justify-end px-4'>
 								<div className='flex gap-5'>
-									{selectedDay?.checked ||
-										(selectedDay?.amount > 0 && (
-											<button
-												onClick={() => {}}
-												type='button'
-												className='cursor-pointer rounded-[5px] bg-red-500 px-5 py-2 font-semibold transition duration-150 hover:brightness-90'
-											>
-												Undo
-											</button>
-										))}
+									{(selectedDay?.checked || selectedDay?.amount > 0) && (
+										<button
+											onClick={() => {
+												if (selectedTracker.type === 0) {
+													handleRemoveBinaryDay();
+												} else {
+													handleRemoveAmountDay();
+												}
+											}}
+											type='button'
+											className='cursor-pointer rounded-[5px] bg-red-500 px-5 py-2 font-semibold transition duration-150 hover:brightness-90'
+										>
+											Undo
+										</button>
+									)}
 									<button
-										onClick={() => handleSave()}
+										onClick={() => {
+											if (selectedTracker.type === 0) {
+												handleSaveBinaryDay();
+											} else {
+												handleSaveAmountDay();
+											}
+										}}
 										type='button'
 										className='cursor-pointer rounded-[5px] bg-emerald-600 px-5 py-2 font-semibold transition duration-150 hover:brightness-105'
 									>
