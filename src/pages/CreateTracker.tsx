@@ -48,10 +48,19 @@ export const CreateTracker = () => {
 	});
 
 	function validate() {
-		const isValid = !!newTracker.name;
+		let isValid = true;
+		const validName = !!newTracker.name;
+		const validMetric =
+			newTracker.type === 0 || (newTracker.type === 1 && newTracker.metric);
+
+		if (!validName || !validMetric) {
+			isValid = false;
+		}
+
 		setErrors((prev) => ({
 			...prev,
-			name: isValid ? '' : 'Please fill out the habit name',
+			name: validName ? '' : 'Please fill out the habit name',
+			metric: validMetric ? '' : 'Please fill out the tracker metric',
 		}));
 
 		return isValid;
@@ -186,7 +195,7 @@ export const CreateTracker = () => {
 									setNewTracker((prev) => ({ ...prev, metric: e.target.value }))
 								}
 								type='text'
-								onFocus={() => setErrors((prev) => ({ ...prev, name: '' }))}
+								onFocus={() => setErrors((prev) => ({ ...prev, metric: '' }))}
 								className='rounded-md bg-bg2 px-4 py-2 text-base1 outline-0'
 							/>
 							{/* Warning block */}
