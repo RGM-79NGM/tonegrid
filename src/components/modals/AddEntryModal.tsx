@@ -13,6 +13,8 @@ export const AddEntryModal = ({
 	selectedDay,
 	setSelectedDay,
 }: any) => {
+	console.log('tracker: ', selectedTracker);
+
 	const [trueOriginalDay, setTrueOriginalDay] = useState(selectedDay);
 	const colorTheme = selectedTracker
 		? themes[selectedTracker.colorTheme]
@@ -96,7 +98,7 @@ export const AddEntryModal = ({
 				}
 			});
 
-			console.log('😈 maximum: ', maximum);
+			// console.log('😈 maximum: ', maximum);
 
 			// 2. Define 4 levels 25% over the maxium, in decreasing order
 			const level4 = maximum; // 100%
@@ -245,14 +247,32 @@ export const AddEntryModal = ({
 									/>
 								</div>
 							</div>
+
+							{/* Buttons */}
 							<div className='flex w-full justify-end px-4'>
-								<button
-									onClick={() => handleSave()}
-									type='button'
-									className='cursor-pointer rounded-[5px] bg-emerald-700 px-5 py-2 font-semibold transition duration-150 hover:brightness-105'
-								>
-									Save
-								</button>
+								<div className='flex gap-5'>
+									{selectedDay?.checked ||
+										(selectedDay?.amount > 0 && (
+											<button
+												onClick={() => {}}
+												type='button'
+												className='cursor-pointer rounded-[5px] bg-red-500 px-5 py-2 font-semibold transition duration-150 hover:brightness-90'
+											>
+												Undo
+											</button>
+										))}
+									<button
+										onClick={() => handleSave()}
+										type='button'
+										className='cursor-pointer rounded-[5px] bg-emerald-600 px-5 py-2 font-semibold transition duration-150 hover:brightness-105'
+									>
+										{selectedTracker.type === 0
+											? selectedDay.checked
+												? 'Save'
+												: 'Complete'
+											: 'Save'}
+									</button>
+								</div>
 							</div>
 						</div>
 					</>
