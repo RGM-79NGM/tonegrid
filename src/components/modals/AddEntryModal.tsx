@@ -329,13 +329,17 @@ export const AddEntryModal = ({
 									<div className='rounded-md p-3'>
 										<input
 											type='number'
+											min='0'
+											onKeyDown={(e) => {
+												if (['-', '+', 'e', 'E'].includes(e.key))
+													e.preventDefault();
+											}}
 											value={selectedDay.amount}
-											onChange={(e) =>
-												setSelectedDay((prev) => ({
-													...prev,
-													amount: e.target.value,
-												}))
-											}
+											onChange={(e) => {
+												const value = e.target.value;
+												if (value !== '' && Number(value) < 0) return;
+												setSelectedDay((prev) => ({ ...prev, amount: value }));
+											}}
 											placeholder={`Today's amount of ${selectedTracker?.metric || '-'}`}
 											className='w-full resize-none outline-0 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none'
 										/>
