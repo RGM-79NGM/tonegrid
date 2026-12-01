@@ -328,6 +328,7 @@ export const AddEntryModal = ({
 
 									<div className='rounded-md p-3'>
 										<input
+											type='number'
 											value={selectedDay.amount}
 											onChange={(e) =>
 												setSelectedDay((prev) => ({
@@ -335,8 +336,8 @@ export const AddEntryModal = ({
 													amount: e.target.value,
 												}))
 											}
-											placeholder={`Today's amount of ${selectedTracker?.metric ? `${selectedTracker?.metric}s` : '-'}`}
-											className='w-full resize-none outline-0'
+											placeholder={`Today's amount of ${selectedTracker?.metric || '-'}`}
+											className='w-full resize-none outline-0 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none'
 										/>
 									</div>
 								</div>
