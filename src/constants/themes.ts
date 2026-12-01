@@ -181,7 +181,7 @@ export function returnColorIntensity(theme: Theme, num: number) {
 		case 2:
 			return theme.block2;
 		case 3:
-			return theme.block4;
+			return theme.block3;
 		case 4:
 			return theme.block4;
 		default:

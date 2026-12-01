@@ -28,7 +28,6 @@ export const HeatMap = ({
 
 	const totalAmount = calculateTotalAmount(tracker);
 	const totalDays = calculateTotalDays(tracker);
-	console.log('total days: ', totalDays);
 
 	return (
 		<>
