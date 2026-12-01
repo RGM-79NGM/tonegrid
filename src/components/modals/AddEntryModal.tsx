@@ -28,7 +28,7 @@ export const AddEntryModal = ({
 
 			if (someDay.dayNumber === null) {
 				squareColor = 'transparent';
-			} else if (someDay.amount === 0) {
+			} else if (Number(someDay.amount) <= 0) {
 				squareColor = 'var(--color-bg)';
 			} else if (!completeTracker.level4) {
 				squareColor = colorTheme.block4;
@@ -91,15 +91,17 @@ export const AddEntryModal = ({
 		let updatedTracker = {
 			...selectedTracker,
 			days: selectedTracker.days.map((d: any) =>
-				d.dayLabel !== selectedDay.dayLabel ? d : selectedDay,
+				d.dayLabel !== selectedDay.dayLabel
+					? d
+					: { ...selectedDay, amount: Number(selectedDay.amount) || 0 },
 			),
 		};
 
-		if (selectedDay.amount !== trueOriginalDay.amount) {
+		if (selectedDay.amount !== trueOriginalDay?.amount) {
 			// Re-calculate the average amount
-			let daysWithAmount = selectedTracker.days
+			const daysWithAmount = updatedTracker.days
 				.filter((d) => d.amount > 0)
-				.map((dwa) => dwa.amount);
+				.map((dwa) => Number(dwa.amount));
 
 			// Calculate the amount levels
 			let maximum = 0;
@@ -107,12 +109,7 @@ export const AddEntryModal = ({
 			// 1. Find the maximum
 			daysWithAmount.map((d) => {
 				if (maximum === 0) {
-					if (!d || d === 0) {
-						console.log("There's no freaking maximum!", d);
-						maximum = selectedDay.amount;
-					} else {
-						maximum = Number(d);
-					}
+					maximum = Number(d);
 				} else if (maximum < d) {
 					maximum = Number(d);
 				}
@@ -126,14 +123,11 @@ export const AddEntryModal = ({
 			const level2 = maximum * (50 / 100); // 50%
 			const level1 = maximum * (25 / 100); // 25%
 
-			// Include the amount added/changed of the selected day
-			daysWithAmount = [...daysWithAmount, selectedDay.amount];
-
 			const sum = daysWithAmount.reduce((acc, amount) => {
 				return acc + Number(amount);
 			}, 0);
 
-			const average = sum / daysWithAmount.length;
+			const average = daysWithAmount.length ? sum / daysWithAmount.length : 0;
 
 			// 3. Pass it to the tracker
 			updatedTracker = {
@@ -144,9 +138,6 @@ export const AddEntryModal = ({
 				level2,
 				level1,
 			};
-			// console.log('The total length: ', daysWithAmount);
-			// console.log('The sum: ', sum);
-			// console.log('The average: ', average);
 		}
 
 		updatedTracker = {
@@ -212,9 +203,9 @@ export const AddEntryModal = ({
 		};
 
 		// Re-calculate the average amount, excluding the selectedDay amount
-		let daysWithAmount = selectedTracker.days
+		const daysWithAmount = selectedTracker.days
 			.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
-			.map((dwa) => dwa.amount);
+			.map((dwa) => Number(dwa.amount));
 		console.log('♦  daysWithAmount: ', daysWithAmount);
 
 		// Calculate the amount levels
@@ -235,14 +226,11 @@ export const AddEntryModal = ({
 		const level2 = maximum * (50 / 100); // 50%
 		const level1 = maximum * (25 / 100); // 25%
 
-		// Include the amount added/changed of the selected day
-		daysWithAmount = [...daysWithAmount, selectedDay.amount];
-
 		const sum = daysWithAmount.reduce((acc, amount) => {
 			return acc + Number(amount);
 		}, 0);
 
-		const average = sum / daysWithAmount.length;
+		const average = daysWithAmount.length ? sum / daysWithAmount.length : 0;
 
 		// 3. Pass it to the tracker
 		updatedTracker = {
@@ -253,9 +241,6 @@ export const AddEntryModal = ({
 			level2,
 			level1,
 		};
-		// console.log('The total length: ', daysWithAmount);
-		// console.log('The sum: ', sum);
-		// console.log('The average: ', average);
 
 		updatedTracker = {
 			...updatedTracker,
@@ -390,7 +375,7 @@ export const AddEntryModal = ({
 											type='button'
 											className='cursor-pointer rounded-[5px] bg-red-500 px-5 py-2 font-semibold transition duration-150 hover:brightness-90'
 										>
-											Undo
+											Remove entry
 										</button>
 									)}
 									<button
