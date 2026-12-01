@@ -11,11 +11,8 @@ export const ToolTip = ({ tracker, day }: any) => {
 		<div className='relative z-20 rounded-xs bg-black px-2 py-1 font-semibold text-base'>
 			{/* For binary trackers*/}
 			{tracker?.type === 0 ? (
-				<div className='flex flex-col gap-1'>
-					<div>{day?.checked ? 'Done' : '-'}</div>
-					{/* <div>{day?.dayLabel}</div> */}
-
-					{dayjs(day?.dayLabel).format('MMMM DD, YYYY')}
+				<div className='whitespace-nowrap'>
+					<div>{`${day?.checked ? 'Done' : 'No activity'} ${formattedDate}`}</div>
 				</div>
 			) : (
 				/* For amount trackers*/
