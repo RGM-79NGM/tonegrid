@@ -1,6 +1,12 @@
 import dayjs from 'dayjs';
 
-export const ToolTip = ({ tracker, day }: any) => {
+const ARROW_ALIGN_CLASSES = {
+	left: 'justify-start',
+	center: 'justify-center',
+	right: 'justify-end',
+};
+
+export const ToolTip = ({ tracker, day, align = 'center' }: any) => {
 	const today = dayjs().format('YYYY-MM-DD');
 	const formattedDate =
 		today === day?.dayLabel
@@ -21,7 +27,9 @@ export const ToolTip = ({ tracker, day }: any) => {
 				</div>
 			)}
 
-			<div className='-bottom-2 absolute left-0 z-10 flex w-full justify-center bg-transparent'>
+			<div
+				className={`-bottom-2 absolute left-0 z-10 flex w-full bg-transparent ${ARROW_ALIGN_CLASSES[align]}`}
+			>
 				<div className='z-10 size-4 rotate-45 bg-black p-2' />
 			</div>
 		</div>
