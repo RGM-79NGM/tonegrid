@@ -35,7 +35,7 @@ export const Header = () => {
 				</button>
 				<input
 					type='text'
-					placeholder='Search habits'
+					placeholder='Search trackers'
 					className='w-full border-0 px-2 py-1.25 text-sm outline-none focus:ring-0'
 				/>
 				<button type='button' className='px-2'>
