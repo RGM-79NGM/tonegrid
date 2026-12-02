@@ -1,5 +1,6 @@
 import { Icon } from '@iconify/react';
 import { useRef, useState } from 'react';
+import { calculateBlockColor } from '../calculations/calculateBlockColor';
 import { themes } from '../constants/themes';
 
 export const EditTracker = ({
@@ -11,44 +12,55 @@ export const EditTracker = ({
 }) => {
 	const trackers = JSON.parse(localStorage.getItem('trackers'));
 	const [showColorDropdown, setShowColorDropdown] = useState(false);
-	const [changed, setChanged] = useState();
 	const [errors, setErrors] = useState({
 		name: '',
 		metric: '',
 		noChange: '',
 	});
 	const originalTracker = useRef(selectedTracker);
-	console.log('original tracker', originalTracker);
 
 	function handleUpdate() {
-		if (
+		let finalTracker = selectedTracker;
+
+		const isUnchanged =
 			originalTracker.current.name === selectedTracker.name &&
 			originalTracker.current.colorTheme === selectedTracker.colorTheme &&
-			originalTracker.current.type === 1 &&
-			originalTracker.current.amount === selectedTracker.amount
-		) {
+			(originalTracker.current.type !== 1 ||
+				originalTracker.current.amount === selectedTracker.amount);
+
+		if (isUnchanged) {
 			setErrors((prev) => ({
 				...prev,
 				noChange: 'No change was made. Skipping update.',
 			}));
 			return;
 		}
-		console.log('Some change happened of the validation failed');
-		return;
+
+		if (originalTracker.current.colorTheme !== selectedTracker.colorTheme) {
+			finalTracker = {
+				...finalTracker,
+				days: finalTracker.days.map((d) => ({
+					...d,
+					blockColor: calculateBlockColor(d, finalTracker),
+				})),
+			};
+		}
+		// console.log('Some change happened of the validation failed');
+
 		const updatedTrackers = trackers.map((t) =>
-			t.id === selectedTracker.id ? selectedTracker : t,
+			t.id === selectedTracker.id ? finalTracker : t,
 		);
 		setTrackers(updatedTrackers);
-		sessionStorage.setItem('trackers', updatedTrackers.stringify());
+		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 		setShowEditModal(false);
 	}
 
 	return (
 		<div
-			className={`${!showEditModal ? 'invisible h-0 w-0 opacity-0 ' : 'visible fixed top-0 right-0 bottom-0 left-0 z-10 flex h-dvh w-dvw items-center justify-center bg-black/60 opacity-100'}`}
+			className={`fixed inset-0 z-10 flex items-center justify-center ${!showEditModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 pb-20 opacity-100'}`}
 		>
 			<div
-				className={`${showEditModal ? 'visible min-w-90 translate-y-5 opacity-100' : '-trasnlate-y-5 h-0 opacity-0'} rouded-md invisible absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 bg-bg2 px-5 pt-10 pb-6 transition duration-400`}
+				className={`${showEditModal ? 'visible min-w-90 translate-y-5 opacity-100' : '-translate-y-5 pointer-events-none invisible h-0 overflow-hidden opacity-0'} absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 bg-bg2 px-5 pt-10 pb-6 transition duration-400`}
 			>
 				<div className='w-full'>
 					<div
