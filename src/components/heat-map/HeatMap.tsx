@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react';
 import dayjs from 'dayjs';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
 import {
@@ -14,6 +14,18 @@ import { MenuOptions } from './MenuOptions.tsx';
 import { Select } from './Select.tsx';
 import { Square } from './Square.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
+const TOTAL_WEEKS = 53;
+const DAYS_PER_WEEK = 7;
+// Tooltips are ~300px wide; on the outer columns, anchor them to the square's
+// edge instead of centering so they don't overflow the page horizontally.
+const TOOLTIP_EDGE_COLUMNS = 12;
+
+const getTooltipAlign = (dayIndex: number) => {
+	const column = Math.floor(dayIndex / DAYS_PER_WEEK);
+	if (column < TOOLTIP_EDGE_COLUMNS) return 'left';
+	if (column >= TOTAL_WEEKS - TOOLTIP_EDGE_COLUMNS) return 'right';
+	return 'center';
+};
 
 export const HeatMap = ({
 	tracker,
@@ -21,6 +33,7 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
+	console.log('this is the tracker: ', tracker);
 	const [expandedTracker, setExpandedTracker] = useState(null);
 	const [selectedTracker, setSelectedTracker] = useState(tracker);
 	const [selectedDay, setSelectedDay] = useState(null);
@@ -28,12 +41,25 @@ export const HeatMap = ({
 	const [showEditModal, setShowEditModal] = useState(false);
 	const [showMenuDropdown, setShowMenuDropdown] = useState(false);
 	const [trackerId, setTrackerId] = useState(null);
-	// const [changed, setChanged] = useState(false);
 	const [showDropdown, setShowDropdown] = useState(false);
 	const theme = returnColorTheme(tracker.colorTheme);
-
 	const totalAmount = calculateTotalAmount(tracker);
 	const totalDays = calculateTotalDays(tracker);
+
+	const menuRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (!showMenuDropdown) return;
+
+		const handleClickOutside = (e: MouseEvent) => {
+			if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+				setShowMenuDropdown(false);
+			}
+		};
+
+		document.addEventListener('mousedown', handleClickOutside);
+		return () => document.removeEventListener('mousedown', handleClickOutside);
+	}, [showMenuDropdown]);
 
 	return (
 		<>
@@ -112,6 +138,7 @@ export const HeatMap = ({
 											setSelectedTracker={setSelectedTracker}
 											setSelectedDay={setSelectedDay}
 											setShowModal={setShowModal}
+											tooltipAlign={getTooltipAlign(i)}
 										/>
 									</Fragment>
 								);
@@ -148,7 +175,7 @@ export const HeatMap = ({
 							)}
 
 							<div className='flex items-center gap-2'>
-								<div className='relative'>
+								<div ref={menuRef} className='relative'>
 									<button
 										type='button'
 										title='More options'
@@ -165,6 +192,7 @@ export const HeatMap = ({
 
 									<MenuOptions
 										showMenuDropdown={showMenuDropdown}
+										setShowMenuDropdown={setShowMenuDropdown}
 										setSelectedTracker={setSelectedTracker}
 										setShowEditModal={setShowEditModal}
 										setTrackerId={setTrackerId}
