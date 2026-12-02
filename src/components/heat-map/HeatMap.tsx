@@ -7,7 +7,10 @@ import {
 	returnColorIntensity,
 	returnColorTheme,
 } from '../../constants/themes.ts';
+import { EditTracker } from '../../pages/EditTracker.tsx';
 import { AddEntryModal } from '../modals/AddEntryModal.tsx';
+import { ConfirmationModal } from '../modals/ConfirmationModal.tsx';
+import { MenuOptions } from './MenuOptions.tsx';
 import { Select } from './Select.tsx';
 import { Square } from './Square.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
@@ -19,9 +22,12 @@ export const HeatMap = ({
 	handleDeleteTracker,
 }: any) => {
 	const [expandedTracker, setExpandedTracker] = useState(null);
-	const [selectedTracker, setSelectedTracker] = useState(null);
+	const [selectedTracker, setSelectedTracker] = useState(tracker);
 	const [selectedDay, setSelectedDay] = useState(null);
 	const [showModal, setShowModal] = useState(false);
+	const [showEditModal, setShowEditModal] = useState(false);
+	const [showMenuDropdown, setShowMenuDropdown] = useState(false);
+	const [trackerId, setTrackerId] = useState(null);
 	// const [changed, setChanged] = useState(false);
 	const [showDropdown, setShowDropdown] = useState(false);
 	const theme = returnColorTheme(tracker.colorTheme);
@@ -120,7 +126,11 @@ export const HeatMap = ({
 								: '-translate-y-1.5 invisible grid-rows-[0fr] opacity-0'
 						} `}
 					>
-						<div className='flex items-center justify-between overflow-hidden pr-10'>
+						<div
+							className={`flex items-center justify-between pr-10 ${
+								showMenuDropdown ? 'overflow-visible' : 'overflow-hidden'
+							}`}
+						>
 							{tracker.type === 0 ? (
 								<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[580px]:text-[9px] max-[650px]:text-[11px]'>
 									<span>Current Streak: 3</span>
@@ -138,28 +148,29 @@ export const HeatMap = ({
 							)}
 
 							<div className='flex items-center gap-2'>
-								<button
-									type='button'
-									title='Delete tracker'
-									className='cursor-pointer rounded-full p-1.75 transition duration-200 hover:bg-white/10'
-								>
-									<Icon
-										icon='akar-icons:trash-can'
-										onClick={() => handleDeleteTracker(tracker.id)}
-										className='size-4 min-[700px]:size-4.5'
-									/>
-								</button>
+								<div className='relative'>
+									<button
+										type='button'
+										title='More options'
+										onClick={() => {
+											setShowMenuDropdown((prev) => !prev);
+										}}
+										className='relative cursor-pointer rounded-full p-1.75 transition duration-200 hover:bg-white/10'
+									>
+										<Icon
+											icon='akar-icons:more-vertical'
+											className='size-4 min-[700px]:size-4.5'
+										/>
+									</button>
 
-								<button
-									type='button'
-									title='Pin to your desktop'
-									className='cursor-pointer rounded-full p-1.75 transition duration-200 hover:bg-white/10'
-								>
-									<Icon
-										icon='akar-icons:pin'
-										className='size-4 min-[700px]:size-4.5'
+									<MenuOptions
+										showMenuDropdown={showMenuDropdown}
+										setSelectedTracker={setSelectedTracker}
+										setShowEditModal={setShowEditModal}
+										setTrackerId={setTrackerId}
+										tracker={tracker}
 									/>
-								</button>
+								</div>
 
 								<button
 									onClick={() => {
@@ -189,7 +200,9 @@ export const HeatMap = ({
 				</div>
 			</div>
 
-			{/* Day Details Modal */}
+			{/* Modals */}
+
+			{/* Day Details */}
 			<AddEntryModal
 				showModal={showModal}
 				hideModal={() => {
@@ -202,6 +215,22 @@ export const HeatMap = ({
 				selectedDay={selectedDay}
 				setSelectedDay={setSelectedDay}
 				trackers={trackers}
+				setTrackers={setTrackers}
+			/>
+
+			{/* Confirmation when deleting a tracker */}
+			<ConfirmationModal
+				trackerId={trackerId}
+				setTrackerId={setTrackerId}
+				handleDeleteTracker={handleDeleteTracker}
+			/>
+
+			{/* Edit tracker */}
+			<EditTracker
+				selectedTracker={selectedTracker}
+				setSelectedTracker={setSelectedTracker}
+				showEditModal={showEditModal}
+				setShowEditModal={setShowEditModal}
 				setTrackers={setTrackers}
 			/>
 		</>
