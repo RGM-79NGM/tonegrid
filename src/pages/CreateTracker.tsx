@@ -123,7 +123,7 @@ export const CreateTracker = () => {
 								className={`${
 									showTypeDropdown
 										? 'translate-y-0 opacity-100'
-										: `-translate-y-2 pointer-events-none bg-transparent opacity-0`
+										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
 								} absolute top-[105%] left-0 z-10 w-[90%] rounded-md border border-bg2 bg-bg2 transition duration-200`}
 							>
 								{habitTypes.map((habitType) => (
@@ -175,7 +175,7 @@ export const CreateTracker = () => {
 							className={`${
 								errors.name
 									? 'translate-y-0 opacity-100'
-									: `-translate-y-2 pointer-events-none bg-transparent opacity-0`
+									: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
 							} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
 						>
 							<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
@@ -203,7 +203,7 @@ export const CreateTracker = () => {
 								className={`${
 									errors.metric
 										? 'translate-y-0 opacity-100'
-										: `-translate-y-2 pointer-events-none bg-transparent opacity-0`
+										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
 								} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
 							>
 								<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
@@ -243,7 +243,7 @@ export const CreateTracker = () => {
 								className={`${
 									showColorDropdown
 										? 'translate-y-0 opacity-100'
-										: `-translate-y-2 pointer-events-none bg-transparent opacity-0`
+										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
 								} absolute top-[105%] left-0 grid w-[90%] grid-cols-2 rounded-md border border-bg2 bg-bg2 transition duration-200`}
 							>
 								{Object.entries(themes).map(([name, theme]) => (
