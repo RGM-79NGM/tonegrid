@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 export const Header = () => {
 	const navigate = useNavigate();
-	const totalHabits = JSON.parse(localStorage.getItem('habits') || '[]').length;
+	const trackers = JSON.parse(localStorage.getItem('trackers') || '[]').length;
 
 	return (
 		<div className='grid grid-cols-[0.2fr_2fr_1fr] items-center justify-between gap-5 bg-bg2 py-1.25 pl-[7.2%]'>
@@ -63,7 +63,7 @@ export const Header = () => {
 				>
 					<span className='pt-1 font-semibold text-[13px]'>Trackerlist</span>
 					<span className='rounded-full bg-rose-600 px-2 py-px font-bold text-xs'>
-						{totalHabits > 0 ? String(totalHabits).padStart(2, '0') : 0}
+						{trackers > 0 ? String(trackers).padStart(2, '0') : 0}
 					</span>
 				</button>
 
