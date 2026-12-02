@@ -12,19 +12,14 @@ export const AddEntryModal = ({
 	selectedDay,
 	setSelectedDay,
 }: any) => {
-	// console.log('tracker: ', selectedTracker);
-
 	const [trueOriginalDay, setTrueOriginalDay] = useState(selectedDay);
 	const colorTheme = selectedTracker
 		? themes[selectedTracker.colorTheme]
 		: themes.terminal;
 
 	function calculateBlockColor(someDay: any, completeTracker: any) {
-		// console.log('CompleteTracker: ', completeTracker);
-
 		if (completeTracker.type === 1) {
 			let squareColor: any;
-			// console.log('someDay: ', someDay);
 
 			if (someDay.dayNumber === null) {
 				squareColor = 'transparent';
@@ -83,7 +78,6 @@ export const AddEntryModal = ({
 
 		setTrackers(updatedTrackers);
 		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		// console.log('this is the updated value: ', updatedTracker.days);
 		hideModal(false);
 	}
 
@@ -114,8 +108,6 @@ export const AddEntryModal = ({
 					maximum = Number(d);
 				}
 			});
-
-			// console.log('😈 maximum: ', maximum);
 
 			// 2. Define 4 levels 25% over the maxium, in decreasing order
 			const level4 = maximum; // 100%
@@ -206,7 +198,7 @@ export const AddEntryModal = ({
 		const daysWithAmount = selectedTracker.days
 			.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
 			.map((dwa) => Number(dwa.amount));
-		console.log('♦  daysWithAmount: ', daysWithAmount);
+		// console.log('♦  daysWithAmount: ', daysWithAmount);
 
 		// Calculate the amount levels
 		let maximum = 0;
@@ -288,10 +280,10 @@ export const AddEntryModal = ({
 
 	return (
 		<div
-			className={`${!showModal ? 'invisible h-0 w-0 opacity-0 ' : 'visible fixed top-0 right-0 bottom-0 left-0 z-10 flex h-dvh w-dvw items-center justify-center bg-black/60 opacity-100'}`}
+			className={`fixed inset-0 z-10 flex items-center justify-center ${!showModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 opacity-100'}`}
 		>
 			<div
-				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : '-trasnlate-y-5 h-0 opacity-0'} rouded-md invisible absolute z-20 flex flex-col gap-3 rounded-sm border border-white/20 bg-bg2 p-4 transition duration-400`}
+				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : '-translate-y-5 pointer-events-none invisible h-0 overflow-hidden opacity-0'} absolute z-20 flex flex-col gap-3 rounded-sm border border-white/20 bg-bg2 p-4 transition duration-400`}
 			>
 				{showModal && selectedDay && (
 					<>
