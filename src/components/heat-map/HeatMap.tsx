@@ -68,7 +68,7 @@ export const HeatMap = ({
 				onBlur={() => setShowDropdown(false)}
 				className='flex flex-1 justify-center'
 			>
-				<div className='90vw,1200px)] flex w-[clamp(200px, flex-col items-center justify-center gap-2 rounded-md bg-bg2 p-3'>
+				<div className='flex flex-col items-center justify-center gap-2 rounded-md bg-bg2 p-3'>
 					<header className='flex w-full items-center justify-between pr-1 font-medium text-[18px] text-gray-200'>
 						<div className='flex items-center gap-5'>
 							<Select
