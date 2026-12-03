@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react';
 import dayjs from 'dayjs';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
 import {
@@ -12,22 +12,11 @@ import { AddEntryModal } from '../modals/AddEntryModal.tsx';
 import { ConfirmationModal } from '../modals/ConfirmationModal.tsx';
 import { MenuOptions } from './MenuOptions.tsx';
 import { Select } from './Select.tsx';
-import { Square } from './Square.tsx';
 import { AmountTrackerAnalytics } from './analytics/AmountTrackerAnalytics.tsx';
 import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.tsx';
+import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
+import { ThreeMonthsGrid } from './grids/ThreeMonthsGrid.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
-const TOTAL_WEEKS = 53;
-const DAYS_PER_WEEK = 7;
-// Tooltips are ~300px wide; on the outer columns, anchor them to the square's
-// edge instead of centering so they don't overflow the page horizontally.
-const TOOLTIP_EDGE_COLUMNS = 12;
-
-const getTooltipAlign = (dayIndex: number) => {
-	const column = Math.floor(dayIndex / DAYS_PER_WEEK);
-	if (column < TOOLTIP_EDGE_COLUMNS) return 'left';
-	if (column >= TOTAL_WEEKS - TOOLTIP_EDGE_COLUMNS) return 'right';
-	return 'center';
-};
 
 export const HeatMap = ({
 	tracker,
@@ -46,8 +35,41 @@ export const HeatMap = ({
 	const theme = returnColorTheme(tracker.colorTheme);
 	const totalAmount = calculateTotalAmount(tracker);
 	const totalDays = calculateTotalDays(tracker);
+	const [gridLayout, setGridLayout] = useState('currentYear');
 
 	const menuRef = useRef<HTMLDivElement>(null);
+
+	function returnGridLayout() {
+		switch (gridLayout) {
+			case 'currentYear':
+				return (
+					<CurrentYearGrid
+						tracker={tracker}
+						setSelectedTracker={setSelectedTracker}
+						setSelectedDay={setSelectedDay}
+						setShowModal={setShowModal}
+					/>
+				);
+			case '3M':
+				return (
+					<ThreeMonthsGrid
+						tracker={tracker}
+						setSelectedTracker={setSelectedTracker}
+						setSelectedDay={setSelectedDay}
+						setShowModal={setShowModal}
+					/>
+				);
+			default:
+				return (
+					<CurrentYearGrid
+						tracker={tracker}
+						setSelectedTracker={setSelectedTracker}
+						setSelectedDay={setSelectedDay}
+						setShowModal={setShowModal}
+					/>
+				);
+		}
+	}
 
 	useEffect(() => {
 		if (!showMenuDropdown) return;
@@ -72,6 +94,8 @@ export const HeatMap = ({
 					<header className='flex w-full items-center justify-between pr-1 font-medium text-[18px] text-gray-200'>
 						<div className='flex items-center gap-5'>
 							<Select
+								gridLayout={gridLayout}
+								setGridLayout={setGridLayout}
 								showDropDown={showDropdown}
 								setShowDropDown={setShowDropdown}
 							/>
@@ -127,24 +151,8 @@ export const HeatMap = ({
 							<div className='opacity-0'>sat</div>
 						</div>
 
-						{/* Days */}
-						<div className='grid grid-flow-col grid-cols-[repeat(53,var(--cell-size))] grid-rows-[repeat(7,var(--cell-size))] justify-center p-1 [--cell-size:12px] sm:gap-0.5 md:gap-0.5 lg:gap-0.75 xl:gap-1 min-[450px]:gap-0.5 sm:[--cell-size:9px] md:[--cell-size:11px] lg:[--cell-size:15px] xl:[--cell-size:15px] min-[450px]:[--cell-size:6px]'>
-							{tracker?.days?.map((day: any, i: any) => {
-								return (
-									<Fragment key={day.dayIndex}>
-										<Square
-											day={day}
-											tracker={tracker}
-											theme={theme}
-											setSelectedTracker={setSelectedTracker}
-											setSelectedDay={setSelectedDay}
-											setShowModal={setShowModal}
-											tooltipAlign={getTooltipAlign(i)}
-										/>
-									</Fragment>
-								);
-							})}
-						</div>
+						{/* Days grid */}
+						{returnGridLayout()}
 					</main>
 
 					<div

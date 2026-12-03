@@ -1,18 +1,30 @@
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
 
-export const Select = ({ showDropDown, setShowDropDown }) => {
+export const Select = ({
+	gridLayout,
+	setGridLayout,
+	showDropDown,
+	setShowDropDown,
+}) => {
 	const currentYear = String(new Date().getFullYear());
 	const [selectedDateRange, setSelectedDateRange] = useState(currentYear);
 
 	const dateRange = [
 		{
-			label: '12M',
-			value: '12M',
-		},
-		{
 			label: currentYear,
 			value: currentYear,
+			tag: 'currentYear',
+		},
+		{
+			label: '3M',
+			value: '3M',
+			tag: '3M',
+		},
+		{
+			label: '12M',
+			value: '12M',
+			tag: '12M',
 		},
 	];
 
@@ -39,12 +51,20 @@ export const Select = ({ showDropDown, setShowDropDown }) => {
 						: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
 				} absolute top-[105%] left-0 z-10 w-[90%] rounded-md border border-bg2 bg-bg2 transition duration-200`}
 			>
-				{dateRange.map((range, i) => (
+				{dateRange.map((range) => (
 					<li
-						key={i}
+						key={range.value}
+						onKeyDown={() => {
+							if (selectedDateRange !== range.value) {
+								setSelectedDateRange(range.value);
+								setGridLayout(range.tag);
+							}
+							setShowDropDown((prev) => !prev);
+						}}
 						onClick={() => {
 							if (selectedDateRange !== range.value) {
 								setSelectedDateRange(range.value);
+								setGridLayout(range.tag);
 							}
 							setShowDropDown((prev) => !prev);
 						}}
