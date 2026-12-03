@@ -1,3 +1,4 @@
+import { Icon } from '@iconify/react';
 import dayjs from 'dayjs';
 
 const ARROW_ALIGN_CLASSES = {
@@ -18,12 +19,18 @@ export const ToolTip = ({ tracker, day, align = 'center' }: any) => {
 			{/* For binary trackers*/}
 			{tracker?.type === 0 ? (
 				<div className='whitespace-nowrap'>
-					<div>{`${day?.checked ? 'Done' : 'No activity'} ${formattedDate}`}</div>
+					<div className='flex items-center gap-2'>
+						{`${day?.checked ? 'Done' : 'No activity'} ${formattedDate}`}{' '}
+						{day?.notes?.length > 0 && <Icon icon='charm:notes' className='' />}
+					</div>
 				</div>
 			) : (
 				/* For amount trackers*/
 				<div className='whitespace-nowrap'>
-					<div>{`${day?.amount} ${tracker?.metric} ${formattedDate}`}</div>
+					<div className='flex items-center gap-2'>
+						{`${day?.amount} ${tracker?.metric} ${formattedDate}`}
+						{day?.notes?.length > 0 && <Icon icon='charm:notes' className='' />}
+					</div>
 				</div>
 			)}
 
