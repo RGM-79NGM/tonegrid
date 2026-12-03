@@ -13,6 +13,8 @@ import { ConfirmationModal } from '../modals/ConfirmationModal.tsx';
 import { MenuOptions } from './MenuOptions.tsx';
 import { Select } from './Select.tsx';
 import { Square } from './Square.tsx';
+import { AmountTrackerAnalytics } from './analytics/AmountTrackerAnalytics.tsx';
+import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 const TOTAL_WEEKS = 53;
 const DAYS_PER_WEEK = 7;
@@ -33,7 +35,6 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
-	console.log('this is the tracker: ', tracker);
 	const [expandedTracker, setExpandedTracker] = useState(null);
 	const [selectedTracker, setSelectedTracker] = useState(tracker);
 	const [selectedDay, setSelectedDay] = useState(null);
@@ -158,20 +159,11 @@ export const HeatMap = ({
 								showMenuDropdown ? 'overflow-visible' : 'overflow-hidden'
 							}`}
 						>
+							{/* Analytics */}
 							{tracker.type === 0 ? (
-								<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[580px]:text-[9px] max-[650px]:text-[11px]'>
-									<span>Current Streak: 3</span>
-									<span>Longest streak: 20</span>
-									{/* <span>Average: 2</span> */}
-									<span>Total entries: 10 days</span>
-								</div>
+								<CheckboxTrackerAnalytics tracker={tracker} />
 							) : (
-								<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[580px]:text-[9px] max-[650px]:text-[11px] max-[700px]:text-xs'>
-									<span>Today: $10.00</span>
-									<span>Average: $21.00</span>
-									<span>Current streak: 5</span>
-									<span>Total: $3,231,000.000</span>
-								</div>
+								<AmountTrackerAnalytics tracker={tracker} />
 							)}
 
 							<div className='flex items-center gap-2'>
