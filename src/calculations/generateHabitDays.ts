@@ -3,7 +3,6 @@ import dayjs from 'dayjs';
 const year = new Date().getFullYear();
 const firstWeekDay = new Date(year, 0, 1).getDay(); // week day number e,g: 4
 const lastWeekDay = new Date(year, 11, 31).getDay(); // week day number e,g: 4
-console.log('lastweekday', lastWeekDay);
 const totalDays = Array.from({ length: 371 }, (_, i) => i); // 0 -> 370 = 371
 
 export function generateBinaryTrackerDays() {
