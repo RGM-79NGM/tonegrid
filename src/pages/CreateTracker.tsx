@@ -101,7 +101,7 @@ export const CreateTracker = () => {
 				<h1 className='font-nunito text-3xl'>Create a new tracker</h1>
 
 				{/* Fields */}
-				<div className='*:bg- grid w-full grid-rows-[repeat(3,1fr)_auto] gap-8 p-[5%]'>
+				<div className='grid w-full grid-rows-[repeat(3,1fr)_auto] gap-8 p-[5%]'>
 					<div className='flex flex-col gap-1'>
 						Tracker Type
 						<div className='relative flex flex-col gap-2'>
