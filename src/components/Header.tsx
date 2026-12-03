@@ -1,8 +1,10 @@
 import { Icon } from '@iconify/react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // import logo from '../../public/logo-3.svg';
 
-export const Header = () => {
+export const Header = ({ filters, setFilters }) => {
+	const [showDropdown, setShowDropdown] = useState(false);
 	const navigate = useNavigate();
 	const trackers = JSON.parse(localStorage.getItem('trackers') || '[]').length;
 
@@ -22,18 +24,86 @@ export const Header = () => {
 
 			{/* Search bar */}
 			<div className='flex h-8 w-full items-center gap-2 rounded-md bg-white px-2 text-zinc-800'>
-				<button
-					type='button'
-					className='flex h-full items-center gap-2 justify-self-start border-black/50 border-r pr-2 pl-1.25 font-medium text-sm'
-				>
-					All
-					<Icon
-						icon='akar-icons:triangle-down-fill'
-						onClick={() => navigate('/settings')}
-						className='cursor-pointer transition duration-100 sm:size-4.5 md:size-2 lg:size-2 xl:size-3'
-					/>
-				</button>
+				<div className='relative'>
+					<button
+						onClick={() => setShowDropdown((prev) => !prev)}
+						type='button'
+						className='flex h-full cursor-pointer items-center gap-2 justify-self-start border-black/50 border-r pr-2 pl-1.25 font-medium text-sm'
+					>
+						{filters.type === null
+							? 'All'
+							: filters.type === 0
+								? 'Checkbox'
+								: 'Amount'}
+						<Icon
+							icon='akar-icons:triangle-down-fill'
+							className='transition duration-100 sm:size-4.5 md:size-2 lg:size-2 xl:size-3'
+						/>
+					</button>
+
+					{/* Dropdown */}
+					<div
+						className={`
+							${
+								showDropdown
+									? 'visible translate-y-1 opacity-100'
+									: '-translate-y-1 pointer-events-none invisible opacity-0'
+							}transition -left-2 absolute top-7 z-50 min-w-35 duration-250 ease-in-out `}
+					>
+						<ul className='*:justify-baseline rounded-sm border border-white/10 bg-bg2 text-base1 *:flex *:w-full *:cursor-pointer *:p-2'>
+							<button
+								onClick={() => {
+									if (filters.type === null) {
+										setShowDropdown(false);
+										return;
+									}
+
+									setFilters((prev) => ({ ...prev, type: null }));
+									setShowDropdown(false);
+								}}
+								type='button'
+								className='transition duration-200 hover:bg-white/10'
+							>
+								All
+							</button>
+							<button
+								onClick={() => {
+									if (filters.type === 0) {
+										setShowDropdown(false);
+										return;
+									}
+
+									setFilters((prev) => ({ ...prev, type: 0 }));
+									setShowDropdown(false);
+								}}
+								type='button'
+								className='transition duration-200 hover:bg-white/10'
+							>
+								Checkbox
+							</button>
+							<button
+								onClick={() => {
+									if (filters.type === 1) {
+										setShowDropdown(false);
+										return;
+									}
+
+									setFilters((prev) => ({ ...prev, type: 1 }));
+									setShowDropdown(false);
+								}}
+								type='button'
+								className='transition duration-200 hover:bg-white/10'
+							>
+								Amount
+							</button>{' '}
+						</ul>
+					</div>
+				</div>
 				<input
+					value={filters.search}
+					onChange={(e) =>
+						setFilters((prev) => ({ ...prev, search: e.target.value }))
+					}
 					type='text'
 					placeholder='Search trackers'
 					className='w-full border-0 px-2 py-1.25 text-sm outline-none focus:ring-0'

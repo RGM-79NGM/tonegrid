@@ -1,10 +1,37 @@
 import { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { HeatMap } from '../components/heat-map/HeatMap';
 
 export const Home = () => {
+	const { filters } = useOutletContext<any>();
 	const [trackers, setTrackers] = useState(
 		JSON.parse(localStorage.getItem('trackers') || '[]'),
 	);
+
+	const filteredTrackers = returnFilteredTrackers();
+	// filters.search.length < 2
+	// 	? trackers
+	// 	: trackers.filter(
+	// 			(t) =>
+	// 				t.name?.toLowerCase().includes(filters.search.toLowerCase()) &&
+	// 				t.type === filters.type,
+	// 		);
+	//
+	function returnFilteredTrackers() {
+		let localTrackers = trackers;
+
+		if (filters.type !== null) {
+			localTrackers = localTrackers.filter((lt) => lt.type === filters.type);
+		}
+
+		if (filters.search.length > 2) {
+			localTrackers = localTrackers.filter((lt) =>
+				lt.name?.toLowerCase().includes(filters.search.toLowerCase()),
+			);
+		}
+
+		return localTrackers;
+	}
 
 	function handleDeleteTracker(trackerId) {
 		const updatedTrackers = trackers.filter((t) => t.id !== trackerId);
@@ -21,7 +48,7 @@ export const Home = () => {
 				</main>
 			) : (
 				<main className='flex flex-col items-center justify-center gap-5 py-20'>
-					{trackers.map((tracker) => (
+					{filteredTrackers.map((tracker) => (
 						<div key={tracker.id} className=''>
 							<HeatMap
 								tracker={tracker}
