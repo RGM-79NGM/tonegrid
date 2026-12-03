@@ -298,7 +298,7 @@ export const AddEntryModal = ({
 							<button
 								type='button'
 								onClick={() => hideModal()}
-								className='hover:-translate-y-0.5 cursor-pointer rounded-md bg-white/10 px-0.75 py-px font-medium text-sm transition duration-150'
+								className='hover:-translate-y-0.5 cursor-pointer rounded-md bg-white/10 px-0.75 py-px font-semibold text-sm transition duration-150'
 							>
 								Esc
 							</button>
