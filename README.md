@@ -1,3 +1,3 @@
 # Maple
 
-A desktop habit tracker app(currently in the beta version)
+A desktop/web heatmap tracker application(currently in beta version)
