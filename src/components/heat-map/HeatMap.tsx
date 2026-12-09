@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
+import { generate12MonthDays } from '../../calculations/generate365Days.ts';
 import {
 	returnColorIntensity,
 	returnColorTheme,
@@ -38,6 +39,9 @@ export const HeatMap = ({
 	const [gridLayout, setGridLayout] = useState('currentYear');
 
 	const menuRef = useRef<HTMLDivElement>(null);
+
+	const twelveMonthDays = generate12MonthDays(tracker);
+	console.log('Those are the 12M days', twelveMonthDays);
 
 	function returnGridLayout() {
 		switch (gridLayout) {
