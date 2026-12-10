@@ -44,8 +44,8 @@ export function generate12MonthDays(tracker) {
 	);
 	let previousYearDays = [];
 
-	const remainingAmountOfDays = 365 - currentYearDays.length;
-	const startOfPreviousYear = 365 - remainingAmountOfDays;
+	const remainingAmountOfDays = 370 - currentYearDays.length;
+	const startOfPreviousYear = 370 - remainingAmountOfDays;
 	// Check if there's days from the previous year(2025);
 	// If there is, then add those remaining days to `mountedDays`;
 
@@ -63,8 +63,17 @@ export function generate12MonthDays(tracker) {
 				(_, i) => {
 					const dayToReturn = {
 						dayIndex: i,
+						dayNumber: i,
+						// Dynamically set the tracker property 0 === checked 1 === amount
+						[tracker.type === 0 ? 'checked' : 'amount']:
+							tracker.type === 0 ? false : 0,
+						blockColor: 'var(--color-bg)',
+						hideEventsStyle: {
+							pointerEvents: 'auto',
+						},
+
 						dayLabel: dayjs(`${previousYear}-01-01`)
-							.add(startOfPreviousYear + i - 1, 'day')
+							.add(startOfPreviousYear + i, 'day')
 							.format('YYYY-MM-DD'),
 					};
 
