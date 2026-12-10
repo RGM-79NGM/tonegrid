@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
+import { generate3MonthDays } from '../../calculations/generate90Days.ts';
 import { generate12MonthDays } from '../../calculations/generate365Days.ts';
 import {
 	returnColorIntensity,
@@ -16,6 +17,7 @@ import { Select } from './Select.tsx';
 import { AmountTrackerAnalytics } from './analytics/AmountTrackerAnalytics.tsx';
 import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.tsx';
 import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
+import { SixMonthsGrid } from './grids/SixMonthsGrid.tsx';
 import { ThreeMonthsGrid } from './grids/ThreeMonthsGrid.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 
@@ -41,6 +43,7 @@ export const HeatMap = ({
 	const menuRef = useRef<HTMLDivElement>(null);
 
 	const twelveMonthDays = generate12MonthDays(tracker);
+	const threeMonthDays = generate3MonthDays(tracker);
 	console.log('Those are the 12M days', twelveMonthDays);
 
 	function returnGridLayout() {
@@ -57,7 +60,25 @@ export const HeatMap = ({
 			case '3M':
 				return (
 					<ThreeMonthsGrid
-						tracker={tracker}
+						tracker={{ ...tracker, days: threeMonthDays }}
+						setSelectedTracker={setSelectedTracker}
+						setSelectedDay={setSelectedDay}
+						setShowModal={setShowModal}
+					/>
+				);
+			case '6M':
+				return (
+					<SixMonthsGrid
+						tracker={{ ...tracker, days: threeMonthDays }}
+						setSelectedTracker={setSelectedTracker}
+						setSelectedDay={setSelectedDay}
+						setShowModal={setShowModal}
+					/>
+				);
+			case '12M':
+				return (
+					<CurrentYearGrid
+						tracker={{ ...tracker, days: twelveMonthDays }}
 						setSelectedTracker={setSelectedTracker}
 						setSelectedDay={setSelectedDay}
 						setShowModal={setShowModal}
@@ -213,7 +234,7 @@ export const HeatMap = ({
 												(d) => d.dayLabel === today,
 											);
 
-											console.log('Tracker date: ', trackerDate);
+											// console.log('Tracker date: ', trackerDate);
 
 											setSelectedDay(trackerDate);
 											return trackerDate;

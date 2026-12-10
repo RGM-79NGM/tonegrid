@@ -57,10 +57,10 @@ export const CheckboxTrackerAnalytics = ({ tracker }) => {
 				st.days.some((d) => d === checkedDay),
 			);
 
-			console.log(
-				`Is ${checkedDay} already in some streak: `,
-				isAlreadyInSomeStreak,
-			);
+			// console.log(
+			// 	`Is ${checkedDay} already in some streak: `,
+			// 	isAlreadyInSomeStreak,
+			// );
 
 			if (isAlreadyInSomeStreak) {
 				continue;
@@ -87,7 +87,7 @@ export const CheckboxTrackerAnalytics = ({ tracker }) => {
 
 						if (isBeforeTheDay) {
 							isInsideAnyStreak = true;
-							console.log(`${checkedDay} is before ${sd}? `, isBeforeTheDay);
+							// console.log(`${checkedDay} is before ${sd}? `, isBeforeTheDay);
 							streaks[streakIndex].days.splice(
 								i === 0 ? 0 : i - 1,
 								0,
@@ -95,7 +95,7 @@ export const CheckboxTrackerAnalytics = ({ tracker }) => {
 							);
 						} else if (isAfterTheDay) {
 							isInsideAnyStreak = true;
-							console.log(`${checkedDay} is after ${sd}? `, isAfterTheDay);
+							// console.log(`${checkedDay} is after ${sd}? `, isAfterTheDay);
 							streaks[streakIndex].days.splice(i + 1, 0, checkedDay);
 						}
 						//       else {
@@ -118,8 +118,8 @@ export const CheckboxTrackerAnalytics = ({ tracker }) => {
 				});
 			}
 		}
-		console.log('totalEntries: ', totalEntries);
-		console.log('streaks: ', streaks);
+		// console.log('totalEntries: ', totalEntries);
+		// console.log('streaks: ', streaks);
 
 		return streaks;
 	}

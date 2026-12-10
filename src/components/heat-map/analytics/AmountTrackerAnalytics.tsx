@@ -69,10 +69,10 @@ export const AmountTrackerAnalytics = ({ tracker }) => {
 				st.days.some((d) => d === dayWithAmount),
 			);
 
-			console.log(
-				`Is ${dayWithAmount} already in some streak: `,
-				isAlreadyInSomeStreak,
-			);
+			// console.log(
+			// 	`Is ${dayWithAmount} already in some streak: `,
+			// 	isAlreadyInSomeStreak,
+			// );
 
 			if (isAlreadyInSomeStreak) {
 				continue;
@@ -99,7 +99,7 @@ export const AmountTrackerAnalytics = ({ tracker }) => {
 
 						if (isBeforeTheDay) {
 							isInsideAnyStreak = true;
-							console.log(`${dayWithAmount} is before ${sd}? `, isBeforeTheDay);
+							// console.log(`${dayWithAmount} is before ${sd}? `, isBeforeTheDay);
 							streaks[streakIndex].days.splice(
 								i === 0 ? 0 : i - 1,
 								0,
@@ -107,7 +107,7 @@ export const AmountTrackerAnalytics = ({ tracker }) => {
 							);
 						} else if (isAfterTheDay) {
 							isInsideAnyStreak = true;
-							console.log(`${dayWithAmount} is after ${sd}? `, isAfterTheDay);
+							// console.log(`${dayWithAmount} is after ${sd}? `, isAfterTheDay);
 							streaks[streakIndex].days.splice(i + 1, 0, dayWithAmount);
 						}
 						//       else {
@@ -130,8 +130,8 @@ export const AmountTrackerAnalytics = ({ tracker }) => {
 				});
 			}
 		}
-		console.log('totalEntries: ', totalEntries);
-		console.log('streaks: ', streaks);
+		// console.log('totalEntries: ', totalEntries);
+		// console.log('streaks: ', streaks);
 
 		return streaks;
 	}

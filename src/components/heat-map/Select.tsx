@@ -22,6 +22,11 @@ export const Select = ({
 			tag: '3M',
 		},
 		{
+			label: '6M',
+			value: '6M',
+			tag: '6M',
+		},
+		{
 			label: '12M',
 			value: '12M',
 			tag: '12M',
