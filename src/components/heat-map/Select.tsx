@@ -6,29 +6,30 @@ export const Select = ({
 	setGridLayout,
 	showDropDown,
 	setShowDropDown,
+	tracker,
+	selectedYear,
+	setSelectedYear,
 }) => {
 	const currentYear = String(new Date().getFullYear());
 	const [selectedDateRange, setSelectedDateRange] = useState(currentYear);
+	const trackerYears = tracker.years.map((ty) => ({
+		label: ty.label,
+		tag: currentYear,
+		isAWholeYear: true,
+	}));
 
 	const dateRange = [
-		{
-			label: currentYear,
-			value: currentYear,
-			tag: 'currentYear',
-		},
+		...trackerYears,
 		{
 			label: '3M',
-			value: '3M',
 			tag: '3M',
 		},
 		{
 			label: '6M',
-			value: '6M',
 			tag: '6M',
 		},
 		{
 			label: '12M',
-			value: '12M',
 			tag: '12M',
 		},
 	];
@@ -58,17 +59,39 @@ export const Select = ({
 			>
 				{dateRange.map((range) => (
 					<li
-						key={range.value}
+						key={range.label}
 						onKeyDown={() => {
-							if (selectedDateRange !== range.value) {
-								setSelectedDateRange(range.value);
+							if (selectedDateRange !== range.label) {
+								if (
+									range.isAWholeYear &&
+									selectedDateRange !== range.label &&
+									selectedYear.label !== range.label
+								) {
+									setSelectedYear(
+										trackerYears.find(
+											(ty) => String(ty.label) === String(range.label),
+										),
+									);
+								}
+								setSelectedDateRange(range.label);
 								setGridLayout(range.tag);
 							}
 							setShowDropDown((prev) => !prev);
 						}}
 						onClick={() => {
-							if (selectedDateRange !== range.value) {
-								setSelectedDateRange(range.value);
+							if (selectedDateRange !== range.label) {
+								if (
+									range.isAWholeYear &&
+									selectedDateRange !== range.label &&
+									selectedYear.label !== range.label
+								) {
+									setSelectedYear(
+										trackerYears.find(
+											(ty) => String(ty.label) === String(range.label),
+										),
+									);
+								}
+								setSelectedDateRange(range.label);
 								setGridLayout(range.tag);
 							}
 							setShowDropDown((prev) => !prev);

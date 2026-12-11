@@ -1,8 +1,9 @@
 import dayjs from 'dayjs';
 
-export const CheckboxTrackerAnalytics = ({ tracker }) => {
+export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 	// Tracker info
-	const totalEntries = tracker.days.filter((d) => d.checked);
+	const totalEntries = selectedYear.days.filter((d) => d.checked);
+
 	const streaks = calculateStreakInfo();
 	const longestStreak = findLongestStreak();
 	const currentStreak = findCurrentStreak();

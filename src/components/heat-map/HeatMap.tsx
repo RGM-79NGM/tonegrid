@@ -5,6 +5,7 @@ import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
 import { generate3MonthDays } from '../../calculations/generate90Days.ts';
 import { generate12MonthDays } from '../../calculations/generate365Days.ts';
+import { generate12MonthDays2 } from '../../calculations/generate365Days2.ts';
 import {
 	returnColorIntensity,
 	returnColorTheme,
@@ -28,6 +29,7 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
+	const currentYear = String(dayjs().year());
 	const [expandedTracker, setExpandedTracker] = useState(null);
 	const [selectedTracker, setSelectedTracker] = useState(tracker);
 	const [selectedDay, setSelectedDay] = useState(null);
@@ -38,14 +40,18 @@ export const HeatMap = ({
 	const [showDropdown, setShowDropdown] = useState(false);
 	const theme = returnColorTheme(tracker.colorTheme);
 	const totalAmount = calculateTotalAmount(tracker);
-	const totalDays = calculateTotalDays(tracker);
 	const [gridLayout, setGridLayout] = useState('currentYear');
+	const [selectedYear, setSelectedYear] = useState(
+		tracker.years.find((ty) => String(ty.label) === String(currentYear)),
+	);
+	const totalDays = calculateTotalDays(selectedYear);
 
 	const menuRef = useRef<HTMLDivElement>(null);
 
-	const twelveMonthDays = generate12MonthDays(tracker);
-	const threeMonthDays = generate3MonthDays(tracker);
-	console.log('Those are the 12M days', twelveMonthDays);
+	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
+	// console.log('twelveMonthDays: ', twelveMonthDays);
+	// const threeMonthDays = generate3MonthDays(tracker);
+	// console.log('Those are the 12M days', twelveMonthDays);
 
 	function returnGridLayout() {
 		switch (gridLayout) {
@@ -53,33 +59,46 @@ export const HeatMap = ({
 				return (
 					<CurrentYearGrid
 						tracker={tracker}
+						selectedYear={selectedYear}
 						setSelectedTracker={setSelectedTracker}
 						setSelectedDay={setSelectedDay}
 						setShowModal={setShowModal}
 					/>
 				);
-			case '3M':
-				return (
-					<ThreeMonthsGrid
-						tracker={{ ...tracker, days: threeMonthDays }}
-						setSelectedTracker={setSelectedTracker}
-						setSelectedDay={setSelectedDay}
-						setShowModal={setShowModal}
-					/>
-				);
-			case '6M':
-				return (
-					<SixMonthsGrid
-						tracker={{ ...tracker, days: threeMonthDays }}
-						setSelectedTracker={setSelectedTracker}
-						setSelectedDay={setSelectedDay}
-						setShowModal={setShowModal}
-					/>
-				);
+			// case '3M':
+			// 	return (
+			// 		<ThreeMonthsGrid
+			// 			tracker={{ ...tracker, days: threeMonthDays }}
+			// 			setSelectedTracker={setSelectedTracker}
+			// 			setSelectedDay={setSelectedDay}
+			// 			setShowModal={setShowModal}
+			// 		/>
+			// 	);
+			// case '6M':
+			// 	return (
+			// 		<SixMonthsGrid
+			// 			tracker={{ ...tracker, days: threeMonthDays }}
+			// 			setSelectedTracker={setSelectedTracker}
+			// 			setSelectedDay={setSelectedDay}
+			// 			setShowModal={setShowModal}
+			// 		/>
+			// 	);
 			case '12M':
 				return (
 					<CurrentYearGrid
-						tracker={{ ...tracker, days: twelveMonthDays }}
+						tracker={{
+							...tracker,
+							years: tracker.years.map((ty) => {
+								let yearToReturn = {};
+								if (String(ty.label) === String(currentYear)) {
+									yearToReturn = { ...ty, days: twelveMonthDays };
+								} else {
+									yearToReturn = { ...ty };
+								}
+								return yearToReturn;
+							}),
+						}}
+						selectedYear={selectedYear}
 						setSelectedTracker={setSelectedTracker}
 						setSelectedDay={setSelectedDay}
 						setShowModal={setShowModal}
@@ -88,6 +107,7 @@ export const HeatMap = ({
 			default:
 				return (
 					<CurrentYearGrid
+						selectedYear={selectedYear}
 						tracker={tracker}
 						setSelectedTracker={setSelectedTracker}
 						setSelectedDay={setSelectedDay}
@@ -124,6 +144,9 @@ export const HeatMap = ({
 								setGridLayout={setGridLayout}
 								showDropDown={showDropdown}
 								setShowDropDown={setShowDropdown}
+								tracker={tracker}
+								selectedYear={selectedYear}
+								setSelectedYear={setSelectedYear}
 							/>
 							<div className='flex items-center gap-2'>
 								<span className='text-base1 text-sm lg:text-base xl:text-md'>
@@ -195,9 +218,12 @@ export const HeatMap = ({
 						>
 							{/* Analytics */}
 							{tracker.type === 0 ? (
-								<CheckboxTrackerAnalytics tracker={tracker} />
+								<CheckboxTrackerAnalytics selectedYear={selectedYear} />
 							) : (
-								<AmountTrackerAnalytics tracker={tracker} />
+								<AmountTrackerAnalytics
+									tracker={tracker}
+									selectedYear={selectedYear}
+								/>
 							)}
 
 							<div className='flex items-center gap-2'>
@@ -231,7 +257,7 @@ export const HeatMap = ({
 										setSelectedDay(() => {
 											setSelectedTracker(tracker);
 											const today = dayjs().format('YYYY-MM-DD');
-											const trackerDate = tracker.days.find(
+											const trackerDate = selectedYear.days.find(
 												(d) => d.dayLabel === today,
 											);
 

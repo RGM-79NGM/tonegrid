@@ -1,11 +1,13 @@
 import dayjs from 'dayjs';
 
-export const AmountTrackerAnalytics = ({ tracker }) => {
+export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 	const today = dayjs().format('YYYY-MM-DD');
 
 	// Tracker info
-	const totalEntries = tracker.days.filter((d) => d.amount > 0);
-	const todaysAmount = tracker.days.find((d) => d.dayLabel === today).amount;
+	const totalEntries = selectedYear.days.filter((d) => d.amount > 0);
+	const todaysAmount = selectedYear.days.find(
+		(d) => d.dayLabel === today,
+	).amount;
 	const totalAmount = calculateTotal();
 	const averageAmount = totalAmount / totalEntries.length;
 
@@ -29,7 +31,7 @@ export const AmountTrackerAnalytics = ({ tracker }) => {
 
 	function calculateTotal() {
 		let sum = 0;
-		sum = tracker.days.reduce((acc, d) => acc + Number(d.amount), 0);
+		sum = selectedYear.days.reduce((acc, d) => acc + Number(d.amount), 0);
 
 		return sum;
 	}
