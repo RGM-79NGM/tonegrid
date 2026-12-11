@@ -37,9 +37,9 @@
 # Entry registration modal
 [x] show the metric field if it's an amount type tracker 
 [x] check if the metric is of type 1, so it displays the amount field
+[x] customize additional info of binary trackers 
 
 
-# Old todo list
 10-16-2026
 [ ] CreateHabit -> use the new `generateHabitDays` function in the CreateHabit component and replace
 the property `entries` with `days`

@@ -19,6 +19,7 @@ import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.t
 import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
 import { SixMonthsGrid } from './grids/SixMonthsGrid.tsx';
 import { ThreeMonthsGrid } from './grids/ThreeMonthsGrid.tsx';
+// import { Square } from './Square.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 
 export const HeatMap = ({
