@@ -9,6 +9,7 @@ import {
 } from '../calculations/generateHabitDays';
 import { habitTypes } from '../constants/habitTypes';
 import { themes } from '../constants/themes';
+const currentYear = String(dayjs().year());
 
 interface Tracker {
 	id?: string;
@@ -16,12 +17,18 @@ interface Tracker {
 	metric?: string;
 	average?: number;
 	type?: number;
+	selectedLayout?: string;
 	colorTheme?: string;
-	days?: object[];
 	level1: number;
 	level2: number;
 	level3: number;
 	level4: number;
+	years: [
+		{
+			label: string;
+			days?: object[];
+		},
+	];
 }
 
 export const CreateTracker = () => {
@@ -30,10 +37,11 @@ export const CreateTracker = () => {
 		id: uuidv4(),
 		name: '',
 		metric: '',
-		average: 0,
 		type: habitTypes[0].id, // 0 = binary; 1 = amount;
+		years: [{ label: currentYear, days: [] }],
+		average: 0,
+		selectedLayout: 'currentYear',
 		colorTheme: Object.keys(themes)[0],
-		days: [],
 		level1: 0,
 		level2: 0,
 		level3: 0,
@@ -77,7 +85,7 @@ export const CreateTracker = () => {
 
 		const finalData = {
 			...newTracker,
-			days: generatedDays,
+			years: [{ label: currentYear, days: generatedDays }],
 			createAt: timestamp,
 		};
 
