@@ -35,7 +35,6 @@ export const Home = () => {
 
 	function handleDeleteTracker(trackerId) {
 		const updatedTrackers = trackers.filter((t) => t.id !== trackerId);
-		console.log('handleDeleteTracker called', updatedTrackers);
 		setTrackers(updatedTrackers);
 		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 	}

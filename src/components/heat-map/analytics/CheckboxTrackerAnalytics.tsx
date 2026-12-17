@@ -18,11 +18,6 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 	const currentStreakMessage = `Current Streak: ${currentStreak === 0 ? 0 : String(currentStreak).padStart(2, '0')} ${currentStreak === 1 ? 'day' : 'days'}`;
 	const longestStreakMessage = `Longest Streak: ${longestStreak === 0 ? 0 : String(longestStreak).padStart(2, '0')} ${longestStreak === 1 ? 'day' : 'days'}`;
 
-	// console.log('♦  totalEntries ', totalEntries);
-	// console.log('♦  streaks ', streaks);
-	// console.log('♦  longest streak ', longestStreak);
-	// console.log('♦  current streak ', currentStreak);
-
 	function findCurrentStreak() {
 		const yesterday = dayjs().subtract(1, 'day').format('YYYY-MM-DD');
 		const today = dayjs().format('YYYY-MM-DD');
@@ -58,11 +53,6 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 				st.days.some((d) => d === checkedDay),
 			);
 
-			// console.log(
-			// 	`Is ${checkedDay} already in some streak: `,
-			// 	isAlreadyInSomeStreak,
-			// );
-
 			if (isAlreadyInSomeStreak) {
 				continue;
 			}
@@ -88,7 +78,6 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 
 						if (isBeforeTheDay) {
 							isInsideAnyStreak = true;
-							// console.log(`${checkedDay} is before ${sd}? `, isBeforeTheDay);
 							streaks[streakIndex].days.splice(
 								i === 0 ? 0 : i - 1,
 								0,
@@ -96,16 +85,9 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 							);
 						} else if (isAfterTheDay) {
 							isInsideAnyStreak = true;
-							// console.log(`${checkedDay} is after ${sd}? `, isAfterTheDay);
 							streaks[streakIndex].days.splice(i + 1, 0, checkedDay);
 						}
 						//       else {
-						// 	console.log(
-						// 		'creating a new streak object for: ',
-						// 		dayWithAmount,
-						// 		' because it is not before or after ',
-						// 		sd,
-						// 	);
 						// 	// Finally if the day is not one day before or after all the days inside some streak, create a new streak with that day
 						// 	streaks = [...streaks, { days: [dayWithAmount] }];
 						// }
@@ -119,8 +101,6 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 				});
 			}
 		}
-		// console.log('totalEntries: ', totalEntries);
-		// console.log('streaks: ', streaks);
 
 		return streaks;
 	}

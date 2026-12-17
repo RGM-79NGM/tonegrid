@@ -27,7 +27,6 @@ export const ThreeMonthsGrid = ({
 	const todayIndexInTracker = tracker.days.find(
 		(td) => td.dayLabel === todayDate,
 	).dayIndex;
-	console.log('x', todayIndexInTracker);
 
 	const limitDay = todayIndexInTracker - 90;
 

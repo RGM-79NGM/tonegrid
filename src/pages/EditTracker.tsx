@@ -45,7 +45,6 @@ export const EditTracker = ({
 				})),
 			};
 		}
-		// console.log('Some change happened of the validation failed');
 
 		const updatedTrackers = trackers.map((t) =>
 			t.id === selectedTracker.id ? finalTracker : t,

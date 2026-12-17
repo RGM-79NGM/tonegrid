@@ -1,9 +1,6 @@
 import dayjs from 'dayjs';
 
 export function generate12MonthDays2(tracker, selectedYear) {
-	// console.log('selectedYear', selectedYear);
-	// console.log('tracker received: ', tracker);
-
 	const today = dayjs();
 	const weekDay = today.day();
 	const startDate = today.subtract(370, 'day');
@@ -13,8 +10,6 @@ export function generate12MonthDays2(tracker, selectedYear) {
 	daysToSend = Array.from({ length: 371 }, (_, index) => {
 		const date = startDate.add(index, 'day');
 		const formattedDate = date.format('YYYY-MM-DD');
-		// console.log('DATE year: ', date.year());
-		// console.log('current year:', currentYear);
 
 		let dayToAdd = {};
 
@@ -22,7 +17,6 @@ export function generate12MonthDays2(tracker, selectedYear) {
 		// if the tracker already has that year. If so, we add its existing day.
 		// If it doesn't, we add a new day object
 		if (date.year() !== currentYear) {
-			// console.log('year');
 			const alreadyHasDaysFromPreviousYear = tracker.years.some(
 				(ty) => ty.label === String(date.year()),
 			);

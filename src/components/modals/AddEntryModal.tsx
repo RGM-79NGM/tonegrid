@@ -198,7 +198,6 @@ export const AddEntryModal = ({
 		const daysWithAmount = selectedTracker.days
 			.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
 			.map((dwa) => Number(dwa.amount));
-		// console.log('♦  daysWithAmount: ', daysWithAmount);
 
 		// Calculate the amount levels
 		let maximum = 0;

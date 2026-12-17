@@ -4,8 +4,6 @@ const year = new Date().getFullYear();
 const today = dayjs();
 const firstDay = today.subtract(364, 'day');
 
-console.log('This is the first day: ', firstDay);
-
 const firstWeekDay = new Date(year, 0, 1).getDay(); // week day number e,g: 4
 const lastWeekDay = new Date(year, 11, 31).getDay(); // week day number e,g: 4
 const totalDays = Array.from({ length: 371 }, (_, i) => i); // 0 -> 370 = 371

@@ -14,12 +14,9 @@ export const CurrentYearGrid = ({
 	setSelectedDay,
 	setShowModal,
 }) => {
-	// console.log('this is the tracker first date: ', tracker.years[0].days[0]);
-	// console.log('this is the selectedYear: ', selectedYear);
 	const selectedYearDays = tracker.years.find(
 		(ty) => ty.label === selectedYear.label,
 	).days;
-	console.log('right days: ', selectedYearDays);
 
 	const theme = returnColorTheme(tracker.colorTheme);
 

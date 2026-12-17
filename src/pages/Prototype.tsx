@@ -61,7 +61,7 @@ export const Prototype = () => {
 								style={{
 									backgroundColor: day.dayNumber === null ? 'black' : 'red',
 								}}
-								className='flex items-center justify-center rounded-sm bg-rose-600 text-xs text-black'
+								className='flex items-center justify-center rounded-sm bg-rose-600 text-black text-xs'
 							>
 								{day?.dayNumber || '-'}
 							</div>
@@ -70,7 +70,6 @@ export const Prototype = () => {
 
 					{/* {totalDays.map((day, i) => {
 						let calendarDay = 370;
-						console.log('🐟 - Prototype - i:', i);
 						const notFromCurrentYear = daysNotIncluded.includes(i);
 
 						if (!notFromCurrentYear) {
@@ -80,8 +79,6 @@ export const Prototype = () => {
 						const date = notFromCurrentYear
 							? null
 							: dayjs(`${year}-01-01`).add(i, 'day').format('MM-DD-YYYY');
-						console.log('🐟 - Prototype - currentDay:', date);
-						console.log('🐟 - Prototype - notFromCurrentYear:', notFromCurrentYear);
 
 						return (
 							<div

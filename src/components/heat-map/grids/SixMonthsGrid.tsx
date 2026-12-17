@@ -27,7 +27,6 @@ export const SixMonthsGrid = ({
 	const todayIndexInTracker = tracker.days.find(
 		(td) => td.dayLabel === todayDate,
 	).dayIndex;
-	console.log('x', todayIndexInTracker);
 
 	const limitDay = todayIndexInTracker - 182;
 
