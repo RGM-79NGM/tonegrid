@@ -1,9 +1,8 @@
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
-import Select from '../heat-map/Select';
+import { Select } from '../heat-map/Select';
 
 const HeatMapOld = ({ habit }) => {
-	console.log('🐟 - HeatMap - habit:', habit);
 	const [isCollapsed, setIsCollapsed] = useState(true);
 	const [showDropdown, setShowDropdown] = useState(false);
 
@@ -49,7 +48,6 @@ const HeatMapOld = ({ habit }) => {
 	}
 
 	const days = generateYearDays(2026);
-	console.log('🐟 - HeatMap - days:', days);
 	const firstDayOffset = days[0].weekday;
 	const monthLabels = getMonthLabels(days, firstDayOffset);
 
