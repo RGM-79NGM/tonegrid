@@ -1,3 +1,4 @@
+import { Icon } from '@iconify/react';
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { HeatMap } from '../components/heat-map/HeatMap';
@@ -7,6 +8,7 @@ export const Home = () => {
 	const [trackers, setTrackers] = useState(
 		JSON.parse(localStorage.getItem('trackers') || '[]'),
 	);
+	const [openReorderModal, setOpenReorderModal] = useState(false);
 
 	const filteredTrackers = returnFilteredTrackers();
 	// filters.search.length < 2
@@ -47,6 +49,17 @@ export const Home = () => {
 				</main>
 			) : (
 				<main className='flex flex-col items-center justify-center gap-5 py-20'>
+					<div className='flex w-full justify-end'>
+						<button
+							onClick={() => setOpenReorderModal((prev) => !prev)}
+							type='button'
+							className='flex cursor-pointer items-center gap-2 rounded-sm border border-white/15 px-2 py-0.5 transition duration-200 hover:bg-white/25'
+						>
+							<Icon icon='uix-solid:reorder' />
+							Reorder
+						</button>
+					</div>
+
 					{filteredTrackers.map((tracker) => (
 						<div key={tracker.id} className=''>
 							<HeatMap
