@@ -49,9 +49,6 @@ export const HeatMap = ({
 	const menuRef = useRef<HTMLDivElement>(null);
 
 	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
-	// console.log('twelveMonthDays: ', twelveMonthDays);
-	// const threeMonthDays = generate3MonthDays(tracker);
-	// console.log('Those are the 12M days', twelveMonthDays);
 
 	function returnGridLayout() {
 		switch (gridLayout) {
@@ -260,8 +257,6 @@ export const HeatMap = ({
 											const trackerDate = selectedYear.days.find(
 												(d) => d.dayLabel === today,
 											);
-
-											// console.log('Tracker date: ', trackerDate);
 
 											setSelectedDay(trackerDate);
 											return trackerDate;
