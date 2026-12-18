@@ -36,7 +36,6 @@ export function generate12MonthDays2(tracker, selectedYear) {
 					dayLabel: formattedDate,
 					[tracker.type === 0 ? 'checked' : 'amount']:
 						tracker.type === 0 ? false : 0,
-					checked: false,
 					notes: '',
 					blockColor: 'var(--color-bg)',
 					hideEventsStyle: {

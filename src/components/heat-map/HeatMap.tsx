@@ -3,8 +3,8 @@ import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import { calculateTotalAmount } from '../../calculations/calculateTotalAmount.ts';
 import { calculateTotalDays } from '../../calculations/calculateTotalDays.ts';
-import { generate3MonthDays } from '../../calculations/generate90Days.ts';
-import { generate12MonthDays } from '../../calculations/generate365Days.ts';
+// import { generate3MonthDays } from '../../calculations/generate90Days.ts';
+// import { generate12MonthDays } from '../../calculations/generate365Days.ts';
 import { generate12MonthDays2 } from '../../calculations/generate365Days2.ts';
 import {
 	returnColorIntensity,
@@ -29,6 +29,8 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
+	// console.log('tracker: ', tracker);
+
 	const currentYear = String(dayjs().year());
 	const [expandedTracker, setExpandedTracker] = useState(null);
 	const [selectedTracker, setSelectedTracker] = useState(tracker);
@@ -44,11 +46,14 @@ export const HeatMap = ({
 	const [selectedYear, setSelectedYear] = useState(
 		tracker.years.find((ty) => String(ty.label) === String(currentYear)),
 	);
-	const totalDays = calculateTotalDays(selectedYear);
-
 	const menuRef = useRef<HTMLDivElement>(null);
 
+	const totalDays = calculateTotalDays(selectedYear);
 	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
+
+	if (trackers[0].id === tracker.id) {
+		console.log('12 month days: ', twelveMonthDays);
+	}
 
 	function returnGridLayout() {
 		switch (gridLayout) {
