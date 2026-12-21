@@ -51,6 +51,8 @@ export const HeatMap = ({
 	const totalDays = calculateTotalDays(selectedYear);
 	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
 
+	console.log('those are the 12 month days generated: ', twelveMonthDays);
+
 	if (trackers[0].id === tracker.id) {
 		console.log('12 month days: ', twelveMonthDays);
 	}
