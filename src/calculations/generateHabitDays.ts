@@ -94,13 +94,13 @@ export function returnExcludedDays(): any[] {
 }
 
 // 12 Months layout
-export function generate12MDays(type) {
+export function generate12MDays(type, existingDays) {
 	// Find the sunday of 53(total columns) weeks ago and generate a
 	// date starting from there until today:
 	const startDate = dayjs().subtract(52, 'weeks').startOf('week');
 	const today = dayjs();
 
-	const newDays = Array.from(
+	let newDays = Array.from(
 		{ length: today.diff(startDate, 'day') + 1 },
 		(_, i) =>
 			type === 0
@@ -130,13 +130,23 @@ export function generate12MDays(type) {
 					},
 	);
 
-	// console.log(
-	// 	'🔥 Those are the days of the new solution: ',
-	// 	newDays,
-	// );
+	if (existingDays) {
+		newDays = newDays.map((day, i) => {
+			let dayToReturn = day;
+			const dayThatAlreadyExists = existingDays?.find(
+				(existingDay) => existingDay.dayLabel === day.dayLabel,
+			);
 
-	console.log('👍 startDate', startDate);
-	console.log('🥶 array length: ', today.diff(startDate, 'day') + 1);
-	console.log('😎 Last day of `newDays`: ', newDays[newDays?.length - 1]);
+			if (dayThatAlreadyExists) {
+				dayToReturn = dayThatAlreadyExists;
+			}
+
+			return dayToReturn;
+		});
+	}
+
+	// console.log('👍 startDate', startDate);
+	// console.log('🥶 array length: ', today.diff(startDate, 'day') + 1);
+	// console.log('😎 Last day of `newDays`: ', newDays[newDays?.length - 1]);
 	return newDays;
 }
