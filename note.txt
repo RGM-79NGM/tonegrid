@@ -1,0 +1,7 @@
+If the storedToday variable that only exists on 12M years,
+is different from the current today, means that the 12M
+days are deprecated and need to be update. The question
+is where should this update occur. Right now we make the 
+`generate12MDays` function detect it. But we could also
+try to detect it in the `TwelveMonthsGrid.tsx` component. 
+
