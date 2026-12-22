@@ -20,6 +20,7 @@ import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.t
 import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
 import { SixMonthsGrid } from './grids/SixMonthsGrid.tsx';
 import { ThreeMonthsGrid } from './grids/ThreeMonthsGrid.tsx';
+import { TwelveMonthsGrid } from './grids/TwelveMonthsGrid.tsx';
 // import { Square } from './Square.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 
@@ -29,7 +30,7 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
-	// console.log('tracker: ', tracker);
+	console.log('tracker: ', tracker);
 
 	const currentYear = String(dayjs().year());
 	const [expandedTracker, setExpandedTracker] = useState(null);
@@ -51,7 +52,7 @@ export const HeatMap = ({
 	const totalDays = calculateTotalDays(selectedYear);
 	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
 
-	console.log('those are the 12 month days generated: ', twelveMonthDays);
+	// console.log('those are the 12 month days generated: ', twelveMonthDays);
 
 	if (trackers[0].id === tracker.id) {
 		console.log('12 month days: ', twelveMonthDays);
@@ -89,25 +90,35 @@ export const HeatMap = ({
 			// 	);
 			case '12M':
 				return (
-					<CurrentYearGrid
-						tracker={{
-							...tracker,
-							years: tracker.years.map((ty) => {
-								let yearToReturn = {};
-								if (String(ty.label) === String(currentYear)) {
-									yearToReturn = { ...ty, days: twelveMonthDays };
-								} else {
-									yearToReturn = { ...ty };
-								}
-								return yearToReturn;
-							}),
-						}}
+					<TwelveMonthsGrid
+						tracker={tracker}
 						selectedYear={selectedYear}
 						setSelectedTracker={setSelectedTracker}
 						setSelectedDay={setSelectedDay}
 						setShowModal={setShowModal}
 					/>
 				);
+			// case '12M':
+			// 	return (
+			// 		<CurrentYearGrid
+			// 			tracker={{
+			// 				...tracker,
+			// 				years: tracker.years.map((ty) => {
+			// 					let yearToReturn = {};
+			// 					if (String(ty.label) === String(currentYear)) {
+			// 						yearToReturn = { ...ty, days: twelveMonthDays };
+			// 					} else {
+			// 						yearToReturn = { ...ty };
+			// 					}
+			// 					return yearToReturn;
+			// 				}),
+			// 			}}
+			// 			selectedYear={selectedYear}
+			// 			setSelectedTracker={setSelectedTracker}
+			// 			setSelectedDay={setSelectedDay}
+			// 			setShowModal={setShowModal}
+			// 		/>
+			// 	);
 			default:
 				return (
 					<CurrentYearGrid

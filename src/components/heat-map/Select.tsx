@@ -14,9 +14,11 @@ export const Select = ({
 	const [selectedDateRange, setSelectedDateRange] = useState(currentYear);
 	const trackerYears = tracker.years.map((ty) => ({
 		label: ty.label,
-		tag: currentYear,
+		tag: ty.label,
 		isAWholeYear: true,
+		days: ty.days,
 	}));
+	console.log('trackerYears: ', trackerYears);
 
 	const dateRange = [
 		...trackerYears,
@@ -27,10 +29,6 @@ export const Select = ({
 		{
 			label: '6M',
 			tag: '6M',
-		},
-		{
-			label: '12M',
-			tag: '12M',
 		},
 	];
 
@@ -67,6 +65,8 @@ export const Select = ({
 									selectedDateRange !== range.label &&
 									selectedYear.label !== range.label
 								) {
+									console.log('this is the range: ', range);
+									console.log('this is the selectedYear: ', selectedYear);
 									setSelectedYear(
 										trackerYears.find(
 											(ty) => String(ty.label) === String(range.label),

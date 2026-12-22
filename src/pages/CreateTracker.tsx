@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { v4 as uuidv4 } from 'uuid';
 import {
+	generate12MDays,
 	generateAmountTrackerDays,
 	generateBinaryTrackerDays,
 } from '../calculations/generateHabitDays';
@@ -81,11 +82,16 @@ export const CreateTracker = () => {
 			newTracker.type === 0
 				? generateBinaryTrackerDays()
 				: generateAmountTrackerDays();
+
 		const timestamp = dayjs().format('YYYY-MM-DD HH:mm:ss');
+		const generated12MDays = generate12MDays(newTracker.type);
 
 		const finalData = {
 			...newTracker,
-			years: [{ label: currentYear, days: generatedDays }],
+			years: [
+				{ label: currentYear, days: generatedDays },
+				{ label: '12M', days: generated12MDays },
+			],
 			createAt: timestamp,
 		};
 
