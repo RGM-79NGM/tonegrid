@@ -30,7 +30,7 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
-	console.log('tracker: ', tracker);
+	// console.log('tracker: ', tracker);
 
 	const currentYear = String(dayjs().year());
 	const [expandedTracker, setExpandedTracker] = useState(null);
@@ -309,6 +309,7 @@ export const HeatMap = ({
 				setSelectedDay={setSelectedDay}
 				trackers={trackers}
 				setTrackers={setTrackers}
+				selectedYear={selectedYear}
 			/>
 
 			{/* Confirmation when deleting a tracker */}

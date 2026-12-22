@@ -1,4 +1,6 @@
+import dayjs from 'dayjs';
 import { Fragment } from 'react/jsx-runtime';
+import { generate12MDays } from '../../../calculations/generateHabitDays';
 import { returnColorTheme } from '../../../constants/themes';
 import { Square } from '../Square';
 const TOTAL_WEEKS = 53;
@@ -14,12 +16,18 @@ export const TwelveMonthsGrid = ({
 	setSelectedDay,
 	setShowModal,
 }) => {
-	console.log('🔥 loaded!!! 😭');
-	console.log('🥶 this is the selectedYear: ', selectedYear);
+	const today = dayjs().format('YYYY-MM-DD');
+	// console.log('🔥 loaded!!! 😭');
+	// console.log('🥶 this is the selectedYear: ', selectedYear);
 
 	const selectedYearDays = tracker.years.find(
 		(ty) => ty.label === selectedYear.label,
 	).days;
+
+	// If
+	if (selectedYearDays[selectedYearDays.length - 1].dayLabel !== today) {
+		selectedYear = { ...selectedYear, days: generate12MDays(tracker?.type) };
+	}
 
 	const theme = returnColorTheme(tracker.colorTheme);
 

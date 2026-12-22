@@ -93,26 +93,23 @@ export function returnExcludedDays(): any[] {
 	return notIncludedDays;
 }
 
-interface Generate12MDaysPropsInterface {
-	type: string | number;
-	existingDays?: object[];
-}
-
 // 12 Months layout.
 // In order to keep the 12M layout updated with the latest days, the property `storedToday`
 // is added to the '12M' year. When the layout changes to '12M' we check if today is different
 // from `storedToday`. If so, we regenerate the days, but keep the day object if it already
 // exists, that way preserving any entry, notes, etc of a marked days.
-export function generate12MDays(props: Generate12MDaysPropsInterface) {
+export function generate12MDays({ tracker, isCreation }) {
 	// Find the sunday of 53(total columns) weeks ago and generate a
 	// date starting from there until today:
 	const startDate = dayjs().subtract(52, 'weeks').startOf('week');
+
+	const trackerType = tracker?.type;
 	const today = dayjs();
 
 	let newDays = Array.from(
 		{ length: today.diff(startDate, 'day') + 1 },
 		(_, i) =>
-			props?.type === 0
+			trackerType === 0
 				? {
 						dayLabel: startDate.add(i, 'day').format('YYYY-MM-DD'),
 						dayIndex: i,
@@ -139,19 +136,35 @@ export function generate12MDays(props: Generate12MDaysPropsInterface) {
 					},
 	);
 
-	if (props.existingDays) {
-		newDays = newDays.map((day, i) => {
-			let dayToReturn = day;
-			const dayThatAlreadyExists = existingDays?.find(
-				(existingDay) => existingDay.dayLabel === day.dayLabel,
-			);
+	// If the days are not being generated for the first time, we keep the existing
+	// days and only add new ones if necessary.
+	if (!isCreation) {
+		// 1. Filter the years that 12M include, almost always the current and previous year(e.g., 2026 && 2025).
+		const includedYears = tracker.years.filter(
+			(y) =>
+				startDate.year() === y.label ||
+				startDate.add(1, 'year').year() === y.label,
+		);
 
-			if (dayThatAlreadyExists) {
-				dayToReturn = dayThatAlreadyExists;
-			}
+		// 2. Store the days of both years into a flat mapped array.
+		const existingDays = includedYears?.flatMap((iy) => iy.days);
 
-			return dayToReturn;
-		});
+		// console.log('🔥 those are the existing days', existingDays);
+
+		if (existingDays) {
+			newDays = newDays.map((day, i) => {
+				let dayToReturn = day;
+				const dayThatAlreadyExists = existingDays?.find(
+					(existingDay) => existingDay.dayLabel === day.dayLabel,
+				);
+
+				if (dayThatAlreadyExists) {
+					dayToReturn = dayThatAlreadyExists;
+				}
+
+				return dayToReturn;
+			});
+		}
 	}
 
 	// console.log('👍 startDate', startDate);

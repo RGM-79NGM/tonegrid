@@ -84,7 +84,10 @@ export const CreateTracker = () => {
 				: generateAmountTrackerDays();
 
 		const timestamp = dayjs().format('YYYY-MM-DD HH:mm:ss');
-		const generated12MDays = generate12MDays({ type: newTracker.type });
+		const generated12MDays = generate12MDays({
+			tracker: newTracker,
+			isCreation: true,
+		});
 
 		const finalData = {
 			...newTracker,

@@ -11,6 +11,7 @@ export const AddEntryModal = ({
 	setTrackers,
 	selectedDay,
 	setSelectedDay,
+	selectedYear,
 }: any) => {
 	const [trueOriginalDay, setTrueOriginalDay] = useState(selectedDay);
 	const colorTheme = selectedTracker
@@ -55,12 +56,20 @@ export const AddEntryModal = ({
 	}
 
 	function handleSaveBinaryDay() {
+		console.log('🔥 save binary entry called');
 		const updatedTracker = {
 			...selectedTracker,
-			days: selectedTracker.days.map((d: any) =>
-				d.dayLabel !== selectedDay.dayLabel
-					? d
-					: { ...selectedDay, checked: true },
+			years: selectedTracker.years?.map((y) =>
+				y.label === selectedYear.label
+					? {
+							...selectedYear,
+							days: selectedYear.days?.maps((day) =>
+								day.dayLabel !== selectedDay.dayLabel
+									? day
+									: { ...selectedDay, checked: true },
+							),
+						}
+					: y,
 			),
 		};
 
