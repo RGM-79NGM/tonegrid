@@ -7,19 +7,6 @@ export function generate12MonthDays2(tracker, selectedYear) {
 	const currentYear = today.year();
 	let daysToSend = [];
 
-	// 🥶 IMPORTANT
-	// Find the sunday of 53(total columns) weeks ago and generate a
-	// date starting from there until today:
-	const startDate2 = dayjs().subtract(53, 'weeks').startOf('week');
-	const today2 = dayjs();
-
-	const days = Array.from(
-		{ length: today.diff(startDate, 'day') + 1 },
-		(_, i) => startDate.add(i, 'day').format('YYYY-MM-DD'),
-	);
-
-	console.log('Those are the days of the new solution: ', days);
-
 	daysToSend = Array.from({ length: 371 }, (_, index) => {
 		const date = startDate.add(index, 'day');
 		const formattedDate = date.format('YYYY-MM-DD');

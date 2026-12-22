@@ -86,9 +86,57 @@ export function returnExcludedDays(): any[] {
 
 	// // Add last indexes to be excluded
 	// for (let x = lastWeekDay - 1; x > 0; x--) {
-	// 	notIncludedDays = [...notIncludedDays, totalDays[u]];
+	// 	notIncludedDays = [...notInclud edDays, totalDays[u]];
 	// 	u--;
 	// }
 
 	return notIncludedDays;
+}
+
+// 12 Months layout
+export function generate12MDays(type) {
+	// Find the sunday of 53(total columns) weeks ago and generate a
+	// date starting from there until today:
+	const startDate = dayjs().subtract(52, 'weeks').startOf('week');
+	const today = dayjs();
+
+	const newDays = Array.from(
+		{ length: today.diff(startDate, 'day') + 1 },
+		(_, i) =>
+			type === 0
+				? {
+						dayLabel: startDate.add(i, 'day').format('YYYY-MM-DD'),
+						dayIndex: i,
+						dayNumber: i + 1,
+						checked: false,
+						notes: '',
+						blockColor: 'var(--color-bg)',
+						hideEventsStyle: {
+							pointerEvents: 'auto',
+						},
+						weekDay: startDate.add(i, 'day').day(),
+					}
+				: {
+						dayIndex: i,
+						dayNumber: i + 1,
+						dayLabel: startDate.add(i, 'day').format('YYYY-MM-DD'),
+						amount: 0,
+						notes: '',
+						blockColor: 'var(--color-bg)',
+						hideEventsStyle: {
+							pointerEvents: 'auto',
+						},
+						weekDay: startDate.add(i, 'day').day(),
+					},
+	);
+
+	// console.log(
+	// 	'🔥 Those are the days of the new solution: ',
+	// 	newDays,
+	// );
+
+	console.log('👍 startDate', startDate);
+	console.log('🥶 array length: ', today.diff(startDate, 'day') + 1);
+	console.log('😎 Last day of `newDays`: ', newDays[newDays?.length - 1]);
+	return newDays;
 }
