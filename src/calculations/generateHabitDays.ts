@@ -93,8 +93,17 @@ export function returnExcludedDays(): any[] {
 	return notIncludedDays;
 }
 
-// 12 Months layout
-export function generate12MDays(type, existingDays) {
+interface Generate12MDaysPropsInterface {
+	type: string | number;
+	existingDays?: object[];
+}
+
+// 12 Months layout.
+// In order to keep the 12M layout updated with the latest days, the property `storedToday`
+// is added to the '12M' year. When the layout changes to '12M' we check if today is different
+// from `storedToday`. If so, we regenerate the days, but keep the day object if it already
+// exists, that way preserving any entry, notes, etc of a marked days.
+export function generate12MDays(props: Generate12MDaysPropsInterface) {
 	// Find the sunday of 53(total columns) weeks ago and generate a
 	// date starting from there until today:
 	const startDate = dayjs().subtract(52, 'weeks').startOf('week');
@@ -103,7 +112,7 @@ export function generate12MDays(type, existingDays) {
 	let newDays = Array.from(
 		{ length: today.diff(startDate, 'day') + 1 },
 		(_, i) =>
-			type === 0
+			props?.type === 0
 				? {
 						dayLabel: startDate.add(i, 'day').format('YYYY-MM-DD'),
 						dayIndex: i,
@@ -130,7 +139,7 @@ export function generate12MDays(type, existingDays) {
 					},
 	);
 
-	if (existingDays) {
+	if (props.existingDays) {
 		newDays = newDays.map((day, i) => {
 			let dayToReturn = day;
 			const dayThatAlreadyExists = existingDays?.find(

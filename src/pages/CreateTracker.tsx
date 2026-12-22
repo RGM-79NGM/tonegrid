@@ -84,13 +84,13 @@ export const CreateTracker = () => {
 				: generateAmountTrackerDays();
 
 		const timestamp = dayjs().format('YYYY-MM-DD HH:mm:ss');
-		const generated12MDays = generate12MDays(newTracker.type);
+		const generated12MDays = generate12MDays({ type: newTracker.type });
 
 		const finalData = {
 			...newTracker,
 			years: [
 				{ label: currentYear, days: generatedDays },
-				{ label: '12M', days: generated12MDays },
+				{ label: '12M', days: generated12MDays, storedToday: dayjs().format() },
 			],
 			createAt: timestamp,
 		};
