@@ -63,7 +63,7 @@ export const AddEntryModal = ({
 				y.label === selectedYear.label
 					? {
 							...selectedYear,
-							days: selectedYear.days?.maps((day) =>
+							days: selectedYear.days?.map((day) =>
 								day.dayLabel !== selectedDay.dayLabel
 									? day
 									: { ...selectedDay, checked: true },
