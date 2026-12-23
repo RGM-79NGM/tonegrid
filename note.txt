@@ -1,3 +1,21 @@
+# Adding an entry to multiple years:
+
+When adding a new entry, a specific year is selected and the entry will be
+added to it. But if we add an entry for today for example while in the 12M
+layout, the entry will be added to a day of 12M and not from the current 
+year(e.g., 2026) or the previous one(e.g., 2025).
+
+So we can check which year the day that we are marking belongs to. If it
+belongs to the current year(2026), then we get that day from 2026 and add
+an entry for it too. 
+
+Now if the day belongs to the previous year(2025), but the tracker `years`
+doesn't have that year, we would need to create the year 2025 and when
+generating the days array, when adding a day that's equal to the selectedDay,
+we add the entry to it too. 
+
+--
+
 If the storedToday variable that only exists on 12M years,
 is different from the current today, means that the 12M
 days are deprecated and need to be update. The question
