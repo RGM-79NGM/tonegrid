@@ -59,11 +59,13 @@ export const AddEntryModal = ({
 		console.log('🔥 save binary entry called');
 		const updatedTracker = {
 			...selectedTracker,
+			// Map through the years and add the new entry day to both a normal
+			// year like (2026, 2025) and also the 12M year.
 			years: selectedTracker.years?.map((y) =>
-				y.label === selectedYear.label
+				y.label === selectedYear.label || y.label === '12M'
 					? {
-							...selectedYear,
-							days: selectedYear.days?.map((day) =>
+							...y,
+							days: y.days?.map((day) =>
 								day.dayLabel !== selectedDay.dayLabel
 									? day
 									: { ...selectedDay, checked: true },
