@@ -42,11 +42,11 @@ export const HeatMap = ({
 	const [trackerId, setTrackerId] = useState(null);
 	const [showDropdown, setShowDropdown] = useState(false);
 	const theme = returnColorTheme(tracker.colorTheme);
-	const totalAmount = calculateTotalAmount(tracker);
-	const [gridLayout, setGridLayout] = useState('currentYear');
 	const [selectedYear, setSelectedYear] = useState(
 		tracker.years.find((ty) => String(ty.label) === String(currentYear)),
 	);
+	const totalAmount = calculateTotalAmount(tracker, selectedYear);
+	const [gridLayout, setGridLayout] = useState('currentYear');
 	const menuRef = useRef<HTMLDivElement>(null);
 
 	const totalDays = calculateTotalDays(selectedYear);
