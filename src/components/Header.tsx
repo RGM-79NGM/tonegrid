@@ -9,13 +9,13 @@ export const Header = ({ filters, setFilters }) => {
 	const trackers = JSON.parse(localStorage.getItem('trackers') || '[]').length;
 
 	return (
-		<div className='grid grid-cols-[0.2fr_2fr_1fr] items-center justify-between gap-5 bg-bg2 py-1.25 pl-[7.2%]'>
+		<div className='bg-bg2 grid grid-cols-[0.2fr_2fr_1fr] items-center justify-between gap-5 py-1.25 pl-[7.2%]'>
 			<div className='flex w-full items-center justify-center p-2'>
 				<div className='justify-self-start rounded-md bg-rose-600 px-3 py-0.5'>
 					<button
 						onClick={() => navigate('/')}
 						type='button'
-						className='cursor-pointer font-anton font-extrabold text-[#fafafaff] tracking-[0.04em] lg:text-[19px]'
+						className='font-anton cursor-pointer font-extrabold tracking-[0.04em] text-[#fafafaff] lg:text-[19px]'
 					>
 						MAPLe
 					</button>
@@ -28,7 +28,7 @@ export const Header = ({ filters, setFilters }) => {
 					<button
 						onClick={() => setShowDropdown((prev) => !prev)}
 						type='button'
-						className='flex h-full cursor-pointer items-center gap-2 justify-self-start border-black/50 border-r pr-2 pl-1.25 font-medium text-sm'
+						className='flex h-full cursor-pointer items-center gap-2 justify-self-start border-r border-black/50 pr-2 pl-1.25 text-sm font-medium'
 					>
 						{filters.type === null
 							? 'All'
@@ -47,10 +47,10 @@ export const Header = ({ filters, setFilters }) => {
 							${
 								showDropdown
 									? 'visible translate-y-1 opacity-100'
-									: '-translate-y-1 pointer-events-none invisible opacity-0'
-							}transition -left-2 absolute top-7 z-50 min-w-35 duration-250 ease-in-out `}
+									: 'pointer-events-none invisible -translate-y-1 opacity-0'
+							}transition absolute top-7 -left-2 z-50 min-w-35 duration-250 ease-in-out`}
 					>
-						<ul className='*:justify-baseline rounded-sm border border-white/10 bg-bg2 text-base1 *:flex *:w-full *:cursor-pointer *:p-2'>
+						<ul className='bg-bg2 text-base1 rounded-sm border border-white/10 *:flex *:w-full *:cursor-pointer *:justify-baseline *:p-2'>
 							<button
 								onClick={() => {
 									if (filters.type === null) {
@@ -121,7 +121,7 @@ export const Header = ({ filters, setFilters }) => {
 						navigate('/create-habit');
 					}}
 					type='button'
-					className='flex h-10 cursor-pointer items-center justify-center gap-1.25 rounded-full px-3 font-medium text-sm transition duration-250 hover:bg-white/10'
+					className='flex h-10 cursor-pointer items-center justify-center gap-1.25 rounded-full px-3 text-sm font-medium transition duration-250 hover:bg-white/10'
 				>
 					<Icon icon='boxicons:grid-plus-filled' className='size-5 lg:size-5' />
 				</button>
@@ -131,15 +131,15 @@ export const Header = ({ filters, setFilters }) => {
 					type='button'
 					className='flex h-10 cursor-pointer items-center justify-center gap-1.25 rounded-full px-3 uppercase transition duration-250 hover:bg-white/10'
 				>
-					<span className='pt-1 font-semibold text-[13px]'>Trackerlist</span>
-					<span className='rounded-full bg-rose-600 px-2 py-px font-bold text-xs'>
+					<span className='pt-1 text-[13px] font-semibold'>Trackerlist</span>
+					<span className='rounded-full bg-rose-600 px-2 py-px text-xs font-bold'>
 						{trackers > 0 ? String(trackers).padStart(2, '0') : 0}
 					</span>
 				</button>
 
 				<button
 					type='button'
-					className='flex h-10 cursor-pointer items-center justify-center gap-1.25 rounded-full px-3 font-medium text-sm transition duration-250 hover:bg-white/10'
+					className='flex h-10 cursor-pointer items-center justify-center gap-1.25 rounded-full px-3 text-sm font-medium transition duration-250 hover:bg-white/10'
 				>
 					<Icon
 						icon='boxicons:user-circle-filled'

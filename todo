@@ -1,7 +1,77 @@
+Dec 28, 2026
+
+[] Add entry for '12M' and '2026' years in amount tracker.
+  - No matter the selected layout/year(12M, 2026, 2025) check the entry day's year.
+  - Then loop through all the tracker years if it's '12M' or equal to the year of 
+    the entry's day.
+
+[]  
+
+[]
+
+[]
+
+[]
 
 
-[]
-[]
-[]
-[]
-[]
+-- MAP --
+
+V1 LAUNCH JAN 5, 2027
+
+• start: Nov 28, 2026
+• launch: Jan 5, 2027
+• remaining time: 6 days
+
++---------------------------------------------------------------+
+| Part 2: Analytics, Search & Navigation                        | 
+|                                                               | 
+|  * Period: Dec 16 - Dec 29                                    |
+|  * Goal:                                                      | 
+|     Replace all placeholder data with real calculations and   |
+|     make every header, filter and card control functional.    |
++---------------------------------------------------------------+
+
+Remaining tasks:
+
+[] 1. Functional date range switching(Select.tsx): handle multi-year changes, so 
+      trackers don't break or lose history across years like 2026 - 2027.
+
+      [] Add entry for '12M' and '2026' years in amount tracker.
+        - No matter the selected layout/year(12M, 2026, 2025) check the entry day's year.
+        - Then loop through all the tracker years if it's '12M' or equal to the year of 
+          the entry's day.
+
+
+[] 2. Lift trackers state into a shared store/context.
+  - Sync tracker state reactively across Header, Home, Create Tracker, and Settings
+    instead of reading localStorage independently per component.
+
+
++---------------------------------------------------------------+
+| Part 3: Analytics, Search & Navigation                        | 
+|                                                               | 
+|  * Period: Dec 16 - Dec 29                                    |
+|  * Goal:                                                      | 
+|     Replace all placeholder data with real calculations and   |
+|     make every header, filter and card control functional.    |
++---------------------------------------------------------------+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

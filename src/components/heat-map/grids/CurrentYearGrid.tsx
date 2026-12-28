@@ -1,6 +1,7 @@
 import { Fragment } from 'react/jsx-runtime';
 import { returnColorTheme } from '../../../constants/themes';
 import { Square } from '../Square';
+
 const TOTAL_WEEKS = 53;
 const DAYS_PER_WEEK = 7;
 // Tooltips are ~300px wide; on the outer columns, anchor them to the square's
@@ -30,7 +31,7 @@ export const CurrentYearGrid = ({
 	};
 
 	return (
-		<div className='grid grid-flow-col grid-cols-[repeat(53,var(--cell-size))] grid-rows-[repeat(7,var(--cell-size))] justify-center p-1 [--cell-size:12px] sm:gap-0.5 md:gap-0.5 lg:gap-0.75 xl:gap-1 min-[450px]:gap-0.5 sm:[--cell-size:9px] md:[--cell-size:11px] lg:[--cell-size:15px] xl:[--cell-size:15px] min-[450px]:[--cell-size:6px]'>
+		<div className='grid grid-flow-col grid-cols-[repeat(53,var(--cell-size))] grid-rows-[repeat(7,var(--cell-size))] justify-center p-1 [--cell-size:12px] min-[450px]:gap-0.5 min-[450px]:[--cell-size:6px] sm:gap-0.5 sm:[--cell-size:9px] md:gap-0.5 md:[--cell-size:11px] lg:gap-0.75 lg:[--cell-size:15px] xl:gap-1 xl:[--cell-size:15px]'>
 			{selectedYearDays?.map((day: any, i: any) => {
 				return (
 					<Fragment key={`${day?.dayLabel}-${i}`}>

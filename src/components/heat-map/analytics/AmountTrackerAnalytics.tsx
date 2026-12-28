@@ -119,7 +119,7 @@ export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 	}
 
 	return (
-		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[580px]:text-[9px] max-[650px]:text-[11px] max-[700px]:text-xs'>
+		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[700px]:text-xs max-[650px]:text-[11px] max-[580px]:text-[9px]'>
 			<span>Today: {`${todaysAmount} ${tracker.metric}`} </span>
 			<span>
 				Average:{' '}

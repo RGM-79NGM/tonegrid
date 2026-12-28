@@ -15,7 +15,7 @@ export const ToolTip = ({ tracker, day, align = 'center' }: any) => {
 			: `on ${dayjs(day?.dayLabel).format('MMMM DD, YYYY')}`;
 
 	return (
-		<div className='relative z-20 rounded-xs bg-black px-2 py-1 font-semibold text-base'>
+		<div className='relative z-20 rounded-xs bg-black px-2 py-1 text-base font-semibold'>
 			{/* For binary trackers*/}
 			{tracker?.type === 0 ? (
 				<div className='whitespace-nowrap'>
@@ -35,7 +35,7 @@ export const ToolTip = ({ tracker, day, align = 'center' }: any) => {
 			)}
 
 			<div
-				className={`-bottom-2 absolute left-0 z-10 flex w-full bg-transparent ${ARROW_ALIGN_CLASSES[align]}`}
+				className={`absolute -bottom-2 left-0 z-10 flex w-full bg-transparent ${ARROW_ALIGN_CLASSES[align]}`}
 			>
 				<div className='z-10 size-4 rotate-45 bg-black p-2' />
 			</div>

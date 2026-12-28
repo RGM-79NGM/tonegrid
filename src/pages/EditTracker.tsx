@@ -59,7 +59,7 @@ export const EditTracker = ({
 			className={`fixed inset-0 z-10 flex items-center justify-center ${!showEditModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 pb-20 opacity-100'}`}
 		>
 			<div
-				className={`${showEditModal ? 'visible min-w-90 translate-y-5 opacity-100' : '-translate-y-5 pointer-events-none invisible h-0 overflow-hidden opacity-0'} absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 bg-bg2 px-5 pt-10 pb-6 transition duration-400`}
+				className={`${showEditModal ? 'visible min-w-90 translate-y-5 opacity-100' : 'pointer-events-none invisible h-0 -translate-y-5 overflow-hidden opacity-0'} bg-bg2 absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 px-5 pt-10 pb-6 transition duration-400`}
 			>
 				<div className='w-full'>
 					<div
@@ -85,15 +85,15 @@ export const EditTracker = ({
 										}
 										type='text'
 										onFocus={() => setErrors((prev) => ({ ...prev, name: '' }))}
-										className='rounded-md bg-bg2 px-4 py-2 text-base1 outline-0'
+										className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
 									/>
 									{/* Warning block */}
 									<div
 										className={`${
 											errors.name
 												? 'translate-y-0 opacity-100'
-												: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-										} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
+												: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+										} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 text-sm font-semibold transition duration-200`}
 									>
 										<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
 										<div className='flex items-center justify-center rounded-sm bg-orange-600 p-1'>
@@ -121,15 +121,15 @@ export const EditTracker = ({
 											onFocus={() =>
 												setErrors((prev) => ({ ...prev, metric: '' }))
 											}
-											className='rounded-md bg-bg2 px-4 py-2 text-base1 outline-0'
+											className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
 										/>
 										{/* Warning block */}
 										<div
 											className={`${
 												errors.metric
 													? 'translate-y-0 opacity-100'
-													: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-											} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
+													: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+											} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 text-sm font-semibold transition duration-200`}
 										>
 											<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
 											<div className='flex items-center justify-center rounded-sm bg-orange-600 p-1'>
@@ -152,7 +152,7 @@ export const EditTracker = ({
 										<button
 											onClick={() => setShowColorDropdown((prev) => !prev)}
 											type='button'
-											className='flex cursor-pointer items-center justify-between gap-2 rounded-md bg-bg2 px-5 py-2'
+											className='bg-bg2 flex cursor-pointer items-center justify-between gap-2 rounded-md px-5 py-2'
 										>
 											<div className='flex items-center gap-2'>
 												<div
@@ -174,8 +174,8 @@ export const EditTracker = ({
 											className={`${
 												showColorDropdown
 													? 'translate-y-0 opacity-100'
-													: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-											} absolute top-[105%] left-0 grid w-[130%] grid-cols-2 rounded-sm border border-white/5 bg-bg2 py-1.5 transition duration-200`}
+													: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+											} bg-bg2 absolute top-[105%] left-0 grid w-[130%] grid-cols-2 rounded-sm border border-white/5 py-1.5 transition duration-200`}
 										>
 											{Object.entries(themes).map(([name, theme]) => (
 												<li
@@ -198,7 +198,7 @@ export const EditTracker = ({
 														}
 														setShowColorDropdown((prev) => !prev);
 													}}
-													className='flex cursor-pointer items-center gap-2 rounded-t-md bg-bg2 px-6 py-2 text-base1 transition duration-150 hover:bg-bg'
+													className='bg-bg2 text-base1 hover:bg-bg flex cursor-pointer items-center gap-2 rounded-t-md px-6 py-2 transition duration-150'
 												>
 													<div
 														style={{
@@ -218,21 +218,21 @@ export const EditTracker = ({
 										<button
 											onClick={() => setShowEditModal(false)}
 											type='button'
-											className='cursor-pointer rounded-md py-2 font-semibold text-base1 transition duration-200 hover:bg-zinc-700/20 hover:brightness-110'
+											className='text-base1 cursor-pointer rounded-md py-2 font-semibold transition duration-200 hover:bg-zinc-700/20 hover:brightness-110'
 										>
 											Cancel
 										</button>
 										<button
 											onClick={handleUpdate}
 											type='button'
-											className='cursor-pointer rounded-md bg-highlight py-2 font-semibold text-black transition duration-200 hover:brightness-110'
+											className='bg-highlight cursor-pointer rounded-md py-2 font-semibold text-black transition duration-200 hover:brightness-110'
 										>
 											Update tracker
 										</button>
 									</div>
 
 									{errors.noChange && (
-										<div className='font-medium text-red-600 text-xs'>
+										<div className='text-xs font-medium text-red-600'>
 											{errors.noChange || '-'}
 										</div>
 									)}

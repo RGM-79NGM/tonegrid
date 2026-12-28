@@ -76,14 +76,14 @@ export const ReorderModal = ({
 			className={`fixed inset-0 z-10 flex items-center justify-center ${!showModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 opacity-100'}`}
 		>
 			<div
-				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : '-translate-y-5 pointer-events-none invisible h-0 overflow-hidden opacity-0'} absolute z-20 flex flex-col gap-5 rounded-sm border border-white/20 bg-bg2 p-4 transition duration-400`}
+				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : 'pointer-events-none invisible h-0 -translate-y-5 overflow-hidden opacity-0'} bg-bg2 absolute z-20 flex flex-col gap-5 rounded-sm border border-white/20 p-4 transition duration-400`}
 			>
 				<header className='itesm-center flex justify-between'>
 					<h2 className='text-lg'>Reorder Habits</h2>
 					<button
 						onClick={() => hideModal()}
 						type='button'
-						className='hover:-translate-y-0.5 cursor-pointer rounded-md bg-white/10 px-1.5 py-px font-semibold text-xs transition duration-150'
+						className='cursor-pointer rounded-md bg-white/10 px-1.5 py-px text-xs font-semibold transition duration-150 hover:-translate-y-0.5'
 					>
 						Esc
 					</button>

@@ -1,8 +1,8 @@
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { ReorderModal } from '../components/ReorderModal';
 import { HeatMap } from '../components/heat-map/HeatMap';
+import { ReorderModal } from '../components/ReorderModal';
 
 export const Home = () => {
 	const { filters } = useOutletContext<any>();

@@ -10,6 +10,7 @@ import {
 } from '../calculations/generateHabitDays';
 import { habitTypes } from '../constants/habitTypes';
 import { themes } from '../constants/themes';
+
 const currentYear = String(dayjs().year());
 
 interface Tracker {
@@ -124,7 +125,7 @@ export const CreateTracker = () => {
 							<button
 								onClick={() => setShowTypeDropdown((prev) => !prev)}
 								type='button'
-								className='flex cursor-pointer items-center justify-between gap-2 rounded-md bg-bg2 px-5 py-2'
+								className='bg-bg2 flex cursor-pointer items-center justify-between gap-2 rounded-md px-5 py-2'
 							>
 								<div className='flex items-center gap-2'>
 									<span className=''>{habitTypes[newTracker?.type]?.name}</span>
@@ -139,8 +140,8 @@ export const CreateTracker = () => {
 								className={`${
 									showTypeDropdown
 										? 'translate-y-0 opacity-100'
-										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-								} absolute top-[105%] left-0 z-10 w-[90%] rounded-md border border-bg2 bg-bg2 transition duration-200`}
+										: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+								} border-bg2 bg-bg2 absolute top-[105%] left-0 z-10 w-[90%] rounded-md border transition duration-200`}
 							>
 								{habitTypes.map((habitType) => (
 									<li
@@ -163,7 +164,7 @@ export const CreateTracker = () => {
 											}
 											setShowTypeDropdown((prev) => !prev);
 										}}
-										className='flex cursor-pointer items-center gap-2 rounded-t-md bg-bg2 px-6 py-2 text-base1 transition duration-150 hover:bg-bg'
+										className='bg-bg2 text-base1 hover:bg-bg flex cursor-pointer items-center gap-2 rounded-t-md px-6 py-2 transition duration-150'
 									>
 										<span>{habitType.name}</span>
 										<span className='text-base2 text-xs'>
@@ -184,15 +185,15 @@ export const CreateTracker = () => {
 							}
 							type='text'
 							onFocus={() => setErrors((prev) => ({ ...prev, name: '' }))}
-							className='rounded-md bg-bg2 px-4 py-2 text-base1 outline-0'
+							className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
 						/>
 						{/* Warning block */}
 						<div
 							className={`${
 								errors.name
 									? 'translate-y-0 opacity-100'
-									: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-							} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
+									: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+							} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 text-sm font-semibold transition duration-200`}
 						>
 							<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
 							<div className='flex items-center justify-center rounded-sm bg-orange-600 p-1'>
@@ -212,15 +213,15 @@ export const CreateTracker = () => {
 								}
 								type='text'
 								onFocus={() => setErrors((prev) => ({ ...prev, metric: '' }))}
-								className='rounded-md bg-bg2 px-4 py-2 text-base1 outline-0'
+								className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
 							/>
 							{/* Warning block */}
 							<div
 								className={`${
 									errors.metric
 										? 'translate-y-0 opacity-100'
-										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-								} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 font-semibold text-sm transition duration-200`}
+										: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+								} absolute top-[123%] left-[30%] flex items-center gap-2 rounded-sm bg-white p-3 text-sm font-semibold transition duration-200`}
 							>
 								<div className='absolute top-[-19%] size-4.5 rotate-45 bg-white' />
 								<div className='flex items-center justify-center rounded-sm bg-orange-600 p-1'>
@@ -238,7 +239,7 @@ export const CreateTracker = () => {
 							<button
 								onClick={() => setShowColorDropdown((prev) => !prev)}
 								type='button'
-								className='flex cursor-pointer items-center justify-between gap-2 rounded-md bg-bg2 px-5 py-2'
+								className='bg-bg2 flex cursor-pointer items-center justify-between gap-2 rounded-md px-5 py-2'
 							>
 								<div className='flex items-center gap-2'>
 									<div
@@ -259,8 +260,8 @@ export const CreateTracker = () => {
 								className={`${
 									showColorDropdown
 										? 'translate-y-0 opacity-100'
-										: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-								} absolute top-[105%] left-0 grid w-[90%] grid-cols-2 rounded-md border border-bg2 bg-bg2 transition duration-200`}
+										: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+								} border-bg2 bg-bg2 absolute top-[105%] left-0 grid w-[90%] grid-cols-2 rounded-md border transition duration-200`}
 							>
 								{Object.entries(themes).map(([name, theme]) => (
 									<li
@@ -283,7 +284,7 @@ export const CreateTracker = () => {
 											}
 											setShowColorDropdown((prev) => !prev);
 										}}
-										className='flex cursor-pointer items-center gap-2 rounded-t-md bg-bg2 px-6 py-2 text-base1 transition duration-150 hover:bg-bg'
+										className='bg-bg2 text-base1 hover:bg-bg flex cursor-pointer items-center gap-2 rounded-t-md px-6 py-2 transition duration-150'
 									>
 										<div
 											style={{
@@ -302,7 +303,7 @@ export const CreateTracker = () => {
 						<button
 							onClick={handleSave}
 							type='button'
-							className='cursor-pointer rounded-md bg-highlight px-10 py-3 font-semibold text-black transition duration-200 hover:brightness-110'
+							className='bg-highlight cursor-pointer rounded-md px-10 py-3 font-semibold text-black transition duration-200 hover:brightness-110'
 						>
 							Create tracker
 						</button>

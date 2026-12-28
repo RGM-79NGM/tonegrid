@@ -13,14 +13,15 @@ import {
 import { EditTracker } from '../../pages/EditTracker.tsx';
 import { AddEntryModal } from '../modals/AddEntryModal.tsx';
 import { ConfirmationModal } from '../modals/ConfirmationModal.tsx';
-import { MenuOptions } from './MenuOptions.tsx';
-import { Select } from './Select.tsx';
 import { AmountTrackerAnalytics } from './analytics/AmountTrackerAnalytics.tsx';
 import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.tsx';
 import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
 import { SixMonthsGrid } from './grids/SixMonthsGrid.tsx';
 import { ThreeMonthsGrid } from './grids/ThreeMonthsGrid.tsx';
 import { TwelveMonthsGrid } from './grids/TwelveMonthsGrid.tsx';
+import { MenuOptions } from './MenuOptions.tsx';
+import { Select } from './Select.tsx';
+
 // import { Square } from './Square.tsx';
 const COLOR_INTENSITY_LEVELS = [0, 1, 2, 3, 4];
 
@@ -151,8 +152,8 @@ export const HeatMap = ({
 				onBlur={() => setShowDropdown(false)}
 				className='flex flex-1 justify-center'
 			>
-				<div className='flex flex-col items-center justify-center gap-2 rounded-md bg-bg2 p-3'>
-					<header className='flex w-full items-center justify-between pr-1 font-medium text-[18px] text-gray-200'>
+				<div className='bg-bg2 flex flex-col items-center justify-center gap-2 rounded-md p-3'>
+					<header className='flex w-full items-center justify-between pr-1 text-[18px] font-medium text-gray-200'>
 						<div className='flex items-center gap-5'>
 							<Select
 								gridLayout={gridLayout}
@@ -164,7 +165,7 @@ export const HeatMap = ({
 								setSelectedYear={setSelectedYear}
 							/>
 							<div className='flex items-center gap-2'>
-								<span className='text-base1 text-sm lg:text-base xl:text-md'>
+								<span className='text-base1 xl:text-md text-sm lg:text-base'>
 									{tracker?.name || '-'}
 								</span>
 								<span className='text-base2 text-xs lg:text-sm'>
@@ -175,16 +176,16 @@ export const HeatMap = ({
 							</div>
 						</div>
 						<div className='flex h-full items-center gap-2 p-0.5'>
-							<div className='flex items-center gap-2 text-[13px] text-base2 sm:text-[13px] xl:text-[16px]'>
+							<div className='text-base2 flex items-center gap-2 text-[13px] sm:text-[13px] xl:text-[16px]'>
 								less
-								<div className='grid grid-flow-col grid-cols-[repeat(5,var(--cell-size))] grid-rows-[repeat(1,var(--cell-size))] justify-center gap-px p-1 [--cell-size:12px] max-[600px]:gap-px sm:gap-px md:gap-0.5 lg:gap-0.75 min-[450px]:gap-0.5 sm:[--cell-size:9px] md:[--cell-size:11px] lg:[--cell-size:15px] xl:[--cell-size:16px] min-[450px]:[--cell-size:6px]'>
+								<div className='grid grid-flow-col grid-cols-[repeat(5,var(--cell-size))] grid-rows-[repeat(1,var(--cell-size))] justify-center gap-px p-1 [--cell-size:12px] max-[600px]:gap-px min-[450px]:gap-0.5 min-[450px]:[--cell-size:6px] sm:gap-px sm:[--cell-size:9px] md:gap-0.5 md:[--cell-size:11px] lg:gap-0.75 lg:[--cell-size:15px] xl:[--cell-size:16px]'>
 									{COLOR_INTENSITY_LEVELS.map((item) => (
 										<div
 											key={item}
 											style={{
 												backgroundColor: returnColorIntensity(theme, item),
 											}}
-											className='flex cursor-pointer items-center justify-center rounded-sm text-white text-xs xl:rounded-[3.2px] min-[450px]:rounded-[1.7px]'
+											className='flex cursor-pointer items-center justify-center rounded-sm text-xs text-white min-[450px]:rounded-[1.7px] xl:rounded-[3.2px]'
 										/>
 									))}
 								</div>
@@ -198,14 +199,14 @@ export const HeatMap = ({
 										)
 									}
 									icon='mdi:keyboard-arrow-down'
-									className='size-lg text-base1 max-[550px]:size-3 max-[580px]:size-4'
+									className='size-lg text-base1 max-[580px]:size-4 max-[550px]:size-3'
 								/>
 							</div>
 						</div>
 					</header>
 
 					<main className='grid grid-cols-[auto_1fr] gap-1'>
-						<div className='pointer-events-none hidden items-center text-[15px] text-base2 leading-1 xl:grid xl:grid-rows-[repeat(7,var(--cell-size))]'>
+						<div className='text-base2 pointer-events-none hidden items-center text-[15px] leading-1 xl:grid xl:grid-rows-[repeat(7,var(--cell-size))]'>
 							<div className='opacity-0'>sun</div>
 							<div>mon</div>
 							<div className='opacity-0'>tue</div>
@@ -223,7 +224,7 @@ export const HeatMap = ({
 						className={`grid w-full flex-col gap-0.75 transition-all duration-400 ease-in-out ${
 							expandedTracker === tracker.id
 								? 'visible translate-y-1.5 grid-rows-[1fr] opacity-100'
-								: '-translate-y-1.5 invisible grid-rows-[0fr] opacity-0'
+								: 'invisible -translate-y-1.5 grid-rows-[0fr] opacity-0'
 						} `}
 					>
 						<div
@@ -282,7 +283,7 @@ export const HeatMap = ({
 										setShowModal(true);
 									}}
 									type='button'
-									className='flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-white/20 px-4 py-2 text-xs transition duration-300 *:items-center hover:bg-white/30 min-[750px]:text-base'
+									className='flex cursor-pointer items-center gap-2 rounded-md bg-white/20 px-4 py-2 text-xs whitespace-nowrap transition duration-300 *:items-center hover:bg-white/30 min-[750px]:text-base'
 								>
 									Log today
 									<Icon icon='heroicons:pencil-solid' className='' />

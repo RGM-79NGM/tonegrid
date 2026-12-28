@@ -37,7 +37,7 @@ export const Select = ({
 			<button
 				onClick={() => setShowDropDown((prev) => !prev)}
 				type='button'
-				className='flex cursor-pointer items-center justify-between gap-2 rounded-lg border-2 border-bg py-1 pr-3 pl-5 sm:py-1 md:py-1.5'
+				className='border-bg flex cursor-pointer items-center justify-between gap-2 rounded-lg border-2 py-1 pr-3 pl-5 sm:py-1 md:py-1.5'
 			>
 				<div className='flex items-center gap-2 text-xs sm:text-[13px] md:text-sm lg:text-sm'>
 					{selectedDateRange}
@@ -52,8 +52,8 @@ export const Select = ({
 				className={`${
 					showDropDown
 						? 'translate-y-0 opacity-100'
-						: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-				} absolute top-[105%] left-0 z-10 w-[90%] rounded-md border border-bg2 bg-bg2 transition duration-200`}
+						: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+				} border-bg2 bg-bg2 absolute top-[105%] left-0 z-10 w-[90%] rounded-md border transition duration-200`}
 			>
 				{dateRange.map((range) => (
 					<li
@@ -96,7 +96,7 @@ export const Select = ({
 							}
 							setShowDropDown((prev) => !prev);
 						}}
-						className='flex cursor-pointer items-center gap-2 rounded-t-md bg-bg2 px-6 py-2 text-sm transition duration-150 hover:bg-bg max-sm:text-[11px]'
+						className='bg-bg2 hover:bg-bg flex cursor-pointer items-center gap-2 rounded-t-md px-6 py-2 text-sm transition duration-150 max-sm:text-[11px]'
 					>
 						{range?.label || '-'}
 					</li>

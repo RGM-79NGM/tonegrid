@@ -15,8 +15,8 @@ export const MenuOptions = ({
 			className={`${
 				showMenuDropdown
 					? 'translate-y-0 opacity-100'
-					: '-translate-y-2 pointer-events-none bg-transparent opacity-0'
-			} absolute top-[110%] left-0 z-50 flex w-40 flex-col rounded-sm border border-white/10 bg-bg2 transition duration-200`}
+					: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
+			} bg-bg2 absolute top-[110%] left-0 z-50 flex w-40 flex-col rounded-sm border border-white/10 transition duration-200`}
 		>
 			<button
 				onClick={() => {

@@ -106,7 +106,7 @@ export const CheckboxTrackerAnalytics = ({ selectedYear }) => {
 	}
 
 	return (
-		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[580px]:text-[9px] max-[650px]:text-[11px] max-[890px]:text-[12px]'>
+		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[890px]:text-[12px] max-[650px]:text-[11px] max-[580px]:text-[9px]'>
 			<span>{currentStreakMessage}</span>
 			<span>{longestStreakMessage}</span>
 			<span>{totalEntriesMessage}</span>

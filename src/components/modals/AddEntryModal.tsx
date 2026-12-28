@@ -1,6 +1,5 @@
 import dayjs from 'dayjs';
-import { useRef, useState } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { themes } from '../../constants/themes.ts';
 
 export const AddEntryModal = ({
@@ -380,7 +379,7 @@ export const AddEntryModal = ({
 			className={`fixed inset-0 z-10 flex items-center justify-center ${!showModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 opacity-100'}`}
 		>
 			<div
-				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : '-translate-y-5 pointer-events-none invisible h-0 overflow-hidden opacity-0'} absolute z-20 flex flex-col gap-3 rounded-sm border border-white/20 bg-bg2 p-4 transition duration-400`}
+				className={`${showModal ? 'visible min-w-130 translate-y-5 opacity-100' : 'pointer-events-none invisible h-0 -translate-y-5 overflow-hidden opacity-0'} bg-bg2 absolute z-20 flex flex-col gap-3 rounded-sm border border-white/20 p-4 transition duration-400`}
 			>
 				{showModal && selectedDay && (
 					<>
@@ -389,20 +388,20 @@ export const AddEntryModal = ({
 								style={{ backgroundColor: colorTheme?.highlight }}
 								className='size-3 rounded-xs'
 							/>
-							<span className='wrap-anywhere font-semibold text-lg'>
+							<span className='text-lg font-semibold wrap-anywhere'>
 								{selectedTracker?.name || '-'}
 							</span>
 							<button
 								type='button'
 								onClick={() => hideModal()}
-								className='hover:-translate-y-0.5 cursor-pointer rounded-md bg-white/10 px-0.75 py-px font-semibold text-sm transition duration-150'
+								className='cursor-pointer rounded-md bg-white/10 px-0.75 py-px text-sm font-semibold transition duration-150 hover:-translate-y-0.5'
 							>
 								Esc
 							</button>
 						</div>
 
 						<div className='flex flex-col gap-2 px-2 pt-3'>
-							<div className='flex items-center gap-5 '>
+							<div className='flex items-center gap-5'>
 								<div className='mr-2 font-normal'>Date:</div>
 								<div className=''>
 									{dayjs(selectedDay?.dayLabel).format('MMMM DD, YYYY - ddd')}

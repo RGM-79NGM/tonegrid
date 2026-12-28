@@ -18,7 +18,7 @@ export const Footer = () => {
 					<Icon icon='bx:link-external' className='size-3.75 text-white' />
 				</div>
 			</div>
-			<span className='text-white/80 text-xs'>
+			<span className='text-xs text-white/80'>
 				© 2026-2026 by MAPLe.com, Inc.
 			</span>
 		</div>
