@@ -122,9 +122,42 @@ Remaining Tasks:
 
 [] 2. Strict TypeScript migration:
 
+      [] Create centralized domain types (src/types/tracker.ts) for Tracker, 
+         BinaryDay, Amount Day, TrackerType, and ThemeKey.
 
+      [] Enable all deferred compiler flags in tsconfig.app.json:
+          - strictNullChecks
+          - noImplicitAny
+          - noUnusedLocals
+          - noUnusedParameters
+          - verbatimModuleSyntax
+ 
+      [] Replace all "any" props/handlers in:
+          - HeatMap.tsx
+          - AddEntryModal.tsx
+          - Square.tsx
+          - ToolTip.tsx
+          - generateHabitDays.ts
 
+[] 3. Lint & Build Verification:
 
+    [] Run pnpm check(Biome) and resolve all lint/format warnings.
+
+    [] Run pnpm build(tsx -b && vite build) cleanly with 0 errors.
+
+[] 4. Automated & Manual QA:
+  
+  [] Add unit test for calendar generation(generateHabitDays), streak calculation,
+     average/total, formatting, and intensity level bucketing.
+
+  [] Full manual QA pass with an empty state: 
+     - creating/editing/deleting both tracker types.
+     - logging/editing/clearing entries with notes.
+     - search/filters/reorder.
+     - pinning widgets.
+     - JSON export/import.
+     - offline launch.
+     - App restart persistence.
 
 
 
