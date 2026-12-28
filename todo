@@ -109,7 +109,7 @@ Remaining tasks:
 +--------------------------------------------------------------------------------+
 | Part 04: Hardening, Clean up & QA                                              | 
 |                                                                                | 
-|  * Period: Dec 31 - Jan 02                                                     |
+|  * Period: Dec 31 - Jan 03                                                     |
 |  * Goal:                                                                       | 
 |     Eliminate technical debt, enforce strict TypeScript safety, and verify     |
 |     every flow under edge cases.                                               |
@@ -160,9 +160,49 @@ Remaining Tasks:
      - App restart persistence.
 
 
++--------------------------------------------------------------------------------+
+| Part 05: Packaging & v1.0 Launch                                               | 
+|                                                                                | 
+|  * Period: Jan 04 - Jan 06                                                     |
+|  * Goal:                                                                       | 
+|      Finalize production branding, build native desktop installers, and ship   |
+|      Maple v1.0 on Jan 06.                                                     |
++--------------------------------------------------------------------------------+
 
+Remaining Tasks:
 
+[] 1. Production App Metadata & Security:
 
+      [] Update src-tauri/tauri.conf.json: replace placeholder identifier(com.tauri.dev)
+         with production reverse - dns identifier(e.g, com.maple.app), set version to
+         1.0.0, and configure a strict Content Security Policy(csp).
 
+      [] Update package.json version(0.0.0 -> 1.0.0) and  "beforeDevCommand/
+         beforeBuildCommand" in tauri.conf.json to match pnpm.
 
+      [] Update src-tauri/cargo.toml package name, version, description, authors,
+         license and repository.
+
+[] 2. Final Branding & icons: regenerate all Tauri app icons(pnpm tauri icon) from the
+      finalized Maple logo and verify crisp rendering in linux/windows/macos launchers
+      and taskbars.
+
+[] 3. Build & Test Release Artifacts(pnpm Tauri build):
+
+      [] Build and test linux bundles(AppImage, .deb, .rpm) on a clean environment.
+
+      [] Build and verify windows/macOS installers(if targetting multi-platform at v1.0).
+
+[] 4. Documentation & Release Materials:
+
+      [] Rewrite "README.md" with project overview, feature list, fresh v1.0,
+         screenshots, download, install instructions and local development steps.
+
+      [] Write v1.0.0 changelog/release notes.
+
+[] 5. Jan 06, 2026:
+
+  [] Final fresh install smoke test using the built v1.0 installer.
+
+  [] Tag v1.0.0 in git and publish the release artifacts.
 
