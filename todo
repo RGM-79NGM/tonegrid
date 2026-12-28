@@ -22,14 +22,14 @@ V1 LAUNCH JAN 5, 2027
 • launch: Jan 5, 2027
 • remaining time: 6 days
 
-+---------------------------------------------------------------+
-| Part 2: Analytics, Search & Navigation                        | 
-|                                                               | 
-|  * Period: Dec 16 - Dec 29                                    |
-|  * Goal:                                                      | 
-|     Replace all placeholder data with real calculations and   |
-|     make every header, filter and card control functional.    |
-+---------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+| Part 02: Analytics, Search & Navigation                                        | 
+|                                                                                | 
+|  * Period: Dec 28 - Dec 29                                                     |
+|  * Goal:                                                                       | 
+|     Replace all placeholder data with real calculations and make every header, |
+|     filter and card control functional.                                        |
++--------------------------------------------------------------------------------+
 
 Remaining tasks:
 
@@ -47,22 +47,80 @@ Remaining tasks:
     instead of reading localStorage independently per component.
 
 
-+---------------------------------------------------------------+
-| Part 3: Analytics, Search & Navigation                        | 
-|                                                               | 
-|  * Period: Dec 16 - Dec 29                                    |
-|  * Goal:                                                      | 
-|     Replace all placeholder data with real calculations and   |
-|     make every header, filter and card control functional.    |
-+---------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+| Part 03: Desktop Experience & Settings                                         | 
+|                                                                                | 
+|  * Period: Dec 29 - Dec 30                                                     |
+|  * Goal:                                                                       | 
+|     Deliver tauri desktop features(pinned tracker widgets, offline readiness)  | 
+|     and a functional settings page with data portability.                      |
++--------------------------------------------------------------------------------+
+
+Remaining tasks:
+
+[] 1. Tauri runtime detection: detect wheter Maple is running inside tauri desktop 
+      (isTaury() from @tauri-apps/api/core) vs a web browser, and show the "pin to
+      desktop" button only in the desktop app.
+
+[] 2. Complete Pinned Desktop Tracker Widget.
+
+      [] Wire the pin button in HeatMap.tsx to createStickWindow(tracker.id).
+
+      [] Add a dedicated widget route in App.tsx(e.g. "/map/:id" - stickWindow.ts 
+         currently opens "/map", which hits "NotFound"). 
+      
+      [] Build a compact borderless, draggable widget view (data-tauri-drag-region)
+         showing the tracker heatmap/quick-log button and an unpin/close button.
+         
+      [] Sync entry changes live between pinned widget windows and the main window
+         (via storage events or tauri events).
+
+      [] Configure tauri window capabilities so pinned windows can close, drag, and
+         toggle "alwaysOnTop" cleanly.
+
+[] 3. Build the Settings Page (src/pages/Settings.ts).
+
+      [] User display name setting (replace hardcoded "yvy") in Header.tsx.
+
+      [] Export/import data(.json) so users can backup and restore all trackers
+         safely.
+
+      [] Default preferences (default theme for new trackers, confirmation toggle,
+         reset/clear all data with configuration).
 
 
+[] 4. Reliable Desktop Persistence: Add schema versioning for stored tracker data and
+      evaluate tauri filesystem/store backup alongside "localStorage", so data 
+      survives webview cache clears.
+
+[] 5. Offline font bundling: Self-Host the font families Anton, Nunito and Inter in
+      "Public/fonts/" instead of importing from "fonts.google.api.com" in "src/
+      style.css", so the desktop app renders identically offline.
+
+[] 6. Window Sizing & Navigation Polish:
+
+      [] Update "src-tauri/tauri.conf.json" default window dimensions (currently 
+         800x600) and set sensible "minWidth/minHeight" so heatmaps don't clip.
+
+      [] Fix "Footer.tsx" where 'contact/' and '/about' links are broken. Buid an 
+         AboutPage.tsx and ContactPage.tsx or combine both on a single page.
 
 
++--------------------------------------------------------------------------------+
+| Part 04: Hardening, Clean up & QA                                              | 
+|                                                                                | 
+|  * Period: Dec 31 - Jan 02                                                     |
+|  * Goal:                                                                       | 
+|     Eliminate technical debt, enforce strict TypeScript safety, and verify     |
+|     every flow under edge cases.                                               |
++--------------------------------------------------------------------------------+
 
+Remaining Tasks:
 
+[] 1. Strip leftover console.log statements across Home.tsx, AddEntryModal.tsx,
+      generateHabitDays.ts and stickWindow.ts.
 
-
+[] 2. Strict TypeScript migration:
 
 
 
