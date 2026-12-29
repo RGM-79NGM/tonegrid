@@ -55,9 +55,9 @@ export const HeatMap = ({
 
 	// console.log('those are the 12 month days generated: ', twelveMonthDays);
 
-	if (trackers[0].id === tracker.id) {
-		console.log('12 month days: ', twelveMonthDays);
-	}
+	// if (trackers[0].id === tracker.id) {
+	// 	console.log('12 month days: ', twelveMonthDays);
+	// }
 
 	function returnGridLayout() {
 		switch (gridLayout) {

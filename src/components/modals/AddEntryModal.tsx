@@ -1,5 +1,11 @@
 import dayjs from 'dayjs';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import {
+	handleRemoveAmountDay,
+	handleRemoveBinaryDay,
+	handleSaveAmountDay,
+	handleSaveBinaryDay,
+} from '../../calculations/saveNewEntry.ts';
 import { themes } from '../../constants/themes.ts';
 
 export const AddEntryModal = ({
@@ -12,6 +18,8 @@ export const AddEntryModal = ({
 	setSelectedDay,
 	selectedYear,
 }: any) => {
+	// console.log('This is the selected year: ', selectedYear);
+
 	const [trueOriginalDay, setTrueOriginalDay] = useState(selectedDay);
 	const colorTheme = selectedTracker
 		? themes[selectedTracker.colorTheme]
@@ -52,307 +60,6 @@ export const AddEntryModal = ({
 			}
 			return squareColor;
 		}
-	}
-
-	function handleSaveBinaryDay() {
-		console.log('🔥 save binary entry called');
-		const updatedTracker = {
-			...selectedTracker,
-			// Map through the years and add the new entry day to both a normal
-			// year like (2026, 2025) and also the 12M year.
-			years: selectedTracker.years?.map((y) =>
-				y.label === selectedYear.label || y.label === '12M'
-					? {
-							...y,
-							days: y.days?.map((day) =>
-								day.dayLabel !== selectedDay.dayLabel
-									? day
-									: { ...selectedDay, checked: true },
-							),
-						}
-					: y,
-			),
-		};
-
-		const updatedTrackers = trackers.map((trk: any) => {
-			let trackerToReturn: any;
-
-			if (trk.id === selectedTracker.id) {
-				trackerToReturn = updatedTracker;
-			} else {
-				trackerToReturn = trk;
-			}
-
-			return trackerToReturn;
-		});
-
-		setTrackers(updatedTrackers);
-		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		hideModal(false);
-	}
-
-	function handleSaveAmountDay() {
-		const currentYear = dayjs().year();
-		const yearOfTheSelectedDay = dayjs(selectedDay?.dayLabel).year();
-
-		const twelveMonthsYearDays = selectedTracker?.years?.find(
-			(y) => y.label === '12M',
-		)?.days;
-
-		// the ordinary year to update is found if the year.label === dayjs(selectedDay.dayLabel).year();
-		// For the 12M year/layout since it includes 2 years, we need to check if selectedDay's year is equal to
-		// one the two years within the 12M year.
-		const twelveMonthsYears = [];
-
-		const yearOfTheFirstDayOf12Months = dayjs(
-			twelveMonthsYearDays[0].dayLabel,
-		).format('YYYY');
-
-		console.log(
-			'👍 last day of the 12 months year: ',
-			twelveMonthsYearDays[twelveMonthsYearDays?.length - 1],
-		);
-
-		const yearOfTheLastDayOf12Months = dayjs(
-			twelveMonthsYearDays[twelveMonthsYearDays?.length - 1].dayLabel,
-		).format('YYYY');
-
-		if (yearOfTheFirstDayOf12Months !== yearOfTheLastDayOf12Months) {
-			twelveMonthsYears.push(
-				yearOfTheFirstDayOf12Months,
-				yearOfTheLastDayOf12Months,
-			);
-		} else {
-			twelveMonthsYearDays.push(yearOfTheLastDayOf12Months);
-		}
-
-		// If the year of the selected day is not included in the twelveMonthsYears, then don't include the
-		// year/layout `12M` in the yearsToUpdateArray, it will only include the ordinary year of the selectedDay(e.g. 2026)
-		let yearsToUpdate = [String(yearOfTheSelectedDay)];
-
-		// For the 12M layout check the first day inside it, since it's the oldest day,
-		// and collect the year of that day. Also get the year of the last day inside it. Which is today.
-		//
-
-		console.log('🔥 twelveMonthsYears: ', twelveMonthsYears);
-		console.log('🔥 yearOfTheSelectedDay: ', yearOfTheSelectedDay);
-
-		for (let x = 0; x <= twelveMonthsYears.length; x++) {
-			if (twelveMonthsYearDays[x] === yearOfTheSelectedDay) {
-				yearsToUpdate = [...yearsToUpdate, '12M'];
-			}
-		}
-
-		let updatedTracker = {
-			...selectedTracker,
-			// Update the days of the included years(e.g. '2026', '12M').
-			years: selectedTracker.years.map((year: any) =>
-				yearsToUpdate.includes(year?.label)
-					? {
-							...year,
-							days: year.days.map((day) =>
-								day.dayLabel === selectedDay.dayLabel
-									? { ...day, amount: Number(selectedDay?.amount || 0) }
-									: day,
-							),
-						}
-					: year,
-			),
-		};
-
-		if (selectedDay.amount !== trueOriginalDay?.amount) {
-			// Re-calculate the average amount and other analytics of each year that needs an update.
-
-			for (let x = 0; x <= yearsToUpdate.length; x++) {
-				console.log('📌 Those are the yearsToUpdate: ', yearsToUpdate);
-				console.log('📌 updatedTracker: ', updatedTracker);
-
-				let yearBeingUpdated = updatedTracker?.years.find(
-					(y) => y.label === yearsToUpdate[x],
-				);
-
-				const daysWithAmount = yearBeingUpdated?.days
-					.filter((d) => d.amount > 0)
-					.map((dwa) => Number(dwa.amount));
-
-				console.log('🥶 yearBeingUpdate: ', yearBeingUpdated);
-				console.log('🥶 daysWithAmount', daysWithAmount);
-
-				// Calculate the amount levels
-				let maximum = 0;
-
-				// 1. Find the maximum
-				daysWithAmount?.map((d) => {
-					if (maximum === 0) {
-						maximum = Number(d);
-					} else if (maximum < d) {
-						maximum = Number(d);
-					}
-				});
-
-				// 2. Define 4 levels 25% over the maxium, in decreasing order
-				const level4 = maximum; // 100%
-				const level3 = maximum * (75 / 100); // 75%
-				const level2 = maximum * (50 / 100); // 50%
-				const level1 = maximum * (25 / 100); // 25%
-
-				const sum = daysWithAmount?.reduce((acc, amount) => {
-					return acc + Number(amount);
-				}, 0);
-
-				console.log('sum: ', sum);
-
-				const average = daysWithAmount?.length
-					? sum / daysWithAmount?.length
-					: 0;
-
-				// 3. Pass it to the specific year
-				yearBeingUpdated = {
-					...yearBeingUpdated,
-					analytics: {
-						average,
-						level4,
-						level3,
-						level2,
-						level1,
-					},
-				};
-
-				// 4. Calculate the the block color for each day of the updated years
-				updatedTracker = {
-					...updatedTracker,
-					years: updatedTracker.years.map((year) =>
-						year.label === yearBeingUpdated.label
-							? {
-									...year,
-									days: year.days.map((d) => ({
-										...d,
-										blockColor: calculateBlockColor(d, updatedTracker),
-									})),
-								}
-							: year,
-					),
-				};
-			}
-		}
-
-		// Save the update tracker together with the other in the localStorage and state.
-		const updatedTrackers = trackers.map((trk: any) => {
-			let trackerToReturn: any;
-
-			if (trk.id === selectedTracker.id) {
-				trackerToReturn = updatedTracker;
-			} else {
-				trackerToReturn = trk;
-			}
-
-			return trackerToReturn;
-		});
-
-		setTrackers(updatedTrackers);
-		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		hideModal(false);
-	}
-
-	function handleRemoveBinaryDay() {
-		const updatedTracker = {
-			...selectedTracker,
-			days: selectedTracker.days.map((d: any) =>
-				d.dayLabel !== selectedDay.dayLabel
-					? d
-					: { ...selectedDay, checked: false, notes: '' },
-			),
-		};
-
-		const updatedTrackers = trackers.map((trk: any) => {
-			let trackerToReturn: any;
-
-			if (trk.id === selectedTracker.id) {
-				trackerToReturn = updatedTracker;
-			} else {
-				trackerToReturn = trk;
-			}
-
-			return trackerToReturn;
-		});
-
-		setTrackers(updatedTrackers);
-		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		hideModal(false);
-	}
-
-	function handleRemoveAmountDay() {
-		let updatedTracker = {
-			...selectedTracker,
-			days: selectedTracker.days.map((d: any) =>
-				d.dayLabel !== selectedDay.dayLabel
-					? d
-					: { ...selectedDay, amount: 0, notes: '' },
-			),
-		};
-
-		// Re-calculate the average amount, excluding the selectedDay amount
-		const daysWithAmount = selectedTracker.days
-			.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
-			.map((dwa) => Number(dwa.amount));
-
-		// Calculate the amount levels
-		let maximum = 0;
-
-		// 1. Find the maximum
-		daysWithAmount.map((d) => {
-			if (maximum === 0) {
-				maximum = Number(d);
-			} else if (maximum < d) {
-				maximum = Number(d);
-			}
-		});
-
-		// 2. Define 4 levels 25% over the maxium, in decreasing order
-		const level4 = maximum; // 100%
-		const level3 = maximum * (75 / 100); // 75%
-		const level2 = maximum * (50 / 100); // 50%
-		const level1 = maximum * (25 / 100); // 25%
-
-		const sum = daysWithAmount.reduce((acc, amount) => {
-			return acc + Number(amount);
-		}, 0);
-
-		const average = daysWithAmount.length ? sum / daysWithAmount.length : 0;
-
-		// 3. Pass it to the tracker
-		updatedTracker = {
-			...updatedTracker,
-			average,
-			level4,
-			level3,
-			level2,
-			level1,
-		};
-
-		updatedTracker = {
-			...updatedTracker,
-			days: updatedTracker.days.map((d) => ({
-				...d,
-				blockColor: calculateBlockColor(d, updatedTracker),
-			})),
-		};
-
-		const updatedTrackers = trackers.map((trk: any) => {
-			let trackerToReturn: any;
-
-			if (trk.id === selectedTracker.id) {
-				trackerToReturn = updatedTracker;
-			} else {
-				trackerToReturn = trk;
-			}
-
-			return trackerToReturn;
-		});
-
-		setTrackers(updatedTrackers);
-		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-		hideModal(false);
 	}
 
 	useEffect(() => {
@@ -460,9 +167,21 @@ export const AddEntryModal = ({
 										<button
 											onClick={() => {
 												if (selectedTracker.type === 0) {
-													handleRemoveBinaryDay();
+													handleRemoveBinaryDay({
+														selectedTracker,
+														selectedDay,
+														trackers,
+														setTrackers,
+														hideModal,
+													});
 												} else {
-													handleRemoveAmountDay();
+													handleRemoveAmountDay({
+														selectedTracker,
+														selectedDay,
+														setTrackers,
+														hideModal,
+														trackers,
+													});
 												}
 											}}
 											type='button'
@@ -474,9 +193,24 @@ export const AddEntryModal = ({
 									<button
 										onClick={() => {
 											if (selectedTracker.type === 0) {
-												handleSaveBinaryDay();
+												handleSaveBinaryDay({
+													selectedTracker,
+													selectedYear,
+													selectedDay,
+													trackers,
+													setTrackers,
+													hideModal,
+												});
 											} else {
-												handleSaveAmountDay();
+												handleSaveAmountDay({
+													selectedDay,
+													selectedYear,
+													selectedTracker,
+													trueOriginalDay,
+													trackers,
+													setTrackers,
+													hideModal,
+												});
 											}
 										}}
 										type='button'
