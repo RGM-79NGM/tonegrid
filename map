@@ -1,13 +1,13 @@
 Dec 28, 2026
 
-[] 02.1. Functional date range switching(Select.tsx): handle multi-year changes, so 
+
+
+[x] 02.1. Functional date range switching(Select.tsx): handle multi-year changes, so 
       trackers don't break or lose history across years like 2026 - 2027.
 
-      [] Add entry for '12M' and '2026' years in amount tracker.
-        - No matter the selected layout/year(12M, 2026, 2025) check the entry day's year.
-        - Then loop through all the tracker years if it's '12M' or equal to the year of 
-          the entry's day.
-
+      [x] Add entry for the years '12M' and '2026' in trackers of type Amount:
+          Add the entry to the year of the selected day and also for 12M if it
+          covers that year too.
 
     .--------------------------------------------------------------.
    /  .-.                                                      .-.  \
@@ -40,19 +40,24 @@ V1 LAUNCH JAN 5, 2027
 
 Remaining tasks:
 
-[] 1. Functional date range switching(Select.tsx): handle multi-year changes, so 
+[x] 1. Functional date range switching(Select.tsx): handle multi-year changes, so 
       trackers don't break or lose history across years like 2026 - 2027.
 
-      [] Add entry for '12M' and '2026' years in amount tracker.
-        - No matter the selected layout/year(12M, 2026, 2025) check the entry day's year.
-        - Then loop through all the tracker years if it's '12M' or equal to the year of 
-          the entry's day.
+      [x] Add entry for the years '12M' and '2026' in trackers of type Amount:
+          Add the entry to the year of the selected day and also for 12M if it
+          covers that year too.
 
+[] 2. Lift trackers state into a shared store/context:
+      Sync tracker state reactively across Header, Home, Create Tracker, and Settings
+      instead of reading localStorage independently per component.
 
-[] 2. Lift trackers state into a shared store/context.
-  - Sync tracker state reactively across Header, Home, Create Tracker, and Settings
-    instead of reading localStorage independently per component.
-
+[] 3. Add a button option to create other years in the EditTrackerModal: 
+      What you need: 
+        - Display the button to add a new year.
+        - Open a modal to select a year. Filter out the years already included in
+          the tracker.
+        - Create a list of the tracker's years. Add a button to remove a specific
+          year(except '12M' and the current year);
 
 +--------------------------------------------------------------------------------+
 | Part 03: Desktop Experience & Settings                                         | 
@@ -69,7 +74,7 @@ Remaining tasks:
       (isTaury() from @tauri-apps/api/core) vs a web browser, and show the "pin to
       desktop" button only in the desktop app.
 
-[] 2. Complete Pinned Desktop Tracker Widget.
+[] 2. Complete Pinned Desktop Tracker Widget:
 
       [] Wire the pin button in HeatMap.tsx to createStickWindow(tracker.id).
 
@@ -85,7 +90,7 @@ Remaining tasks:
       [] Configure tauri window capabilities so pinned windows can close, drag, and
          toggle "alwaysOnTop" cleanly.
 
-[] 3. Build the Settings Page (src/pages/Settings.ts).
+[] 3. Build the Settings Page (src/pages/Settings.ts):
 
       [] User display name setting (replace hardcoded "yvy") in Header.tsx.
 
