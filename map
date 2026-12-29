@@ -9,10 +9,17 @@ Dec 28, 2026
           the entry's day.
 
 
-[] 02.2. Lift trackers state into a shared store/context.
-  - Sync tracker state reactively across Header, Home, Create Tracker, and Settings
-    instead of reading localStorage independently per component.
-
+    .--------------------------------------------------------------.
+   /  .-.                                                      .-.  \
+  |  /   \       ___   ___  ____   _____  ___    _____        /   \  |
+  | |\_.  |      |  \_/  | / __  \ | __ | | |    | ___|      |    /| |
+  |\|  | /|      | |\_/| | | |_| | | ||_| | |__  | |-|       |\  | |/|
+  | `---' |      |_|   |_| |_/ \_| |_|    |____| |____|      | `---' |
+  |       |                                                  |       |
+  |       |--------------------------------------------------|       |
+  \       |                                                  |       / 
+   \     /                                                    \     / 
+    `---'                                                      `---'
 
 -- MAP --
 
