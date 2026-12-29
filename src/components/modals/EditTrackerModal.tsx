@@ -1,6 +1,5 @@
 import { Icon } from '@iconify/react';
 import dayjs from 'dayjs';
-import { div } from 'motion/react-client';
 import { useRef, useState } from 'react';
 import { calculateBlockColor } from '../../calculations/calculateBlockColor';
 import { themes } from '../../constants/themes';
@@ -69,9 +68,24 @@ export const EditTrackerModal = ({
 			setSelectedYearToExclude(year);
 			setShowExcludeConfirmationModal(true);
 		} else {
-			setTrackers((prev) =>
-				prev.filter((t) => t.label !== selectedTracker.label),
+			const updatedTracker = {
+				...selectedTracker,
+				years: selectedTracker?.years?.filter(
+					(y) => y.label !== selectedYearToExclude?.label,
+				),
+			};
+
+			setSelectedTracker((prev) => ({
+				...prev,
+				years: prev.years?.filter(
+					(y) => y.label !== selectedYearToExclude.label,
+				),
+			}));
+			const updatedTrackers = trackers.map((t) =>
+				t.id === selectedTracker.id ? updatedTracker : t,
 			);
+			localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
+			setShowExcludeConfirmationModal(false);
 		}
 	}
 
@@ -233,8 +247,18 @@ export const EditTrackerModal = ({
 										</ul>
 									</div>
 								</div>
+
+								{/* Years */}
 								<div className='flex flex-col gap-2'>
-									<h2 className='font-semibold'>Tracker Years</h2>
+									<h2 className='flex items-center justify-between font-semibold'>
+										Tracker Years
+										<button
+											title='Add a new year to this tracker'
+											className='cursor-pointer rounded-full p-px transition duration-200 hover:bg-white/20'
+										>
+											<Icon icon='akar-icons:plus' />{' '}
+										</button>
+									</h2>
 									<div className='grid grid-cols-3 gap-2'>
 										{selectedTracker?.years
 											?.filter((y) => y?.label !== '12M')
@@ -246,7 +270,7 @@ export const EditTrackerModal = ({
 													<span>{year?.label || '-'}</span>
 
 													{year?.label !== '12M' &&
-														year?.label === currentYear && (
+														year?.label !== currentYear && (
 															<div
 																title='Exclude title year'
 																onClick={() => handleExcludeYear(year)}
