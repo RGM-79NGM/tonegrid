@@ -1,4 +1,4 @@
-export const Settings = () => {
+export const SettingsPage = () => {
 	return (
 		<div className='flex h-full justify-center py-10'>
 			<div className='w-120'>

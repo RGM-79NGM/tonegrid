@@ -4,7 +4,7 @@ import { useOutletContext } from 'react-router-dom';
 import { HeatMap } from '../components/heat-map/HeatMap';
 import { ReorderModal } from '../components/ReorderModal';
 
-export const Home = () => {
+export const HomePage = () => {
 	const { filters } = useOutletContext<any>();
 	const [trackers, setTrackers] = useState(
 		JSON.parse(localStorage.getItem('trackers') || '[]'),

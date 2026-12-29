@@ -1,17 +1,17 @@
 import { Route, Routes } from 'react-router-dom';
-import { CreateTracker } from './pages/CreateTracker';
-import { Home } from './pages/Home';
-import { NotFound } from './pages/NotFound';
+import { CreateTracker } from './pages/CreateTrackerPage';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { RootLayout } from './pages/RootLayout';
-import { Settings } from './pages/Settings';
+import { SettingsPage } from './pages/SettingsPage';
 
 export const App = () => (
 	<Routes>
 		<Route path='/' element={<RootLayout />}>
-			<Route index element={<Home />} />
-			<Route path='/settings' element={<Settings />} />
+			<Route index element={<HomePage />} />
+			<Route path='/settings' element={<SettingsPage />} />
 			<Route path='/create-habit' element={<CreateTracker />} />
-			<Route path='/*' element={<NotFound />} />
+			<Route path='/*' element={<NotFoundPage />} />
 		</Route>
 	</Routes>
 );
