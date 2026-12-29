@@ -10,9 +10,9 @@ import {
 	returnColorIntensity,
 	returnColorTheme,
 } from '../../constants/themes.ts';
-import { EditTracker } from '../../pages/EditTracker.tsx';
 import { AddEntryModal } from '../modals/AddEntryModal.tsx';
 import { ConfirmationModal } from '../modals/ConfirmationModal.tsx';
+import { EditTrackerModal } from '../modals/EditTrackerModal.tsx';
 import { AmountTrackerAnalytics } from './analytics/AmountTrackerAnalytics.tsx';
 import { CheckboxTrackerAnalytics } from './analytics/CheckboxTrackerAnalytics.tsx';
 import { CurrentYearGrid } from './grids/CurrentYearGrid.tsx';
@@ -321,7 +321,7 @@ export const HeatMap = ({
 			/>
 
 			{/* Edit tracker */}
-			<EditTracker
+			<EditTrackerModal
 				selectedTracker={selectedTracker}
 				setSelectedTracker={setSelectedTracker}
 				showEditModal={showEditModal}
