@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import { calculateBlockColor } from '../../calculations/calculateBlockColor';
 import { themes } from '../../constants/themes';
+import { useTrackers } from '../../contexts/TrackersContext';
 import { AddNewYearModal } from './AddNewYearModal';
 import { ConfirmYearExclusion } from './ConfirmYearExclusionModal';
 
@@ -11,9 +12,8 @@ export const EditTrackerModal = ({
 	setShowEditModal,
 	selectedTracker,
 	setSelectedTracker,
-	setTrackers,
 }) => {
-	const trackers = JSON.parse(localStorage.getItem('trackers'));
+	const [trackers, setTrackers] = useTrackers();
 	const [showColorDropdown, setShowColorDropdown] = useState(false);
 	const [errors, setErrors] = useState({
 		name: '',
@@ -61,7 +61,6 @@ export const EditTrackerModal = ({
 			t.id === selectedTracker.id ? finalTracker : t,
 		);
 		setTrackers(updatedTrackers);
-		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 		setShowEditModal(false);
 	}
 

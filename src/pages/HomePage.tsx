@@ -76,8 +76,6 @@ export const HomePage = () => {
 			<ReorderModal
 				showModal={showReorderModal}
 				hideModal={() => setShowReorderModal(false)}
-				trackers={trackers}
-				setTrackers={setTrackers}
 			/>
 		</div>
 	);

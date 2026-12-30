@@ -169,6 +169,7 @@ export const AddEntryModal = ({
 												if (selectedTracker.type === 0) {
 													handleRemoveBinaryDay({
 														selectedTracker,
+														selectedYear,
 														selectedDay,
 														trackers,
 														setTrackers,
@@ -178,6 +179,7 @@ export const AddEntryModal = ({
 													handleRemoveAmountDay({
 														selectedTracker,
 														selectedDay,
+														selectedYear,
 														setTrackers,
 														hideModal,
 														trackers,
@@ -204,7 +206,6 @@ export const AddEntryModal = ({
 											} else {
 												handleSaveAmountDay({
 													selectedDay,
-													selectedYear,
 													selectedTracker,
 													trueOriginalDay,
 													trackers,

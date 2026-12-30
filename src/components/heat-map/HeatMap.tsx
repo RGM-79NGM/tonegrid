@@ -152,7 +152,7 @@ export const HeatMap = ({
 
 	return (
 		<>
-			<div
+			<form
 				onBlur={() => setShowDropdown(false)}
 				className='flex flex-1 justify-center'
 			>
@@ -160,7 +160,6 @@ export const HeatMap = ({
 					<header className='flex w-full items-center justify-between pr-1 text-[18px] font-medium text-gray-200'>
 						<div className='flex items-center gap-5'>
 							<Select
-								gridLayout={gridLayout}
 								setGridLayout={setGridLayout}
 								showDropDown={showDropdown}
 								setShowDropDown={setShowDropdown}
@@ -296,7 +295,7 @@ export const HeatMap = ({
 						</div>
 					</div>
 				</div>
-			</div>
+			</form>
 
 			{/* Modals */}
 
@@ -330,7 +329,6 @@ export const HeatMap = ({
 				setSelectedTracker={setSelectedTracker}
 				showEditModal={showEditModal}
 				setShowEditModal={setShowEditModal}
-				setTrackers={setTrackers}
 			/>
 		</>
 	);

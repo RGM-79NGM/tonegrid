@@ -2,13 +2,10 @@ import { Icon } from '@iconify/react';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { themes } from '../constants/themes';
+import { useTrackers } from '../contexts/TrackersContext';
 
-export const ReorderModal = ({
-	showModal,
-	hideModal,
-	trackers,
-	setTrackers,
-}) => {
+export const ReorderModal = ({ showModal, hideModal }) => {
+	const [trackers, setTrackers] = useTrackers();
 	const localTrackers = [...trackers];
 
 	function handleMoveTracker({ direction, index }) {

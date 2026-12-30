@@ -6,7 +6,6 @@ import { calculateBlockColor } from './calculateBlockColor';
 // -------------------------
 export function handleSaveAmountDay({
 	selectedDay,
-	selectedYear,
 	selectedTracker,
 	trueOriginalDay,
 	trackers,
@@ -98,7 +97,7 @@ export function handleSaveAmountDay({
 	if (selectedDay.amount !== trueOriginalDay?.amount) {
 		// Re-calculate the average amount and other analytics of each year that needs an update.
 
-		for (let x = 0; x <= yearsToUpdate.length; x++) {
+		for (let x = 0; x < yearsToUpdate.length; x++) {
 			console.log('📌 Those are the yearsToUpdate: ', yearsToUpdate);
 			console.log('📌 updatedTracker: ', updatedTracker);
 
@@ -169,7 +168,7 @@ export function handleSaveAmountDay({
 		}
 	}
 
-	// Save the update tracker together with the other in the localStorage and state.
+	// Save the update tracker together with the other one.
 	const updatedTrackers = trackers.map((trk: any) => {
 		let trackerToReturn: any;
 
@@ -183,7 +182,6 @@ export function handleSaveAmountDay({
 	});
 
 	setTrackers(updatedTrackers);
-	localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 	hideModal(false);
 }
 
@@ -194,10 +192,11 @@ export function handleRemoveAmountDay({
 	setTrackers,
 	hideModal,
 	trackers,
+	selectedYear,
 }) {
 	let updatedTracker = {
 		...selectedTracker,
-		days: selectedTracker.days.map((d: any) =>
+		days: selectedYear.days.map((d: any) =>
 			d.dayLabel !== selectedDay.dayLabel
 				? d
 				: { ...selectedDay, amount: 0, notes: '' },
@@ -205,7 +204,7 @@ export function handleRemoveAmountDay({
 	};
 
 	// Re-calculate the average amount, excluding the selectedDay amount
-	const daysWithAmount = selectedTracker.days
+	const daysWithAmount = selectedYear.days
 		.filter((d) => d.amount > 0 && d.dayLabel !== selectedDay?.dayLabel)
 		.map((dwa) => Number(dwa.amount));
 
@@ -264,7 +263,6 @@ export function handleRemoveAmountDay({
 	});
 
 	setTrackers(updatedTrackers);
-	localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 	hideModal(false);
 }
 
@@ -313,7 +311,6 @@ export function handleSaveBinaryDay({
 	});
 
 	setTrackers(updatedTrackers);
-	localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 	hideModal(false);
 }
 
@@ -324,10 +321,11 @@ export function handleRemoveBinaryDay({
 	trackers,
 	setTrackers,
 	hideModal,
+	selectedYear,
 }) {
 	const updatedTracker = {
 		...selectedTracker,
-		days: selectedTracker.days.map((d: any) =>
+		days: selectedYear.days.map((d: any) =>
 			d.dayLabel !== selectedDay.dayLabel
 				? d
 				: { ...selectedDay, checked: false, notes: '' },
@@ -347,6 +345,5 @@ export function handleRemoveBinaryDay({
 	});
 
 	setTrackers(updatedTrackers);
-	localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
 	hideModal(false);
 }
