@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { HeatMap } from '../components/heat-map/HeatMap';
 import { ReorderModal } from '../components/ReorderModal';
+import { useTrackers } from '../contexts/TrackersContext';
 
 export const HomePage = () => {
 	const { filters } = useOutletContext<any>();
-	const [trackers, setTrackers] = useState(
-		JSON.parse(localStorage.getItem('trackers') || '[]'),
-	);
+	const [trackers, setTrackers] = useTrackers();
 	const [showReorderModal, setShowReorderModal] = useState(false);
 
 	const filteredTrackers = returnFilteredTrackers();
