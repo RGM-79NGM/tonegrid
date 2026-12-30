@@ -1,5 +1,9 @@
 Dec 30, 2026
 
+[x] 2.2. Lift trackers state into a shared store/context:
+        Sync tracker state reactively across Header, Home, Create Tracker, and Settings
+        instead of reading localStorage independently per component.
+
 [x] 02.3. Add a button option to create other years in the EditTrackerModal: 
 
           What you need: 
@@ -58,10 +62,6 @@ Remaining tasks:
          Add entry for the years '12M' and '2026' in trackers of type Amount.
          Include the entry to the year of the selected day and also for 12M if it
          covers that year too.
-
-[] 2.2. Lift trackers state into a shared store/context:
-        Sync tracker state reactively across Header, Home, Create Tracker, and Settings
-        instead of reading localStorage independently per component.
 
 [x] 2.3. Add a button option to create other years in the EditTrackerModal: 
          What you need: 
