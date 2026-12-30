@@ -1,3 +1,10 @@
+Dec 31, 2026
+
+[] 03.1. Tauri runtime detection: detect wheter Maple is running inside tauri desktop 
+         (isTaury() from @tauri-apps/api/core) vs a web browser, and show the "pin to
+         desktop" button only in the desktop app.
+
+
 Dec 30, 2026
 
 [x] 2.2. Lift trackers state into a shared store/context:
@@ -47,7 +54,7 @@ V1 LAUNCH JAN 5, 2027
 • remaining time: 6 days
 
 +--------------------------------------------------------------------------------+
-| Part 02: Analytics, Search & Navigation                                        | 
+| ✅ Part 02: Analytics, Search & Navigation                                        | 
 |                                                                                | 
 |  * Period: Dec 28 - Dec 29                                                     |
 |  * Goal:                                                                       | 
