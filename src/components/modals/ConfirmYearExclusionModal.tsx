@@ -4,8 +4,6 @@ export const ConfirmYearExclusion = ({
 	hideModal,
 	onConfirm,
 }) => {
-	console.log('selectedYearToExclude', selectedYearToExclude);
-
 	return (
 		<div
 			className={`fixed inset-0 z-20 flex items-center justify-center ${!showModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 pb-20 opacity-100'}`}

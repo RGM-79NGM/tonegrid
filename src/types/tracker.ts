@@ -10,10 +10,6 @@ export type Tracker = {
 	level2: number;
 	level3: number;
 	level4: number;
-	years: [
-		{
-			label: string;
-			days?: object[];
-		},
-	];
+	createdAt: string;
+	years: object[];
 };

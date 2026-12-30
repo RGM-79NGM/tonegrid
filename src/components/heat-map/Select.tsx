@@ -63,8 +63,6 @@ export const Select = ({
 									selectedDateRange !== range.label &&
 									selectedYear.label !== range.label
 								) {
-									// console.log('this is the range: ', range);
-									// console.log('this is the selectedYear: ', selectedYear);
 									setSelectedYear(
 										trackerYears.find(
 											(ty) => String(ty.label) === String(range.label),

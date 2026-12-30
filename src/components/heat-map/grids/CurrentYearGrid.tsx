@@ -15,8 +15,6 @@ export const CurrentYearGrid = ({
 	setSelectedDay,
 	setShowModal,
 }) => {
-	console.log('🥶 this is the selectedYear: ', selectedYear);
-
 	const selectedYearDays = tracker.years.find(
 		(ty) => ty.label === selectedYear.label,
 	).days;

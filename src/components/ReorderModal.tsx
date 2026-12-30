@@ -9,8 +9,6 @@ export const ReorderModal = ({ showModal, hideModal }) => {
 	const localTrackers = [...trackers];
 
 	function handleMoveTracker({ direction, index }) {
-		console.log('reorder function called');
-
 		if (
 			(index === 0 && direction === 'up') ||
 			(index === localTrackers.length - 1 && direction === 'down')
@@ -27,11 +25,6 @@ export const ReorderModal = ({ showModal, hideModal }) => {
 
 			localTrackers[index - 1] = itemMovedUp;
 			localTrackers[index] = itemMovedDown;
-
-			console.log(
-				'Those are the localTrackers when moving up: ',
-				localTrackers,
-			);
 		}
 
 		// Direction 'down' move the item to the next position
@@ -41,14 +34,8 @@ export const ReorderModal = ({ showModal, hideModal }) => {
 
 			localTrackers[index + 1] = itemMovedDown;
 			localTrackers[index] = itemMovedUp;
-
-			console.log(
-				'Those are the localTrackers when moving down: ',
-				localTrackers,
-			);
 		}
 
-		console.log('reordered trackers: ', localTrackers);
 		setTrackers(localTrackers);
 		localStorage.setItem('trackers', JSON.stringify(localTrackers));
 	}

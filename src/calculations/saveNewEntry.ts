@@ -12,10 +12,6 @@ export function handleSaveAmountDay({
 	setTrackers,
 	hideModal,
 }) {
-	// console.log('selectedDay: ', selectedDay);
-	// console.log('selectedTracker: ', selectedTracker);
-	// console.log('trueOriginalDay: ', trueOriginalDay);
-
 	// The ordinary year to update is found if the year.label === dayjs(selectedDay.dayLabel).year();
 	const yearOfTheSelectedDay = String(dayjs(selectedDay?.dayLabel).year());
 
@@ -41,19 +37,10 @@ export function handleSaveAmountDay({
 
 	// Store the years that the 12M layout covers.
 	if (yearOfTheFirstDayOf12Months !== yearOfTheLastDayOf12Months) {
-		console.log('first day of 12M is different from last day of 12M');
-
 		yearsOf12M.push(yearOfTheFirstDayOf12Months, yearOfTheLastDayOf12Months);
 	} else {
 		yearsOf12M.push(yearOfTheLastDayOf12Months);
 	}
-
-	// console.log('yearOfTheFirstDayOf12Months: ', yearOfTheFirstDayOf12Months);
-	// console.log('yearOfThelastDayOf12Months: ', yearOfTheLastDayOf12Months);
-	// console.log('📌 yearsOf12M: ', yearsOf12M);
-	// console.log('🔥 yearOfTheSelectedDay: ', yearOfTheSelectedDay);
-
-	// return;
 
 	// If the year of the selected day is not included in the twelveMonthsYears, then
 	// don't include the year/layout `12M` in the yearsToUpdateArray, it will only
@@ -61,21 +48,10 @@ export function handleSaveAmountDay({
 	let yearsToUpdate = [String(yearOfTheSelectedDay)];
 
 	for (let x = 0; x < yearsOf12M.length; x++) {
-		const isTheYearsEqual = yearsOf12M[x] === yearOfTheSelectedDay;
-
-		console.log('yearsOf12M: ', yearsOf12M);
-		console.log('current year being analyzed: ', yearsOf12M[x]);
-		console.log('this is the yearOfTheSelectedDay: ', yearOfTheSelectedDay);
-		console.log('isTheYearEqual? ', isTheYearsEqual);
-
 		if (String(yearsOf12M[x]) === yearOfTheSelectedDay) {
 			yearsToUpdate = [...yearsToUpdate, '12M'];
 		}
 	}
-
-	console.log('• yearsToUpdate: ', yearsToUpdate);
-
-	// return;
 
 	let updatedTracker = {
 		...selectedTracker,
@@ -98,9 +74,6 @@ export function handleSaveAmountDay({
 		// Re-calculate the average amount and other analytics of each year that needs an update.
 
 		for (let x = 0; x < yearsToUpdate.length; x++) {
-			console.log('📌 Those are the yearsToUpdate: ', yearsToUpdate);
-			console.log('📌 updatedTracker: ', updatedTracker);
-
 			let yearBeingUpdated = updatedTracker?.years.find(
 				(y) => y.label === yearsToUpdate[x],
 			);
@@ -108,9 +81,6 @@ export function handleSaveAmountDay({
 			const daysWithAmount = yearBeingUpdated?.days
 				.filter((d) => d.amount > 0)
 				.map((dwa) => Number(dwa.amount));
-
-			console.log('🥶 yearBeingUpdate: ', yearBeingUpdated);
-			console.log('🥶 daysWithAmount', daysWithAmount);
 
 			// Calculate the amount levels
 			let maximum = 0;
@@ -133,8 +103,6 @@ export function handleSaveAmountDay({
 			const sum = daysWithAmount?.reduce((acc, amount) => {
 				return acc + Number(amount);
 			}, 0);
-
-			console.log('sum: ', sum);
 
 			const average = daysWithAmount?.length ? sum / daysWithAmount?.length : 0;
 
@@ -279,7 +247,6 @@ export function handleSaveBinaryDay({
 	setTrackers,
 	hideModal,
 }) {
-	console.log('🔥 save binary entry called');
 	const updatedTracker = {
 		...selectedTracker,
 		// Map through the years and add the new entry day to both a normal

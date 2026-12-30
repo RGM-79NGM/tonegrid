@@ -18,8 +18,6 @@ export const TwelveMonthsGrid = ({
 	setShowModal,
 }) => {
 	const today = dayjs().format('YYYY-MM-DD');
-	// console.log('🔥 loaded!!! 😭');
-	// console.log('🥶 this is the selectedYear: ', selectedYear);
 
 	const selectedYearDays = tracker.years.find(
 		(ty) => ty.label === selectedYear.label,

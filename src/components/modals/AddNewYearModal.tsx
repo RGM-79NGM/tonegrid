@@ -24,11 +24,7 @@ export const AddNewYearModal = ({
 	);
 
 	function handleSaveNewYear() {
-		console.log('📌 handleSaveNewYear called');
-		console.log('selectedYear: ', selectedYear);
-
 		const newYear = createTrackerYear(selectedTracker, selectedYear);
-		console.log('this is the newYear: ', newYear);
 
 		setSelectedTracker((prev) => ({
 			...prev,

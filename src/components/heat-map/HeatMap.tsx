@@ -31,8 +31,6 @@ export const HeatMap = ({
 	setTrackers,
 	handleDeleteTracker,
 }: any) => {
-	// console.log('tracker: ', tracker);
-
 	const currentYear = String(dayjs().year());
 	const [expandedTracker, setExpandedTracker] = useState(null);
 	const [selectedTracker, setSelectedTracker] = useState(tracker);
@@ -52,16 +50,6 @@ export const HeatMap = ({
 
 	const totalDays = calculateTotalDays(selectedYear);
 	// const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
-
-	const yearToLog = tracker?.years?.find((y) => y.label === '2023');
-
-	console.log('📌 yearToLog 2023: ', yearToLog);
-
-	// console.log('those are the 12 month days generated: ', twelveMonthDays);
-
-	// if (trackers[0].id === tracker.id) {
-	// 	console.log('12 month days: ', twelveMonthDays);
-	// }
 
 	function returnGridLayout() {
 		switch (gridLayout) {

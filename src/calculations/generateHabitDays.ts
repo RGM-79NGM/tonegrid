@@ -149,8 +149,6 @@ export function generate12MDays({ tracker, isCreation }) {
 		// 2. Store the days of both years into a flat mapped array.
 		const existingDays = includedYears?.flatMap((iy) => iy.days);
 
-		// console.log('🔥 those are the existing days', existingDays);
-
 		if (existingDays) {
 			newDays = newDays.map((day, i) => {
 				let dayToReturn = day;
@@ -167,8 +165,5 @@ export function generate12MDays({ tracker, isCreation }) {
 		}
 	}
 
-	// console.log('👍 startDate', startDate);
-	// console.log('🥶 array length: ', today.diff(startDate, 'day') + 1);
-	// console.log('😎 Last day of `newDays`: ', newDays[newDays?.length - 1]);
 	return newDays;
 }

@@ -10,44 +10,28 @@ import {
 } from '../calculations/generateHabitDays';
 import { habitTypes } from '../constants/habitTypes';
 import { themes } from '../constants/themes';
+import { useTrackers } from '../contexts/TrackersContext';
+import type { Tracker } from '../types/tracker';
 
 const currentYear = String(dayjs().year());
 
-interface Tracker {
-	id?: string;
-	name?: string;
-	metric?: string;
-	average?: number;
-	type?: number;
-	selectedLayout?: string;
-	colorTheme?: string;
-	level1: number;
-	level2: number;
-	level3: number;
-	level4: number;
-	years: [
-		{
-			label: string;
-			days?: object[];
-		},
-	];
-}
-
 export const CreateTracker = () => {
 	const navigate = useNavigate();
+	const [trackers, setTrackers] = useTrackers();
 	const [newTracker, setNewTracker] = useState<Tracker>({
 		id: uuidv4(),
 		name: '',
 		metric: '',
 		type: habitTypes[0].id, // 0 = binary; 1 = amount;
 		years: [{ label: currentYear, days: [] }],
-		average: 0,
 		selectedLayout: 'currentYear',
 		colorTheme: Object.keys(themes)[0],
+		average: 0,
 		level1: 0,
 		level2: 0,
 		level3: 0,
 		level4: 0,
+		createdAt: '',
 	});
 	const [showColorDropdown, setShowColorDropdown] = useState(false);
 	const [showTypeDropdown, setShowTypeDropdown] = useState(false);
@@ -90,7 +74,7 @@ export const CreateTracker = () => {
 			isCreation: true,
 		});
 
-		const finalData = {
+		const newFinalTracker = {
 			...newTracker,
 			years: [
 				{ label: currentYear, days: generatedDays },
@@ -99,16 +83,13 @@ export const CreateTracker = () => {
 			createAt: timestamp,
 		};
 
-		const currentHabits = JSON.parse(localStorage.getItem('trackers') || '[]');
-		const mergedHabits = [...currentHabits, finalData];
-		localStorage.setItem('trackers', JSON.stringify(mergedHabits));
-
+		setTrackers([...trackers, newFinalTracker]);
 		navigate('/');
 	}
 
 	return (
 		<div className='flex w-full flex-1 justify-center p-2'>
-			<div
+			<form
 				onBlur={() => {
 					setShowColorDropdown(false);
 					setShowTypeDropdown(false);
@@ -309,7 +290,7 @@ export const CreateTracker = () => {
 						</button>
 					</div>
 				</div>
-			</div>
+			</form>
 		</div>
 	);
 };

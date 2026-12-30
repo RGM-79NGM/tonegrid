@@ -5,18 +5,12 @@ export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 	const currentYear = dayjs().year();
 	const isAPreviousYear = selectedYear !== currentYear;
 
-	console.log('🔥 isAPreviousYear: ', isAPreviousYear);
-	console.log('currentYear: ', currentYear);
-	console.log('selectedYear: ', selectedYear);
-
 	// Tracker info
 	const totalEntries = selectedYear.days.filter((d) => d.amount > 0);
 	const todaysAmount = selectedYear.days.find(
 		(d) => d.dayLabel === today,
 	)?.amount;
 	const totalAmount = calculateTotal();
-	console.log('this is the totalAmount: ', totalAmount);
-	console.log('totalEntries', totalEntries);
 	const averageAmount =
 		totalAmount === 0 || totalEntries.length === 0
 			? 0
@@ -132,8 +126,6 @@ export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 
 		return streaks;
 	}
-
-	console.log('🥶 this is the averageAmount: ', averageAmount);
 
 	return (
 		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[700px]:text-xs max-[650px]:text-[11px] max-[580px]:text-[9px]'>
