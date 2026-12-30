@@ -1,8 +1,9 @@
 import { Icon } from '@iconify/react';
 import dayjs from 'dayjs';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { calculateBlockColor } from '../../calculations/calculateBlockColor';
 import { themes } from '../../constants/themes';
+import { AddNewYearModal } from './AddNewYearModal';
 import { ConfirmYearExclusion } from './ConfirmYearExclusionModal';
 
 export const EditTrackerModal = ({
@@ -20,22 +21,23 @@ export const EditTrackerModal = ({
 		noChange: '',
 	});
 
-	const [confirmedExclusion, setConfirmedExclusion] = useState(false);
 	const [showExcludeConfirmationModal, setShowExcludeConfirmationModal] =
 		useState(false);
+	const [showAddYearModal, setShowAddYearModal] = useState(false);
 	const [selectedYearToExclude, setSelectedYearToExclude] = useState(null);
 
 	const originalTracker = useRef(selectedTracker);
 	const currentYear = String(dayjs().year());
 
-	function handleUpdate() {
+	function updateTracker() {
 		let finalTracker = selectedTracker;
 
 		const isUnchanged =
 			originalTracker.current.name === selectedTracker.name &&
 			originalTracker.current.colorTheme === selectedTracker.colorTheme &&
 			(originalTracker.current.type !== 1 ||
-				originalTracker.current.amount === selectedTracker.amount);
+				originalTracker.current.amount === selectedTracker.amount) &&
+			originalTracker.current.years.length === selectedTracker.years.length;
 
 		if (isUnchanged) {
 			setErrors((prev) => ({
@@ -63,41 +65,49 @@ export const EditTrackerModal = ({
 		setShowEditModal(false);
 	}
 
-	function handleExcludeYear(year) {
-		if (!confirmedExclusion) {
-			setSelectedYearToExclude(year);
-			setShowExcludeConfirmationModal(true);
-		} else {
-			const updatedTracker = {
-				...selectedTracker,
-				years: selectedTracker?.years?.filter(
-					(y) => y.label !== selectedYearToExclude?.label,
-				),
-			};
-
-			setSelectedTracker((prev) => ({
-				...prev,
-				years: prev.years?.filter(
-					(y) => y.label !== selectedYearToExclude.label,
-				),
-			}));
-			const updatedTrackers = trackers.map((t) =>
-				t.id === selectedTracker.id ? updatedTracker : t,
-			);
-			localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
-			setShowExcludeConfirmationModal(false);
-		}
+	function askToExcludeYear(year) {
+		setSelectedYearToExclude(year);
+		setShowExcludeConfirmationModal(true);
 	}
+
+	function excludeYear() {
+		const updatedTracker = {
+			...selectedTracker,
+			years: selectedTracker?.years?.filter(
+				(y) => y.label !== selectedYearToExclude?.label,
+			),
+		};
+
+		setSelectedTracker((prev) => ({
+			...prev,
+			years: prev.years?.filter((y) => y.label !== selectedYearToExclude.label),
+		}));
+		const updatedTrackers = trackers.map((t) =>
+			t.id === selectedTracker.id ? updatedTracker : t,
+		);
+		localStorage.setItem('trackers', JSON.stringify(updatedTrackers));
+		setShowExcludeConfirmationModal(false);
+	}
+
+	useEffect(() => {
+		if (showEditModal) originalTracker.current = selectedTracker;
+
+		setErrors({
+			name: '',
+			metric: '',
+			noChange: '',
+		});
+	}, [showEditModal]);
 
 	return (
 		<div
 			className={`fixed inset-0 z-10 flex items-center justify-center ${!showEditModal ? 'pointer-events-none invisible opacity-0' : 'visible bg-black/60 pb-20 opacity-100'}`}
 		>
 			<div
-				className={`${showEditModal ? 'visible min-w-90 translate-y-5 opacity-100' : 'pointer-events-none invisible h-0 -translate-y-5 overflow-hidden opacity-0'} bg-bg2 absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 px-5 pt-10 pb-6 transition duration-400`}
+				className={`${showEditModal ? 'visible min-w-120 translate-y-5 opacity-100' : 'pointer-events-none invisible h-0 -translate-y-5 overflow-hidden opacity-0'} bg-bg2 absolute z-20 flex justify-center gap-3 rounded-sm border border-white/20 px-5 pt-10 pb-6 transition duration-400`}
 			>
-				<div className='w-full'>
-					<div
+				<div className='w-full p-2'>
+					<form
 						onBlur={() => {
 							setShowColorDropdown(false);
 						}}
@@ -107,9 +117,9 @@ export const EditTrackerModal = ({
 
 						{/* Fields */}
 						{showEditModal && (
-							<div className='*:bg- grid w-full grid-rows-[repeat(3,1fr)_auto] gap-8 p-[5%]'>
+							<div className='grid w-full grid-rows-[repeat(3,1fr)_auto] gap-8 p-[5%]'>
 								<div className='relative flex flex-col gap-1'>
-									Tracker Title
+									<span className='text-left'>Tracker Title</span>
 									<input
 										value={selectedTracker?.name}
 										onChange={(e) =>
@@ -118,9 +128,9 @@ export const EditTrackerModal = ({
 												name: e.target.value,
 											}))
 										}
-										type='text'
 										onFocus={() => setErrors((prev) => ({ ...prev, name: '' }))}
-										className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
+										type='text'
+										className='bg-bg2 text-base1 rounded-md border border-white/20 px-4 py-2 outline-0'
 									/>
 									{/* Warning block */}
 									<div
@@ -143,7 +153,9 @@ export const EditTrackerModal = ({
 
 								{selectedTracker.type === 1 && (
 									<div className='relative flex flex-col gap-1'>
-										Tracker Metric(e.g. hours, miles, $)
+										<span className='text-left'>
+											Tracker Metric(e.g. hours, miles, $)
+										</span>
 										<input
 											value={selectedTracker?.metric}
 											onChange={(e) =>
@@ -156,7 +168,7 @@ export const EditTrackerModal = ({
 											onFocus={() =>
 												setErrors((prev) => ({ ...prev, metric: '' }))
 											}
-											className='bg-bg2 text-base1 rounded-md px-4 py-2 outline-0'
+											className='bg-bg2 text-base1 rounded-md border border-white/20 px-4 py-2 outline-0'
 										/>
 										{/* Warning block */}
 										<div
@@ -182,12 +194,12 @@ export const EditTrackerModal = ({
 
 								{/* Select the color theme */}
 								<div className='flex flex-col gap-1'>
-									Color theme
+									<span className='text-left'>Color theme</span>
 									<div className='relative flex flex-col gap-2'>
 										<button
 											onClick={() => setShowColorDropdown((prev) => !prev)}
 											type='button'
-											className='bg-bg2 flex cursor-pointer items-center justify-between gap-2 rounded-md px-5 py-2'
+											className='bg-bg2 flex cursor-pointer items-center justify-between gap-2 rounded-md border border-white/20 px-5 py-2'
 										>
 											<div className='flex items-center gap-2'>
 												<div
@@ -254,9 +266,11 @@ export const EditTrackerModal = ({
 										Tracker Years
 										<button
 											title='Add a new year to this tracker'
+											onClick={() => setShowAddYearModal(true)}
+											type='button'
 											className='cursor-pointer rounded-full p-px transition duration-200 hover:bg-white/20'
 										>
-											<Icon icon='akar-icons:plus' />{' '}
+											<Icon icon='akar-icons:plus' />
 										</button>
 									</h2>
 									<div className='grid grid-cols-3 gap-2'>
@@ -265,18 +279,21 @@ export const EditTrackerModal = ({
 											.map((year) => (
 												<div
 													key={year?.label}
-													className='bg-bg2 text-base1 flex size-22 flex-col items-center justify-center gap-px rounded-full border border-white/20 p-2'
+													className='bg-bg2 text-base1 relative flex size-22 flex-col items-center justify-center gap-px rounded-full border border-white/20 p-2'
 												>
 													<span>{year?.label || '-'}</span>
 
 													{year?.label !== '12M' &&
 														year?.label !== currentYear && (
-															<div
-																title='Exclude title year'
-																onClick={() => handleExcludeYear(year)}
-																className='cursor-pointer rounded-full p-2 transition duration-200 hover:bg-white/15'
-															>
-																<Icon icon='akar-icons:trash-can' />
+															<div className='hover:bg-bg2/70 absolute z-10 flex h-full w-full cursor-pointer items-center justify-center rounded-full opacity-0 transition duration-200 hover:opacity-100'>
+																<button
+																	title='Exclude title year'
+																	onClick={() => askToExcludeYear(year)}
+																	type='button'
+																	className='cursor-pointer rounded-full p-2 transition duration-200 hover:bg-white/15'
+																>
+																	<Icon icon='akar-icons:trash-can' />
+																</button>
 															</div>
 														)}
 												</div>
@@ -295,7 +312,7 @@ export const EditTrackerModal = ({
 											Cancel
 										</button>
 										<button
-											onClick={handleUpdate}
+											onClick={updateTracker}
 											type='button'
 											className='bg-highlight cursor-pointer rounded-md py-2 font-semibold text-black transition duration-200 hover:brightness-110'
 										>
@@ -311,15 +328,24 @@ export const EditTrackerModal = ({
 								</div>
 							</div>
 						)}
-					</div>
+					</form>
 				</div>
 			</div>
 
+			{/* Confirmation modal when excluding a year*/}
+			<AddNewYearModal
+				showModal={showAddYearModal}
+				hideModal={() => setShowAddYearModal(false)}
+				selectedTracker={selectedTracker}
+				setSelectedTracker={setSelectedTracker}
+			/>
+
+			{/* Confirmation modal when excluding a year*/}
 			<ConfirmYearExclusion
 				showModal={showExcludeConfirmationModal}
 				hideModal={() => setShowExcludeConfirmationModal(false)}
 				selectedYearToExclude={selectedYearToExclude}
-				handleExcludeYear={handleExcludeYear}
+				onConfirm={excludeYear}
 			/>
 		</div>
 	);

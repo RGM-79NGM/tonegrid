@@ -51,7 +51,11 @@ export const HeatMap = ({
 	const menuRef = useRef<HTMLDivElement>(null);
 
 	const totalDays = calculateTotalDays(selectedYear);
-	const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
+	// const twelveMonthDays = generate12MonthDays2(tracker, selectedYear);
+
+	const yearToLog = tracker?.years?.find((y) => y.label === '2023');
+
+	console.log('📌 yearToLog 2023: ', yearToLog);
 
 	// console.log('those are the 12 month days generated: ', twelveMonthDays);
 

@@ -2,7 +2,6 @@ import { Icon } from '@iconify/react';
 import { useState } from 'react';
 
 export const Select = ({
-	gridLayout,
 	setGridLayout,
 	showDropDown,
 	setShowDropDown,

@@ -2,17 +2,32 @@ import dayjs from 'dayjs';
 
 export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 	const today = dayjs().format('YYYY-MM-DD');
+	const currentYear = dayjs().year();
+	const isAPreviousYear = selectedYear !== currentYear;
+
+	console.log('🔥 isAPreviousYear: ', isAPreviousYear);
+	console.log('currentYear: ', currentYear);
+	console.log('selectedYear: ', selectedYear);
 
 	// Tracker info
 	const totalEntries = selectedYear.days.filter((d) => d.amount > 0);
 	const todaysAmount = selectedYear.days.find(
 		(d) => d.dayLabel === today,
-	).amount;
+	)?.amount;
 	const totalAmount = calculateTotal();
-	const averageAmount = totalAmount / totalEntries.length;
+	console.log('this is the totalAmount: ', totalAmount);
+	console.log('totalEntries', totalEntries);
+	const averageAmount =
+		totalAmount === 0 || totalEntries.length === 0
+			? 0
+			: totalAmount / totalEntries.length;
 
 	const streaks = calculateStreakInfo();
-	const currentStreak = findCurrentStreak();
+
+	let currentStreak = 0;
+
+	if (!isAPreviousYear) currentStreak = findCurrentStreak();
+
 	const longestStreak = findLongestStreak();
 
 	// Messages
@@ -118,19 +133,28 @@ export const AmountTrackerAnalytics = ({ tracker, selectedYear }) => {
 		return streaks;
 	}
 
+	console.log('🥶 this is the averageAmount: ', averageAmount);
+
 	return (
 		<div className='flex w-full flex-col p-2 text-[13px] leading-tight max-[700px]:text-xs max-[650px]:text-[11px] max-[580px]:text-[9px]'>
-			<span>Today: {`${todaysAmount} ${tracker.metric}`} </span>
+			{!isAPreviousYear && (
+				<span>Today: {`${todaysAmount} ${tracker.metric}`} </span>
+			)}
+
 			<span>
 				Average:{' '}
 				{averageAmount === 0 ? 0 : averageAmount.toFixed(2).padStart(5, '0')}
 				{` ${tracker.metric}`}
 			</span>
-			<span>
-				Current streak:{' '}
-				{currentStreak === 0 ? 0 : String(currentStreak).padStart(2, '0')}
-				{currentStreak === 1 ? ' day' : ' days'}
-			</span>
+
+			{!isAPreviousYear && (
+				<span>
+					Current streak:{' '}
+					{currentStreak === 0 ? 0 : String(currentStreak).padStart(2, '0')}
+					{currentStreak === 1 ? ' day' : ' days'}
+				</span>
+			)}
+
 			<span>
 				Longest streak:{' '}
 				{longestStreak === 0 ? 0 : String(longestStreak).padStart(2, '0')}

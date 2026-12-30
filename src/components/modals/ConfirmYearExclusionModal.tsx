@@ -2,7 +2,7 @@ export const ConfirmYearExclusion = ({
 	showModal,
 	selectedYearToExclude,
 	hideModal,
-	handleExcludeYear,
+	onConfirm,
 }) => {
 	console.log('selectedYearToExclude', selectedYearToExclude);
 
@@ -18,13 +18,16 @@ export const ConfirmYearExclusion = ({
 					<button
 						type='button'
 						onClick={hideModal}
-						className='rounded-md hover:bg-white/5 border border-white/20 transition duration:250 cursor-pointer px-4 py-2 w- font-semibold'
+						className='cursor-pointer rounded-md border border-white/20 px-4 py-2 font-semibold transition duration-250 hover:bg-white/5'
 					>
 						Cancel
 					</button>
 					<button
 						type='button'
-						onClick={() => handleExcludeYear()}
+						onClick={() => {
+							onConfirm();
+							hideModal();
+						}}
 						className='cursor-pointer rounded-md bg-red-700 px-4 py-2 font-semibold transition duration-250 hover:bg-red-800'
 					>
 						Exclude
