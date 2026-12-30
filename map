@@ -1,12 +1,16 @@
 Dec 30, 2026
 
 [x] 02.3. Add a button option to create other years in the EditTrackerModal: 
-      What you need: 
-        [x] Display the button to add a new year.
-        [x] Open a modal to select a year. Filter out the years already included in
-            the tracker.
-        [x] Create a list of the tracker's years. Add a button to remove a specific
-            year(except '12M' and the current year);
+
+          What you need: 
+
+          [x] Display the button to add a new year.
+
+          [x] Open a modal to select a year. Filter out the years already included in
+              the tracker.
+
+          [x] Create a list of the tracker's years. Add a button to remove a specific
+              year(except '12M' and the current year);
 
 
 Dec 29, 2026
@@ -49,23 +53,25 @@ V1 LAUNCH JAN 5, 2027
 
 Remaining tasks:
 
-[x] 1. Functional date range switching(Select.tsx): handle multi-year changes, so 
-      trackers don't break or lose history across years like 2026 - 2027.
+[x] 2.1. Functional date range switching(Select.tsx): handle multi-year changes, so 
+         trackers don't break or lose history across years like 2026 - 2027:
+         Add entry for the years '12M' and '2026' in trackers of type Amount.
+         Include the entry to the year of the selected day and also for 12M if it
+         covers that year too.
 
-      [x] Add entry for the years '12M' and '2026' in trackers of type Amount:
-          Add the entry to the year of the selected day and also for 12M if it
-          covers that year too.
+[] 2.2. Lift trackers state into a shared store/context:
+        Sync tracker state reactively across Header, Home, Create Tracker, and Settings
+        instead of reading localStorage independently per component.
 
-[] 2. Lift trackers state into a shared store/context:
-      Sync tracker state reactively across Header, Home, Create Tracker, and Settings
-      instead of reading localStorage independently per component.
+[x] 2.3. Add a button option to create other years in the EditTrackerModal: 
+         What you need: 
 
-[3] 3. Add a button option to create other years in the EditTrackerModal: 
-      What you need: 
-        [x] Display the button to add a new year.
-        [x] Open a modal to select a year. Filter out the years already included in
+         [x] Display the button to add a new year.
+
+         [x] Open a modal to select a year. Filter out the years already included in
             the tracker.
-        [x] Create a list of the tracker's years. Add a button to remove a specific
+
+         [x] Create a list of the tracker's years. Add a button to remove a specific
             year(except '12M' and the current year);
 
 +--------------------------------------------------------------------------------+
@@ -79,52 +85,52 @@ Remaining tasks:
 
 Remaining tasks:
 
-[] 1. Tauri runtime detection: detect wheter Maple is running inside tauri desktop 
-      (isTaury() from @tauri-apps/api/core) vs a web browser, and show the "pin to
-      desktop" button only in the desktop app.
+[] 03.1. Tauri runtime detection: detect wheter Maple is running inside tauri desktop 
+         (isTaury() from @tauri-apps/api/core) vs a web browser, and show the "pin to
+         desktop" button only in the desktop app.
 
-[] 2. Complete Pinned Desktop Tracker Widget:
+[] 03.2. Complete Pinned Desktop Tracker Widget:
 
-      [] Wire the pin button in HeatMap.tsx to createStickWindow(tracker.id).
+   [] Wire the pin button in HeatMap.tsx to createStickWindow(tracker.id).
 
-      [] Add a dedicated widget route in App.tsx(e.g. "/map/:id" - stickWindow.ts 
-         currently opens "/map", which hits "NotFound"). 
+   [] Add a dedicated widget route in App.tsx(e.g. "/map/:id" - stickWindow.ts 
+      currently opens "/map", which hits "NotFound"). 
       
-      [] Build a compact borderless, draggable widget view (data-tauri-drag-region)
-         showing the tracker heatmap/quick-log button and an unpin/close button.
+   [] Build a compact borderless, draggable widget view (data-tauri-drag-region)
+      showing the tracker heatmap/quick-log button and an unpin/close button.
          
-      [] Sync entry changes live between pinned widget windows and the main window
-         (via storage events or tauri events).
+   [] Sync entry changes live between pinned widget windows and the main window
+      (via storage events or tauri events).
 
-      [] Configure tauri window capabilities so pinned windows can close, drag, and
-         toggle "alwaysOnTop" cleanly.
+   [] Configure tauri window capabilities so pinned windows can close, drag, and
+      toggle "alwaysOnTop" cleanly.
 
-[] 3. Build the Settings Page (src/pages/Settings.ts):
+[] 03.3. Build the Settings Page (src/pages/Settings.ts):
 
-      [] User display name setting (replace hardcoded "yvy") in Header.tsx.
+   [] User display name setting (replace hardcoded "yvy") in Header.tsx.
 
-      [] Export/import data(.json) so users can backup and restore all trackers
+   [] Export/import data(.json) so users can backup and restore all trackers
          safely.
 
-      [] Default preferences (default theme for new trackers, confirmation toggle,
+   [] Default preferences (default theme for new trackers, confirmation toggle,
          reset/clear all data with configuration).
 
 
-[] 4. Reliable Desktop Persistence: Add schema versioning for stored tracker data and
-      evaluate tauri filesystem/store backup alongside "localStorage", so data 
-      survives webview cache clears.
+[] 03.4. Reliable Desktop Persistence: Add schema versioning for stored tracker data and
+         evaluate tauri filesystem/store backup alongside "localStorage", so data 
+         survives webview cache clears.
 
-[] 5. Offline font bundling: Self-Host the font families Anton, Nunito and Inter in
-      "Public/fonts/" instead of importing from "fonts.google.api.com" in "src/
-      style.css", so the desktop app renders identically offline.
+[] 03.5. Offline font bundling: Self-Host the font families Anton, Nunito and Inter in
+         "Public/fonts/" instead of importing from "fonts.google.api.com" in "src/
+         style.css", so the desktop app renders identically offline.
 
-[] 6. Window Sizing & Navigation Polish:
+[] 03.6. Window Sizing & Navigation Polish:
 
-      [] Update "src-tauri/tauri.conf.json" default window dimensions (currently 
-         800x600) and set sensible "minWidth/minHeight" so heatmaps don't clip.
+   [] Update "src-tauri/tauri.conf.json" default window dimensions (currently 
+      800x600) and set sensible "minWidth/minHeight" so heatmaps don't clip.
 
-      [] Fix "Footer.tsx" where 'contact/' and '/about' links are broken. Buid an 
-         AboutPage.tsx and ContactPage.tsx or combine both on a single page.
+   [] Fix "Footer.tsx" where 'contact/' and '/about' links are broken. Buid an 
+      AboutPage.tsx and ContactPage.tsx or combine both on a single page.
 
 
 +--------------------------------------------------------------------------------+
@@ -138,47 +144,47 @@ Remaining tasks:
 
 Remaining Tasks:
 
-[] 1. Strip leftover console.log statements across Home.tsx, AddEntryModal.tsx,
-      generateHabitDays.ts and stickWindow.ts.
+[] 04.1. Strip leftover console.log statements across Home.tsx, AddEntryModal.tsx,
+         generateHabitDays.ts and stickWindow.ts.
 
-[] 2. Strict TypeScript migration:
+[] 04.2. Strict TypeScript migration:
 
-      [] Create centralized domain types (src/types/tracker.ts) for Tracker, 
-         BinaryDay, Amount Day, TrackerType, and ThemeKey.
+   [] Create centralized domain types (src/types/tracker.ts) for Tracker, 
+      BinaryDay, Amount Day, TrackerType, and ThemeKey.
 
-      [] Enable all deferred compiler flags in tsconfig.app.json:
-          - strictNullChecks
-          - noImplicitAny
-          - noUnusedLocals
-          - noUnusedParameters
-          - verbatimModuleSyntax
+   [] Enable all deferred compiler flags in tsconfig.app.json:
+        - strictNullChecks
+        - noImplicitAny
+        - noUnusedLocals
+        - noUnusedParameters
+        - verbatimModuleSyntax
  
-      [] Replace all "any" props/handlers in:
-          - HeatMap.tsx
-          - AddEntryModal.tsx
-          - Square.tsx
-          - ToolTip.tsx
-          - generateHabitDays.ts
+   [] Replace all "any" props/handlers in:
+        - HeatMap.tsx
+        - AddEntryModal.tsx
+        - Square.tsx
+        - ToolTip.tsx
+        - generateHabitDays.ts
 
-[] 3. Lint & Build Verification:
+[] 04.3. Lint & Build Verification:
 
-    [] Run pnpm check(Biome) and resolve all lint/format warnings.
+   [] Run pnpm check(Biome) and resolve all lint/format warnings.
 
-    [] Run pnpm build(tsx -b && vite build) cleanly with 0 errors.
+   [] Run pnpm build(tsx -b && vite build) cleanly with 0 errors.
 
-[] 4. Automated & Manual QA:
+[] 04.4. Automated & Manual QA:
   
-  [] Add unit test for calendar generation(generateHabitDays), streak calculation,
-     average/total, formatting, and intensity level bucketing.
+   [] Add unit test for calendar generation(generateHabitDays), streak calculation,
+      average/total, formatting, and intensity level bucketing.
 
-  [] Full manual QA pass with an empty state: 
-     - creating/editing/deleting both tracker types.
-     - logging/editing/clearing entries with notes.
-     - search/filters/reorder.
-     - pinning widgets.
-     - JSON export/import.
-     - offline launch.
-     - App restart persistence.
+   [] Full manual QA pass with an empty state: 
+      - creating/editing/deleting both tracker types.
+      - logging/editing/clearing entries with notes.
+      - search/filters/reorder.
+      - pinning widgets.
+      - JSON export/import.
+      - offline launch.
+      - App restart persistence.
 
 
 +--------------------------------------------------------------------------------+
@@ -192,38 +198,38 @@ Remaining Tasks:
 
 Remaining Tasks:
 
-[] 1. Production App Metadata & Security:
+[] 05.1. Production App Metadata & Security:
 
-      [] Update src-tauri/tauri.conf.json: replace placeholder identifier(com.tauri.dev)
-         with production reverse - dns identifier(e.g, com.maple.app), set version to
-         1.0.0, and configure a strict Content Security Policy(csp).
+   [] Update src-tauri/tauri.conf.json: replace placeholder identifier(com.tauri.dev)
+      with production reverse - dns identifier(e.g, com.maple.app), set version to
+      1.0.0, and configure a strict Content Security Policy(csp).
 
-      [] Update package.json version(0.0.0 -> 1.0.0) and  "beforeDevCommand/
-         beforeBuildCommand" in tauri.conf.json to match pnpm.
+   [] Update package.json version(0.0.0 -> 1.0.0) and  "beforeDevCommand/
+      beforeBuildCommand" in tauri.conf.json to match pnpm.
 
-      [] Update src-tauri/cargo.toml package name, version, description, authors,
-         license and repository.
+   [] Update src-tauri/cargo.toml package name, version, description, authors,
+      license and repository.
 
-[] 2. Final Branding & icons: regenerate all Tauri app icons(pnpm tauri icon) from the
-      finalized Maple logo and verify crisp rendering in linux/windows/macos launchers
-      and taskbars.
+[] 05.2. Final Branding & icons: regenerate all Tauri app icons(pnpm tauri icon) from the
+         finalized Maple logo and verify crisp rendering in linux/windows/macos launchers
+         and taskbars.
 
-[] 3. Build & Test Release Artifacts(pnpm Tauri build):
+[] 05.3. Build & Test Release Artifacts(pnpm Tauri build):
 
-      [] Build and test linux bundles(AppImage, .deb, .rpm) on a clean environment.
+   [] Build and test linux bundles(AppImage, .deb, .rpm) on a clean environment.
 
-      [] Build and verify windows/macOS installers(if targetting multi-platform at v1.0).
+   [] Build and verify windows/macOS installers(if targetting multi-platform at v1.0).
 
-[] 4. Documentation & Release Materials:
+[] 05.4. Documentation & Release Materials:
 
-      [] Rewrite "README.md" with project overview, feature list, fresh v1.0,
+   [] Rewrite "README.md" with project overview, feature list, fresh v1.0,
          screenshots, download, install instructions and local development steps.
 
-      [] Write v1.0.0 changelog/release notes.
+   [] Write v1.0.0 changelog/release notes.
 
-[] 5. Jan 06, 2026:
+[] 05.5. Jan 06, 2026:
 
-  [] Final fresh install smoke test using the built v1.0 installer.
+   [] Final fresh install smoke test using the built v1.0 installer.
 
-  [] Tag v1.0.0 in git and publish the release artifacts.
+   [] Tag v1.0.0 in git and publish the release artifacts.
 
