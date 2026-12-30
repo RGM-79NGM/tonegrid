@@ -1,6 +1,15 @@
-Dec 28, 2026
+Dec 30, 2026
+
+[x] 02.3. Add a button option to create other years in the EditTrackerModal: 
+      What you need: 
+        [x] Display the button to add a new year.
+        [x] Open a modal to select a year. Filter out the years already included in
+            the tracker.
+        [x] Create a list of the tracker's years. Add a button to remove a specific
+            year(except '12M' and the current year);
 
 
+Dec 29, 2026
 
 [x] 02.1. Functional date range switching(Select.tsx): handle multi-year changes, so 
       trackers don't break or lose history across years like 2026 - 2027.
@@ -51,13 +60,13 @@ Remaining tasks:
       Sync tracker state reactively across Header, Home, Create Tracker, and Settings
       instead of reading localStorage independently per component.
 
-[] 3. Add a button option to create other years in the EditTrackerModal: 
+[3] 3. Add a button option to create other years in the EditTrackerModal: 
       What you need: 
-        - Display the button to add a new year.
-        - Open a modal to select a year. Filter out the years already included in
-          the tracker.
-        - Create a list of the tracker's years. Add a button to remove a specific
-          year(except '12M' and the current year);
+        [x] Display the button to add a new year.
+        [x] Open a modal to select a year. Filter out the years already included in
+            the tracker.
+        [x] Create a list of the tracker's years. Add a button to remove a specific
+            year(except '12M' and the current year);
 
 +--------------------------------------------------------------------------------+
 | Part 03: Desktop Experience & Settings                                         | 
