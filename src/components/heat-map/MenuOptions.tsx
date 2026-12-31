@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { isTauri } from '@tauri-apps/api/core';
 
 export const MenuOptions = ({
 	setSelectedTracker,
@@ -7,6 +8,9 @@ export const MenuOptions = ({
 	tracker,
 	showMenuDropdown,
 }) => {
+	const isRunningWithTauri = isTauri();
+	console.log('isRunningWithTauri: ', isRunningWithTauri);
+
 	return (
 		<div
 			// ref={menuRef}
@@ -42,14 +46,16 @@ export const MenuOptions = ({
 				<span>Delete tracker</span>
 			</button>
 
-			<button
-				type='button'
-				title='Pin to your desktop'
-				className='flex cursor-pointer items-center gap-2 p-1.75 transition duration-200 hover:bg-white/10'
-			>
-				<Icon icon='akar-icons:pin' className='size-4 min-[700px]:size-4.5' />
-				<span>Pin on desktop</span>
-			</button>
+			{!isRunningWithTauri && (
+				<button
+					type='button'
+					title='Pin to your desktop'
+					className='flex cursor-pointer items-center gap-2 p-1.75 transition duration-200 hover:bg-white/10'
+				>
+					<Icon icon='akar-icons:pin' className='size-4 min-[700px]:size-4.5' />
+					<span>Pin on desktop</span>
+				</button>
+			)}
 		</div>
 	);
 };
