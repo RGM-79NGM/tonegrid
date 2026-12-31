@@ -1,5 +1,4 @@
 import { Icon } from '@iconify/react';
-import { useEffect, useRef } from 'react';
 
 export const MenuOptions = ({
 	setSelectedTracker,
@@ -7,7 +6,6 @@ export const MenuOptions = ({
 	setTrackerId,
 	tracker,
 	showMenuDropdown,
-	setShowMenuDropdown,
 }) => {
 	return (
 		<div
@@ -16,7 +14,7 @@ export const MenuOptions = ({
 				showMenuDropdown
 					? 'translate-y-0 opacity-100'
 					: 'pointer-events-none -translate-y-2 bg-transparent opacity-0'
-			} bg-bg2 absolute top-[110%] left-0 z-50 flex w-40 flex-col rounded-sm border border-white/10 transition duration-200`}
+			} bg-bg2 absolute top-[110%] left-0 z-9999 flex w-40 flex-col rounded-sm border border-white/10 transition duration-200`}
 		>
 			<button
 				onClick={() => {
@@ -30,6 +28,7 @@ export const MenuOptions = ({
 				<Icon icon='bxs:edit' className='size-4 min-[700px]:size-4.5' />
 				<span>Edit tracker</span>
 			</button>
+
 			<button
 				type='button'
 				title='Delete tracker'

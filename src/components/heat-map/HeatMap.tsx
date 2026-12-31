@@ -212,7 +212,7 @@ export const HeatMap = ({
 					</main>
 
 					<div
-						className={`grid w-full flex-col gap-0.75 transition-all duration-400 ease-in-out ${
+						className={`relative z-30 grid w-full flex-col gap-0.75 transition-all duration-400 ease-in-out ${
 							expandedTracker === tracker.id
 								? 'visible translate-y-1.5 grid-rows-[1fr] opacity-100'
 								: 'invisible -translate-y-1.5 grid-rows-[0fr] opacity-0'
@@ -251,7 +251,6 @@ export const HeatMap = ({
 
 									<MenuOptions
 										showMenuDropdown={showMenuDropdown}
-										setShowMenuDropdown={setShowMenuDropdown}
 										setSelectedTracker={setSelectedTracker}
 										setShowEditModal={setShowEditModal}
 										setTrackerId={setTrackerId}
