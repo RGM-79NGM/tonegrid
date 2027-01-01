@@ -1,3 +1,22 @@
+Jan 1, 2026
+
+[] 03.2. Complete Pinned Desktop Tracker Widget:
+
+   [] Wire the pin button in HeatMap.tsx to createStickWindow(tracker.id).
+
+   [] Add a dedicated widget route in App.tsx(e.g. "/map/:id" - stickWindow.ts 
+      currently opens "/map", which hits "NotFound"). 
+      
+   [] Build a compact borderless, draggable widget view (data-tauri-drag-region)
+      showing the tracker heatmap/quick-log button and an unpin/close button.
+         
+   [] Sync entry changes live between pinned widget windows and the main window
+      (via storage events or tauri events).
+
+   [] Configure tauri window capabilities so pinned windows can close, drag, and
+      toggle "alwaysOnTop" cleanly.
+
+
 Dec 31, 2026
 
 [x] 03.1. Tauri runtime detection: detect wether Maple is running inside tauri desktop 
